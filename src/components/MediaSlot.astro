@@ -24,6 +24,7 @@ const recommended: Record<Aspect, string> = {
   '3/2': '1800×1200',
   '4/5': '1200×1500',
   '16/10': '1920×1200',
+  '2/1': '2000×1000',
 };
 const [aw, ah] = aspect.split('/').map(Number);
 const width = 1600;
@@ -32,7 +33,7 @@ const dev = import.meta.env.DEV;
 if (!src && !dev) return;
 ---
 
-<figure class:list={['media-slot', { 'is-fill': fill }]} data-media-id={id} data-filled={src ? 'true' : 'false'}>
+<figure class:list={['media-slot', `kind-${kind}`, { 'is-fill': fill }]} data-media-id={id} data-filled={src ? 'true' : 'false'}>
   <div class="media-box" style={fill ? undefined : `aspect-ratio: ${aspect}`}>
     {
       !src ? (
@@ -69,5 +70,7 @@ if (!src && !dev) return;
     text-align: center;
     overflow-wrap: anywhere;
   }
-  figcaption { margin-top: var(--space-2); }
+  .kind-figure .media-box { background: #fff; border: 1px solid var(--line); }
+  .kind-figure .media-box img { object-fit: contain; }
+  figcaption { margin-top: var(--space-2); max-width: var(--measure); line-height: 1.5; }
 </style>

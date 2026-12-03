@@ -20,6 +20,8 @@ export interface CatalogItem {
   title: string;
   oneLine?: string;
   role?: string;
+  /** Short label for list rows; falls back to role. */
+  rowRole?: string;
   roleNotes?: string[];
   status?: Status;
   statusLabel?: string;
@@ -67,6 +69,10 @@ function text(value: string | null | undefined, label: string): string {
   return value;
 }
 
+function summaryOf(value: object): string | undefined {
+  return 'summary' in value && typeof value.summary === 'string' ? value.summary : undefined;
+}
+
 function list(value: string[] | undefined): string[] {
   return value ?? [];
 }
@@ -90,7 +96,8 @@ const vista: CatalogItem = {
   href: '/research/vista',
   group: 'research',
   title: vistaPub.title,
-  oneLine: list(vistaPub.facts)[0],
+  oneLine: summaryOf(vistaPub),
+  summary: summaryOf(vistaPub),
   role: vistaPub.contribution,
   roleNotes: harvard.bullets,
   status: vistaPub.status,
@@ -100,9 +107,9 @@ const vista: CatalogItem = {
   venue: vistaPub.venue,
   links: [
     { label: 'arXiv', href: text(vistaPub.arxivUrl, 'VISTA arXiv') },
-    { label: 'Project page', href: text(vistaPub.projectPage, 'VISTA project') },
+    { label: 'Lab project page', href: text(vistaPub.projectPage, 'VISTA project') },
   ],
-  frames: [{ id: 'vista-teaser' }, { id: 'vista-overview' }, { id: 'vista-aria' }],
+  frames: [{ id: 'vista-aria' }, { id: 'vista-overview' }, { id: 'vista-teaser' }],
   bibtex: toBibtex(vistaPub),
 };
 
@@ -111,6 +118,8 @@ const tokenizer: CatalogItem = {
   href: '/research/devanagari-tokenizer',
   group: 'research',
   title: tokenPub.title,
+  oneLine: summaryOf(tokenPub),
+  summary: summaryOf(tokenPub),
   role: tokenPub.contribution,
   status: tokenPub.status,
   statusLabel: tokenPub.statusLabel,
@@ -138,6 +147,7 @@ const tinyace: CatalogItem = {
   oneLine: tiny.summary,
   summary: tiny.summary,
   role: founderRole,
+  rowRole: founder.org,
   status: tiny.status,
   facts: [],
   collaborators: 'collaborators' in tiny ? tiny.collaborators : undefined,
@@ -149,8 +159,9 @@ const viopose: CatalogItem = {
   slug: 'viopose-tools',
   href: '/research/viopose-tools',
   group: 'research',
-  title: 'VioPose',
-  oneLine: umd.bullets[0],
+  title: 'Multisensory sync tools (VioPose)',
+  oneLine: summaryOf(umd),
+  summary: summaryOf(umd),
   role: `${umd.role}, ${umd.org}`,
   facts: umd.bullets,
   links: [],
@@ -207,6 +218,7 @@ function ancodaProduct(id: string, frames: FrameSlot[]): CatalogItem {
     oneLine: summary,
     summary,
     role: founderRole,
+    rowRole: founder.org,
     status: item.status,
     year: yearIn(dated),
     facts,
@@ -346,7 +358,7 @@ export const heroMeta = [
   `${founder.title}, ${founder.org}`,
   `${fellow.title}, ${fellow.org}`,
   `${college.degree}, ${college.school}`,
-].join(' · ');
+];
 
 export const nowLines = [
   `${founder.note.split('.')[0]}.`,

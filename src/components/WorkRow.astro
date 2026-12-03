@@ -10,10 +10,11 @@ interface Props {
 }
 const { item, groups = [item.group] } = Astro.props;
 const slot = item.frames[0] ? mediaById(item.frames[0].id) : undefined;
-const preview = slot && (slot.src || import.meta.env.DEV) ? slot : undefined;
+const preview = slot && slot.src ? { ...slot, caption: undefined } : undefined;
+const role = item.rowRole ?? item.role;
 ---
 
-<li class="work-row" data-slug={item.slug} data-groups={groups.join(' ')}>
+<li class:list={["work-row", { "has-preview": preview }]} data-slug={item.slug} data-groups={groups.join(' ')}>
   {
     item.href ? (
       <a class="work-main" href={item.href}>
@@ -21,7 +22,7 @@ const preview = slot && (slot.src || import.meta.env.DEV) ? slot : undefined;
         {item.devanagari && <span lang="ne">{item.devanagari}</span>}
         {item.oneLine && <span class="work-line">{item.oneLine}</span>}
         <span class="work-meta">
-          {item.role && <span class="work-role">{item.role}</span>}
+          {role && <span class="work-role">{role}</span>}
           {item.status && <StatusChip status={item.status} label={item.statusLabel} />}
           {item.year && <span class="meta">{item.year}</span>}
         </span>
@@ -31,7 +32,7 @@ const preview = slot && (slot.src || import.meta.env.DEV) ? slot : undefined;
         <span class="work-title">{item.title}</span>
         {item.oneLine && <span class="work-line">{item.oneLine}</span>}
         <span class="work-meta">
-          {item.role && <span class="work-role">{item.role}</span>}
+          {role && <span class="work-role">{role}</span>}
           {item.status && <StatusChip status={item.status} label={item.statusLabel} />}
           {item.year && <span class="meta">{item.year}</span>}
         </span>
@@ -59,9 +60,14 @@ const preview = slot && (slot.src || import.meta.env.DEV) ? slot : undefined;
   .work-title { font-size: var(--fs-lg); }
   .work-line, .work-role { color: var(--fg-muted); font-size: var(--fs-small); }
   .work-meta { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
-  .work-preview { display: none; padding-bottom: var(--space-4); }
-  @media (min-width: 800px) and (hover: hover) {
-    .work-row:hover .work-preview,
-    .work-row:focus-within .work-preview { display: block; }
+  .work-row { transition: background 160ms cubic-bezier(.2,.8,.2,1); }
+  .work-row:hover { background: var(--glow); }
+  .work-main { padding-inline: var(--space-2); }
+  .work-title { transition: color 160ms cubic-bezier(.2,.8,.2,1); }
+  a.work-main:hover .work-title { color: var(--accent); }
+  .work-preview { padding: 0 var(--space-2) var(--space-4); max-width: 420px; }
+  @media (min-width: 800px) {
+    .work-row.has-preview { display: grid; grid-template-columns: 1fr 200px; gap: var(--space-4); align-items: center; }
+    .work-preview { padding: var(--space-4) var(--space-2); }
   }
 </style>

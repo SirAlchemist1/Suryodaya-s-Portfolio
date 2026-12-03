@@ -10,4 +10,15 @@ const entries = defineCollection({
   }),
 });
 
-export const collections = { entries };
+const lenses = defineCollection({
+  loader: glob({ pattern: '**/*.mdx', base: './src/content/lenses' }),
+  schema: z.object({
+    program: z.string(),
+    heading: z.string(),
+    statement: z.string(),
+    intro: z.string(),
+    projects: z.array(z.object({ slug: z.string(), role: z.string(), text: z.string() })),
+  }),
+});
+
+export const collections = { entries, lenses };

@@ -1,0 +1,37 @@
+---
+program: media-lab
+heading: Portfolio for the MIT Media Lab
+statement: I want to build wearable systems that sense more than their wearer can and help them act, by learning multisensory models of the world from egocentric data.
+intro: I'm an AI researcher and founder from Kathmandu. At Harvard I collected egocentric data for blind and low-vision users. At UMD I aligned camera, audio and motion data. In Nepal I now ship AI that has to run offline, on modest hardware, in Nepali. Below are six projects, most relevant first.
+projects:
+  - slug: vista
+    role: Co-led the dataset team. I recorded over 1,000 sessions with Meta Project Aria glasses (997 are in the final benchmark), ran participant consent and face blurring, and automated parts of the annotation pipeline.
+    text: A blind user walking down a street asks, "Is there anything I might trip over?" VISTA tests whether AI can answer questions like that from what smart glasses record, which is RGB video plus six sensor streams including eye gaze, IMU and audio. We evaluated 14 vision-language models zero-shot, along with a lightweight multisensory baseline.
+  - slug: viopose-tools
+    role: Built the tools.
+    text: We recorded violinists on cameras, microphones and motion capture. That data is only useful for learning once the streams agree in time and space. I wrote the synchronization and calibration tools that align them, and a vector-correction module that cut finger-joint drift by about 30%.
+  - slug: devanagari-tokenizer
+    role: Everything, from the idea and the tokenizer to the experiments and the paper.
+    text: Common tokenizers often cut Devanagari in the middle of a letter unit (an akshara), splitting what a Nepali reader sees as one character. I built a tokenizer that never breaks those units, then tested whether this changes how models perform, not just how many tokens a sentence takes. The code and trained tokenizers are public.
+  - slug: danta-med
+    role: Founder of Ancoda Labs, which built it.
+    text: A clinical scribe for Nepali hospitals. Speech is transcribed on-device and offline, with speaker diarization. Notes come from an open-weight medical model fine-tuned for Nepali and regional languages, running on a hospital server. Twenty doctors across two hospitals use it. Nominee, Best Product, ICT Award 2026 (Nepal).
+  - slug: ancoda-atlas
+    role: Founder of Ancoda Labs, which built it.
+    text: A disaster-information platform for Nepal with alerts, crowdsourced photos, a searchable name list and AI news summaries in more than 100 languages. More than 17,000 people used it during the Bhotekoshi flood.
+  - slug: tinyace
+    role: In progress at Ancoda Labs, with Dr. Bipendra Basnyat.
+    text: We are adapting small language models on edge devices to Nepali, starting with an offline assistant for farmers.
+---
+
+### Multisensory Intelligence — Prof. Paul Liang
+
+VISTA showed me how much glasses record beyond the camera: eye gaze, head motion, audio and position. I want to build models that learn from all of those streams together, to understand what is happening around the wearer and anticipate what comes next. I also want to test whether they still work on the inexpensive hardware people actually own.
+
+### Camera Culture — Prof. Ramesh Raskar
+
+Warning a blind person about an obstacle they can't see is making the invisible visible, for health. I have recorded egocentric data with real participants, consent and privacy included, and I have deployed AI in hospitals in Nepal. I want to build perception systems for the people who are usually missing from the data.
+
+### Responsive Environments — Prof. Joe Paradiso
+
+At UMD I aligned cameras, microphones and motion data from violinists, and I play guitar, keyboard and drums myself. I want to build sensing systems that people wear and that respond to them as physical prototypes, not only trained models. Embedded hardware is the skill I most want to grow here.

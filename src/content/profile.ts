@@ -36,6 +36,7 @@ export const experience = [
       "Built annotation automation with the Google Drive API, OpenCV and the Anthropic API.",
     ] },
   { role: "AI Researcher", org: "UMD Perception and Robotics Group",
+    summary: "Tools that align camera, audio and motion recordings of violinists in time and space, so the data can be used for learning.",
     bullets: [
       "VioPose work: camera/audio/motion synchronization and calibration tools.",
       "Vector-correction module that reduced finger-joint drift by ~30%.",
@@ -52,11 +53,13 @@ export const experience = [
 export const publications = [
   { id: "vista", title: "VISTA: A Multimodal Egocentric Benchmark for Goal-Oriented Perception and Assistance to Blind and Low-Vision Users",
     venue: "CVPR 2027", status: "under-review" as Status, statusLabel: "Under review, CVPR 2027", contribution: "Co-first author (equal contribution)",
+    summary: "A benchmark that tests whether AI can answer the practical questions blind and low-vision people ask, using what smart glasses see, hear and sense.",
     authors: ["Noé Mosca","Mohamed Rayan Barhdadi","Muhammad Hamza","Joshua Yeh","Suryodaya Bikram Shahi","Zhiyan Li","Selim-Antoine Lali","Weiyue Li","Hasan Kurban","Erchin Serpedin","Gang Luo","Yue Zhang","Minghan Li","Mengyu Wang"], // order as on arXiv v1; equal-contribution marks must match the paper PDF
     arxiv: "2610.22822", arxivUrl: "https://arxiv.org/abs/2610.22822", projectPage: "https://harvard-ai-and-robotics-lab.github.io/VISTA/",
     facts: ["~1,000 egocentric recordings captured with Project Aria glasses", "six sensor streams used as model inputs", "three annotation types across ten task categories", "14 vision-language models evaluated zero-shot plus a lightweight multimodal baseline"] },
   { id: "devanagari-tokenizer", title: "Fewer Tokens Are Not Enough: A Devanagari Tokenizer with Protected Letter Units, Tested at the Model Level",
-    venue: null, status: "preprint" as Status, statusLabel: "Preprint (arXiv) — venue TBD", contribution: "Sole author", authors: ["Suryodaya Bikram Shahi"],
+    venue: null, status: "preprint" as Status, statusLabel: "Preprint (arXiv) — venue TBD", contribution: "Sole author",
+    summary: "A tokenizer that never splits a Devanagari letter unit (akshara), tested for its effect on how models perform, not only on token counts.", authors: ["Suryodaya Bikram Shahi"],
     arxiv: "2612.03368", arxivUrl: "https://arxiv.org/abs/2612.03368", code: "https://github.com/SirAlchemist1/ancoda-tokenizer",
     huggingface: "https://huggingface.co/SirAlchemist1/ancoda-tokenizer", license: "CC BY-NC 4.0" },
   { id: "trajectory-survey", title: "Deep Learning Methods for Vehicle Trajectory Prediction: A Survey",

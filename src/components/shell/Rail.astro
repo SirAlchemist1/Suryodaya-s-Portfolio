@@ -1,5 +1,6 @@
 ---
 import { cvHref, isActive, nav } from '../../data/nav';
+import { hasCv } from '../../lib/cv';
 import { site } from '../../data/site';
 import { legendStatuses } from '../../lib/status';
 import HexPrism from '../HexPrism.astro';
@@ -35,7 +36,7 @@ const pathname = Astro.url.pathname;
         {legendStatuses.map((status) => <li><StatusChip status={status} /></li>)}
       </ul>
     </div>
-    <a href={cvHref} class="rail-cv">CV (PDF)</a>
+    {hasCv && <a href={cvHref} class="rail-cv">CV (PDF)</a>}
     <ThemeToggle />
   </div>
 </aside>

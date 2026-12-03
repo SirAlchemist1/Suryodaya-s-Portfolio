@@ -1,5 +1,6 @@
 ---
 import { cvHref, isActive, nav } from '../../data/nav';
+import { hasCv } from '../../lib/cv';
 import { site } from '../../data/site';
 import HexPrism from '../HexPrism.astro';
 import ThemeToggle from './ThemeToggle.astro';
@@ -35,7 +36,7 @@ const pathname = Astro.url.pathname;
     </ol>
   </nav>
   <div class="sheet-foot">
-    <a href={cvHref}>CV (PDF)</a>
+    {hasCv && <a href={cvHref}>CV (PDF)</a>}
     <ThemeToggle />
   </div>
 </dialog>

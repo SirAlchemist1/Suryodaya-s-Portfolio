@@ -1,3 +1,5 @@
 ---
 id: devanagari-tokenizer
 ---
+
+Common tokenizers often cut Devanagari in the middle of a letter unit, splitting what a Nepali reader sees as one character. I built a tokenizer that never breaks those units, then tested whether that changes how models perform, not just how many tokens a sentence takes. It is part of the same question as the rest of my work: what it takes for AI to work for people who are missing from its training data.

@@ -26,7 +26,7 @@ const frames = item.frames.filter((frame) => dev || mediaById(frame.id).src);
       {item.devanagari && <span lang="ne"> {item.devanagari}</span>}
     </h1>
     {item.status && <p><StatusChip status={item.status} label={item.statusLabel} /></p>}
-    {item.summary && <p>{item.summary}</p>}
+    {item.summary && <p class="lede">{item.summary}</p>}
     {!item.summary && <TodoChip note="one-sentence summary" />}
   </header>
 
@@ -55,7 +55,7 @@ const frames = item.frames.filter((frame) => dev || mediaById(frame.id).src);
   {
     frames.length > 0 && (
       <section class="block">
-        <h2>Process</h2>
+        <h2>Figures and process</h2>
         <div class="frames">
           {frames.map((frame) => {
             const slot = mediaById(frame.id);
@@ -74,7 +74,6 @@ const frames = item.frames.filter((frame) => dev || mediaById(frame.id).src);
 
   <section class="block">
     <h2>What exists today</h2>
-    {item.statusLabel && <p>{item.statusLabel}</p>}
     {item.when && <p class="meta">{item.when}</p>}
     {item.venue && item.status === 'published' && <p>{item.venue}</p>}
     {item.license && <p>License: {item.license}</p>}
@@ -148,6 +147,8 @@ const frames = item.frames.filter((frame) => dev || mediaById(frame.id).src);
 <style>
   h1 { font-size: clamp(var(--fs-2xl), 5vw, var(--fs-3xl)); margin: 0 0 var(--space-4); }
   .entry-head p { margin: 0 0 var(--space-3); }
+  .lede { font-size: var(--fs-lg); line-height: 1.45; color: var(--fg); }
+  .entry-head { padding-bottom: var(--space-4); }
   .frames { display: grid; gap: var(--space-6); }
   .entry-nav {
     display: flex; justify-content: space-between; gap: var(--space-4);

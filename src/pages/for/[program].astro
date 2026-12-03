@@ -1,6 +1,11 @@
 ---
+import { getEntry, render } from 'astro:content';
+import MediaSlot from '../../components/MediaSlot.astro';
+import StatusChip from '../../components/StatusChip.astro';
 import TodoChip from '../../components/TodoChip.astro';
-import { lenses } from '../../lib/catalog';
+import { mediaById } from '../../content/media';
+import { person } from '../../content/profile';
+import { lenses, productPages, researchPages } from '../../lib/catalog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export function getStaticPaths() {
@@ -12,16 +17,115 @@ export function getStaticPaths() {
 const program = Astro.params.program;
 const lens = lenses.find((item) => item.slug === program);
 if (!lens) throw new Error('Unknown program');
+
+const entry = await getEntry('lenses', lens.slug);
+const Body = entry ? (await render(entry)).Content : undefined;
+const all = [...researchPages, ...productPages];
+const projects = (entry?.data.projects ?? []).map((project, index) => {
+  const item = all.find((page) => page.slug === project.slug);
+  if (!item) throw new Error(`Lens ${lens.slug}: unknown project ${project.slug}`);
+  const figure = item.frames.map((frame) => mediaById(frame.id)).find((slot) => slot.src && slot.kind !== 'video');
+  return { ...project, item, figure, number: String(index + 1).padStart(2, '0') };
+});
+const contact = [
+  { label: 'GitHub', href: person.links.github },
+  { label: 'LinkedIn', href: person.links.linkedin },
+  { label: 'ORCID', href: person.links.orcid },
+];
 ---
 
-<BaseLayout title={lens.label}>
-  <h1>{lens.label}</h1>
-  <TodoChip note={`fit paragraph for ${lens.label}`} />
-  <ol>
-    {lens.links.map((link) => <li><a href={link.href}>{link.title}</a></li>)}
-  </ol>
+<BaseLayout title={entry?.data.heading ?? lens.label} description={entry?.data.statement}>
+  {
+    entry ? (
+      <article class="lens">
+        <header class="lens-head dot-grid">
+          <p class="meta kicker">{lens.label} · {person.name}</p>
+          <h1>{entry.data.heading}</h1>
+          <blockquote class="statement">{entry.data.statement}</blockquote>
+          <p class="intro">{entry.data.intro}</p>
+          <ol class="plain toc">
+            {projects.map((project) => (
+              <li><a href={`#${project.slug}`}><span class="meta">{project.number}</span> {project.item.title.split(':')[0]}</a></li>
+            ))}
+          </ol>
+        </header>
+
+        {projects.map((project) => (
+          <section class="project" id={project.slug}>
+            <p class="meta">{project.number}</p>
+            <h2><a href={project.item.href}>{project.item.title}</a></h2>
+            <div class="chips">
+              {project.item.status && <StatusChip status={project.item.status} label={project.item.statusLabel} />}
+              {project.item.role && project.item.authors && <span class="meta">{project.item.role}</span>}
+            </div>
+            <p class="role"><span class="meta">My role</span> {project.role}</p>
+            <p>{project.text}</p>
+            {project.figure && <MediaSlot {...project.figure} />}
+            <ul class="plain project-links">
+              {project.item.href && <li><a href={project.item.href}>Project page →</a></li>}
+              {project.item.links.map((link) => <li><a href={link.href}>{link.label} ↗</a></li>)}
+            </ul>
+          </section>
+        ))}
+
+        {Body && (
+          <section class="groups">
+            <h2>Why these groups</h2>
+            <div class="prose"><Body /></div>
+          </section>
+        )}
+
+        <footer class="lens-foot">
+          <p class="meta">Everything else: <a href="/">full site</a> · <a href="/publications">publications</a></p>
+          <ul class="plain links">
+            {contact.map((link) => <li><a href={link.href}>{link.label} ↗</a></li>)}
+          </ul>
+        </footer>
+      </article>
+    ) : (
+      <>
+        <h1>{lens.label}</h1>
+        <TodoChip note={`fit paragraph for ${lens.label}`} />
+        <ol>
+          {lens.links.map((link) => <li><a href={link.href}>{link.title}</a></li>)}
+        </ol>
+      </>
+    )
+  }
 </BaseLayout>
 
 <style>
-  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-4); }
+  h1 { font-size: clamp(2.25rem, 6vw, var(--fs-3xl)); margin: 0 0 var(--space-6); letter-spacing: -0.02em; }
+  .kicker { margin: 0 0 var(--space-3); letter-spacing: 0.06em; text-transform: uppercase; }
+  .lens-head { padding: var(--space-4) 0 var(--space-12); border-bottom: 1px solid var(--line); }
+  .statement {
+    margin: 0 0 var(--space-6); padding-left: var(--space-4); border-left: 2px solid var(--accent);
+    font-family: var(--font-display); font-size: clamp(1.375rem, 3vw, 1.75rem); line-height: 1.3; max-width: 32ch;
+  }
+  .intro { color: var(--fg-muted); }
+  .toc { display: grid; gap: var(--space-1); margin-top: var(--space-6); }
+  .toc li + li { margin-top: 0; }
+  .toc a { color: var(--fg); text-decoration: none; }
+  .toc a:hover { color: var(--accent); }
+  .toc .meta { margin-right: var(--space-2); }
+
+  .project { padding: var(--space-12) 0; border-bottom: 1px solid var(--line); scroll-margin-top: var(--space-8); }
+  .project > .meta { margin: 0 0 var(--space-2); color: var(--accent); }
+  .project h2 { font-size: var(--fs-2xl); margin: 0 0 var(--space-3); max-width: 28ch; }
+  .project h2 a { color: var(--fg); text-decoration: none; }
+  .project h2 a:hover { color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-4); }
+  .role { padding: var(--space-3) var(--space-4); background: var(--bg-2); border-left: 2px solid var(--accent); }
+  .role .meta { display: block; margin-bottom: var(--space-1); text-transform: uppercase; letter-spacing: 0.06em; }
+  .project :global(.media-slot) { margin: var(--space-6) 0; max-width: 720px; }
+  .project-links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .project-links li + li { margin-top: 0; }
+
+  .groups { padding: var(--space-12) 0; }
+  .groups h2 { font-size: var(--fs-2xl); margin: 0 0 var(--space-6); }
+  .prose :global(h3) { font-size: var(--fs-xl); margin: var(--space-8) 0 var(--space-2); }
+  .prose :global(h3:first-child) { margin-top: 0; }
+  .lens-foot { padding-top: var(--space-8); border-top: 1px solid var(--line); }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .links li + li { margin-top: 0; }
 </style>
