@@ -1,30 +1,14 @@
 ---
-description: Motion budget, accessibility and contrast requirements
+description: Motion budget, accessibility, and contrast
 globs: src/components/**,src/pages/**,src/layouts/**
 alwaysApply: false
 ---
 
 # Motion and accessibility
 
-## Motion
-
-- Durations 120–280ms (`--dur-1/2/3`), easing `var(--ease)` = cubic-bezier(.2,.8,.2,1). No bounce.
-- No animation on frequent actions (nav, filters beyond a ≤120ms fade).
-- Max one scroll-linked animation per page. No parallax, cursor followers, or page-transition wipes.
-- `prefers-reduced-motion: reduce`: disable non-essential motion (global reset exists in global.css); React islands must check `useReducedMotion()` from `motion/react`.
-- Videos: never autoplay with sound; muted autoplay only in viewport with reduced motion off; always `controls`, `playsinline`, `preload="none"`, a poster.
-
-## Accessibility (WCAG 2.2 AA)
-
-- Skip link in BaseLayout stays first focusable element.
-- Visible 2px focus ring (`--focus`) on every interactive element; never `outline: none` without a replacement.
-- One `h1` per page; headings in order.
-- Status chips always include text, never color alone.
-- Every image needs meaningful `alt` (MediaSlot requires it); decorative SVGs get `aria-hidden="true"`.
-- Devanagari text carries `lang="ne"`.
-- Keyboard-operable everything; dialogs use native `<dialog>`.
-
-## Contrast
-
-- Every text/background pair must pass AA (4.5:1 body, 3:1 large/UI). Add new color pairs to `src/lib/contrast.ts` and run `pnpm contrast`.
-- Emerald `#10B981` is for dark backgrounds; on light use `--emerald-ink`. Use semantic tokens (`--fg`, `--link`, `--accent`), not raw palette values, in components.
+- Motion is 120–280ms, ease-out. No bounce, parallax, or cursor effects.
+- `prefers-reduced-motion` disables non-essential motion.
+- Videos have controls, stay muted, and use `preload="none"`.
+- Keep the skip link, a 2px focus ring, and text on every status chip.
+- New color pairs go in `src/lib/contrast.ts`. Run `pnpm contrast`.
+- Use `--link` and `--fg` rather than raw palette values for text.

@@ -9,31 +9,11 @@
   --color-fg-muted: var(--fg-muted);
   --color-accent: var(--accent);
   --color-link: var(--link);
-  --color-glow: var(--glow);
-  --color-chip-ink: var(--chip-ink);
-  --color-status-under-review: var(--status-under-review);
-  --color-status-in-progress: var(--status-in-progress);
-  --color-status-coming-soon: var(--status-coming-soon);
-  --color-status-deployed: var(--status-deployed);
-
   --font-display: 'Instrument Serif', 'Noto Serif Devanagari', Georgia, serif;
   --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Devanagari', system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --font-deva: 'IBM Plex Sans Devanagari', 'IBM Plex Sans', sans-serif;
   --font-deva-display: 'Noto Serif Devanagari', 'Instrument Serif', serif;
-
-  --text-micro: var(--fs-micro);
-  --text-small: var(--fs-small);
-  --text-body: var(--fs-body);
-  --text-lg: var(--fs-lg);
-  --text-xl: var(--fs-xl);
-  --text-2xl: var(--fs-2xl);
-  --text-3xl: var(--fs-3xl);
-  --text-hero: var(--fs-hero);
-
-  --ease-notebook: var(--ease);
-  --max-width-content: var(--content-max);
-  --max-width-measure: var(--measure);
 }
 
 @layer base {
@@ -43,7 +23,6 @@
     font-family: var(--font-sans);
     font-size: 100%;
     -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -76,8 +55,8 @@
     line-height: 1.7;
   }
 
-  :is(h1, h2, h3, .font-display):lang(ne),
-  :is(h1, h2, h3) :lang(ne) {
+  :is(h1, h2, h3) :lang(ne),
+  :is(h1, h2, h3):lang(ne) {
     font-family: var(--font-deva-display);
   }
 
@@ -91,14 +70,14 @@
     background: var(--accent);
     color: var(--bg);
   }
-
-  hr {
-    border: 0;
-    border-top: 1px solid var(--line);
-  }
 }
 
 @layer components {
+  .font-display {
+    font-family: var(--font-display);
+    line-height: var(--lh-display);
+  }
+
   .skip-link {
     position: absolute;
     left: var(--space-4);
@@ -118,14 +97,31 @@
     background-size: 24px 24px;
   }
 
-  .hairline {
-    border-color: var(--line);
-  }
-
   .meta {
     font-family: var(--font-mono);
     font-size: var(--fs-micro);
     color: var(--fg-muted);
+  }
+
+  .block + .block {
+    margin-top: var(--space-12);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--line);
+  }
+
+  .block h2 {
+    font-size: var(--fs-xl);
+    margin: 0 0 var(--space-4);
+  }
+
+  .plain {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .plain li + li {
+    margin-top: var(--space-2);
   }
 }
 

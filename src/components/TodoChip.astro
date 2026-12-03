@@ -1,12 +1,9 @@
 ---
-interface Props {
-  note: string;
-}
+interface Props { note: string }
 const { note } = Astro.props;
-const dev = import.meta.env.DEV;
 ---
 
-{dev && <span class="todo-chip meta">TODO_SURYODAYA: {note}</span>}
+{import.meta.env.DEV && <span class="todo-chip meta">TODO_SURYODAYA: {note}</span>}
 
 <style>
   .todo-chip {

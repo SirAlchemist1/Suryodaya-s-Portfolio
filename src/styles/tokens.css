@@ -1,11 +1,10 @@
 /*
  * Field Notebook (आँकडा) design tokens.
- * Palette is the brief's proposal; replace with values from public/brand/ancoda/colors.json
- * once official Ancoda hexes are supplied. scripts/contrast.ts parses this file.
+ * Palette is the brief's proposal. Replace these values if public/brand/ancoda/colors.json arrives.
+ * scripts/contrast.ts parses this file.
  */
 
 :root {
-  /* Raw palette */
   --obsidian: #0b0f0e;
   --obsidian-2: #121816;
   --line-dark: #1f2a26;
@@ -20,14 +19,12 @@
   --fg-dark: #f2f4f3;
   --fg-dark-muted: #9aa6a0;
 
-  /* Status chips: filled, with --chip-ink text */
   --status-under-review: #f5b83d;
   --status-in-progress: #7cc4fa;
   --status-coming-soon: #a8a29e;
   --status-deployed: #10b981;
   --chip-ink: #0b0f0e;
 
-  /* Spacing (8px grid) */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -39,7 +36,6 @@
   --space-24: 96px;
   --space-32: 128px;
 
-  /* Type scale (rem) */
   --fs-micro: 0.8125rem;
   --fs-small: 0.9375rem;
   --fs-body: 1.0625rem;
@@ -53,13 +49,11 @@
   --measure: 66ch;
   --content-max: 720px;
 
-  /* Motion */
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur-1: 120ms;
   --dur-2: 200ms;
   --dur-3: 280ms;
 
-  /* Semantic: dark (default) */
   --bg: var(--obsidian);
   --bg-2: var(--obsidian-2);
   --line: var(--line-dark);

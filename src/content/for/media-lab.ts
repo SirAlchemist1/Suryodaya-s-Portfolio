@@ -142,7 +142,7 @@ export const mediaLab = {
         `${danta.name} is a clinical AI scribe for hospitals in Nepal.`,
         `${dantaSpeech}. Notes come from ${dantaNotes.charAt(0).toLowerCase()}${dantaNotes.slice(1)}.`,
         `${dantaDoctors.replace(/^Used by /i, '').replace(/\.$/, '')} use it.`,
-        `It was built at ${ancoda.legalName.replace(' Pvt. Ltd.', '')}, which I founded, and it was a top-5 finalist (nominee) for Best Product at the ICT Award 2026 in Nepal.`,
+        `It was built at ${ancoda.legalName.replace(' Pvt. Ltd.', '')}, which I founded. ${dantaIct}.`,
       ].join(' '),
       links: [],
     },

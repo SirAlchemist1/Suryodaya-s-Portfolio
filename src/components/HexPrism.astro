@@ -1,26 +1,11 @@
 ---
-/*
- * Generic hexagonal prism: the single site motif (mark, hero, divider).
- * Plain geometry, not the Ancoda logo.
- */
-interface Props {
-  size?: 'mark' | 'hero' | 'divider';
-  class?: string;
-}
-
+interface Props { size?: 'mark' | 'hero' | 'divider'; class?: string }
 const { size = 'mark', class: className } = Astro.props;
-const px = { mark: 28, hero: 280, divider: 20 }[size];
+const px = { mark: 28, hero: 220, divider: 20 }[size];
 const stroke = size === 'hero' ? 1 : 2.5;
 ---
 
-<svg
-  class:list={['hex-prism', `hex-${size}`, className]}
-  width={px}
-  height={px}
-  viewBox="0 0 100 100"
-  aria-hidden="true"
-  focusable="false"
->
+<svg class:list={['hex-prism', `hex-${size}`, className]} width={px} height={px} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
   <g stroke="var(--emerald)" stroke-width={stroke} stroke-linejoin="round" vector-effect="non-scaling-stroke">
     <polygon points="14,28 32,40 32,84 14,72" fill="#0B0F0E"></polygon>
     <polygon points="32,40 68,40 68,84 32,84" fill="#121816"></polygon>
@@ -30,22 +15,10 @@ const stroke = size === 'hero' ? 1 : 2.5;
 </svg>
 
 <style>
-  .hex-prism {
-    display: block;
-    flex: none;
-  }
-  .hex-hero {
-    width: 100%;
-    max-width: 280px;
-    height: auto;
-    transition: transform var(--dur-3) var(--ease);
-  }
-  .hex-hero:hover {
-    transform: rotate(8deg);
-  }
+  .hex-prism { display: block; flex: none; }
+  .hex-hero { width: min(220px, 100%); height: auto; transition: transform var(--dur-3) var(--ease); }
+  .hex-hero:hover { transform: rotate(8deg); }
   @media (prefers-reduced-motion: reduce) {
-    .hex-hero:hover {
-      transform: none;
-    }
+    .hex-hero:hover { transform: none; }
   }
 </style>

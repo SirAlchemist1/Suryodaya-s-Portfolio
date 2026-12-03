@@ -3,15 +3,10 @@ description: Logo and trademark handling
 alwaysApply: true
 ---
 
-# Logos and trademarks
+# Logos
 
-- NEVER draw, trace, recreate, recolor, or AI-generate any logo. If no official file exists in `public/logos/` or `public/brand/`, render `<LogoSlot org="…" />`: a dashed "LOGO: <org> — drop official SVG here" box in dev, plain-text org name in production.
-- Institutions default to TEXT: Harvard, Mass Eye and Ear, HMS, UMD, DTU, ICCR, PRI, Nepal Rastra Bank, Nepal Electricity Authority, Springer, CVPR/CVF, IEEE.
-- Allowed logo uses (official, unmodified, user-supplied files only):
-  - arXiv logomark: only as a link to his arXiv papers.
-  - GitHub mark / Hugging Face logo: only as links to his GitHub / HF repos.
-  - NVIDIA Inception badge: /ancoda only; ≥30px tall, no larger than the Ancoda logo, unaltered, wording "Member of the NVIDIA Inception program", NVIDIA's trademark line in /colophon.
-  - Ancoda logo: from `public/brand/ancoda/` only.
-- Tech-stack icons: simple-icons, monochrome `currentColor`, ≤16px, `aria-hidden` with text labels; credit Simple Icons (CC0) and owners' trademarks in /colophon.
-- No logo walls, no "As seen in".
-- The hex-prism motif (`HexPrism.astro`) is generic geometry, not a logo; do not restyle it to imitate any brand mark.
+Never draw, trace, recolor, or generate a logo. Without an official file, use `LogoSlot`: a dashed drop hint in dev, the organization name as text in production.
+
+Harvard, Mass Eye and Ear, UMD, DTU, ICCR, PRI, Nepal Rastra Bank, Springer, CVPR, and IEEE stay as text.
+
+arXiv, GitHub, and Hugging Face marks are links only. The NVIDIA Inception badge, once supplied, appears only on the Ancoda page, unaltered, at least 30px tall and no larger than the Ancoda logo, with the line "Member of the NVIDIA Inception program".

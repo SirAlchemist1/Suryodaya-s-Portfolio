@@ -1,6 +1,5 @@
 # build output
 dist/
-# generated types
 .astro/
 
 # dependencies
@@ -14,8 +13,7 @@ pnpm-debug.log*
 
 # environment variables
 .env
-.env.production
-.env.local
+.env.*
 
 # macOS / editors
 .DS_Store
@@ -23,9 +21,10 @@ pnpm-debug.log*
 .vscode/*
 !.vscode/extensions.json
 
-# archived v1 source (mined in Phase 2, then deleted)
+# archived v1 source
 _archive/
 
 # test output
 test-results/
 playwright-report/
+blob-report/

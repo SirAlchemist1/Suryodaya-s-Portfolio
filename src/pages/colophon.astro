@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Colophon">
+  <h1>Colophon</h1>
+  <p>This site is a static Astro build with TypeScript, Tailwind CSS, and MDX.</p>
+  <h2>Fonts</h2>
+  <ul>
+    <li>Instrument Serif</li>
+    <li>IBM Plex Sans</li>
+    <li>IBM Plex Sans Devanagari</li>
+    <li>Noto Serif Devanagari</li>
+    <li>IBM Plex Mono</li>
+  </ul>
+  <p>The fonts are self-hosted. No request leaves for a font service.</p>
+  <p class="meta">Trademark notices are added with the polish pass.</p>
+  {import.meta.env.DEV && <p class="meta">Media inventory: <a href="/dev/media">/dev/media</a>.</p>}
+</BaseLayout>
+
+<style>
+  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-4); }
+  h2 { font-size: var(--fs-xl); }
+</style>

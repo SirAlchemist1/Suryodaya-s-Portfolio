@@ -1,93 +1,50 @@
 ---
 interface Props {
   device: 'laptop' | 'phone' | 'browser';
-  /** Real URL shown in the browser chrome (from content). */
   url?: string;
-  class?: string;
 }
-
-const { device, url, class: className } = Astro.props;
+const { device, url } = Astro.props;
 const aspect = { laptop: '16/10', phone: '9/19.5', browser: '16/9' }[device];
 ---
 
-<div class:list={['device', `device-${device}`, className]}>
+<div class:list={['device', `device-${device}`]}>
   {
     device === 'browser' && (
-      <div class="browser-chrome" aria-hidden={url ? undefined : 'true'}>
-        <span class="dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
+      <div class="browser-chrome">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
         {url && <span class="url meta">{url.replace(/^https?:\/\//, '')}</span>}
       </div>
     )
   }
-  <div class="screen" style={`aspect-ratio: ${aspect}`}>
-    <slot />
-  </div>
-  {device === 'laptop' && <div class="laptop-base" aria-hidden="true" />}
+  <div class="screen" style={`aspect-ratio: ${aspect}`}><slot /></div>
+  {device === 'laptop' && <div class="laptop-base" aria-hidden="true"></div>}
 </div>
 
 <style>
-  .device {
-    width: 100%;
-  }
-  .screen {
-    position: relative;
-    overflow: hidden;
-    background: var(--bg-2);
-  }
+  .device { width: 100%; }
+  .screen { position: relative; overflow: hidden; background: var(--bg-2); }
   .device-laptop .screen {
     border: 10px solid var(--obsidian-2);
     border-bottom-width: 14px;
     border-radius: 10px 10px 0 0;
     box-shadow: 0 0 0 1px var(--line);
   }
-  .laptop-base {
-    height: 12px;
-    margin: 0 -6%;
-    background: var(--line);
-    border-radius: 0 0 10px 10px;
-  }
-  .device-phone {
-    max-width: 280px;
-  }
+  .laptop-base { height: 12px; margin: 0 -6%; background: var(--line); border-radius: 0 0 10px 10px; }
+  .device-phone { max-width: 240px; }
   .device-phone .screen {
     border: 8px solid var(--obsidian-2);
-    border-radius: 32px;
+    border-radius: 28px;
     box-shadow: 0 0 0 1px var(--line);
   }
-  .device-browser {
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    overflow: hidden;
-  }
+  .device-browser { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
   .browser-chrome {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    padding: var(--space-2) var(--space-3);
-    background: var(--bg-2);
-    border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; gap: var(--space-3);
+    padding: var(--space-2) var(--space-3); background: var(--bg-2); border-bottom: 1px solid var(--line);
   }
-  .dots {
-    display: flex;
-    gap: 6px;
-  }
-  .dots i {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--line);
-  }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--line); }
   .url {
-    flex: 1;
-    padding: 2px var(--space-2);
-    background: var(--bg);
-    border-radius: 4px;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    flex: 1; padding: 2px var(--space-2); background: var(--bg); border-radius: 4px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
   }
 </style>

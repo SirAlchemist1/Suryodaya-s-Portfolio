@@ -1,0 +1,58 @@
+---
+import WorkRow from '../../components/WorkRow.astro';
+import type { CatalogItem } from '../../lib/catalog';
+import { productRows, researchPages, ventureRows } from '../../lib/catalog';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const productOnly = new Set(['danta-med', 'parichaya-ai', 'ancoda-atlas', 'nepali-ocr', 'drones']);
+const both = new Set(['tinyace', 'devanagari-tokenizer']);
+
+const rows: { item: CatalogItem; groups: string[] }[] = [
+  ...researchPages.map((item) => ({
+    item,
+    groups: item.group === 'policy' ? ['policy'] : both.has(item.slug) ? ['research', 'products'] : ['research'],
+  })),
+  ...productRows.filter((item) => productOnly.has(item.slug)).map((item) => ({ item, groups: ['products'] })),
+  ...ventureRows.map((item) => ({ item, groups: ['ventures'] })),
+];
+
+const filters = [
+  { id: 'all', href: '/research', label: 'All' },
+  { id: 'research', href: '/research?type=research', label: 'Research' },
+  { id: 'products', href: '/research?type=products', label: 'Products' },
+  { id: 'policy', href: '/research?type=policy', label: 'Policy' },
+  { id: 'ventures', href: '/research?type=ventures', label: 'Ventures' },
+];
+---
+
+<BaseLayout title="Research">
+  <h1>Lab notebook</h1>
+  <nav class="filters" aria-label="Filter work" data-filters>
+    {filters.map((filter) => <a href={filter.href} data-filter={filter.id}>{filter.label}</a>)}
+  </nav>
+  <ol class="plain" data-rows>
+    {rows.map((row) => <WorkRow item={row.item} groups={row.groups} />)}
+  </ol>
+</BaseLayout>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const type = params.get('type');
+  const active = type && ['research', 'products', 'policy', 'ventures'].includes(type) ? type : 'all';
+  document.querySelectorAll<HTMLAnchorElement>('[data-filter]').forEach((link) => {
+    if (link.dataset.filter === active) link.setAttribute('aria-current', 'page');
+  });
+  if (active !== 'all') {
+    document.querySelectorAll<HTMLElement>('[data-groups]').forEach((row) => {
+      const groups = (row.dataset.groups ?? '').split(' ');
+      row.hidden = !groups.includes(active);
+    });
+  }
+</script>
+
+<style>
+  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-6); }
+  .filters { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6); }
+  .filters a { color: var(--fg-muted); text-decoration: none; }
+  .filters a[aria-current='page'] { color: var(--fg); }
+</style>

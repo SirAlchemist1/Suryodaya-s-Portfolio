@@ -1,17 +1,15 @@
-# Suryodaya Bikram Shahi — Portfolio
+# Suryodaya Bikram Shahi
 
-Personal research-founder site. Astro (static) · Tailwind CSS v4 · MDX · React islands · "Field Notebook" design system.
-
-## Develop
+Personal research site. Astro, TypeScript, Tailwind CSS, MDX.
 
 ```bash
 pnpm install
-pnpm dev        # http://localhost:4321
+pnpm dev
 pnpm build
-pnpm check      # types
-pnpm contrast   # WCAG AA check for design tokens
+pnpm facts:check
+pnpm test
 ```
 
-`/styleguide` shows every token and component in both themes.
+Facts live only in `src/content/profile.ts`. Drop images at the paths listed on `/dev/media`, and a CV at `public/cv/Suryodaya_Shahi_CV.pdf`.
 
-Content, media and deployment docs arrive with Phase 2 and Phase 5. The previous static site is archived in `legacy/`.
+The previous static site is in `legacy/`.

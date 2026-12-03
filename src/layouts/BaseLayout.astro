@@ -13,17 +13,15 @@ import '@fontsource/instrument-serif/latin-400-italic.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
-
 import { site } from '../data/site';
-import Rail from '../components/shell/Rail.astro';
 import MobileBar from '../components/shell/MobileBar.astro';
+import Rail from '../components/shell/Rail.astro';
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
 }
-
 const { title, description, noindex = false } = Astro.props;
 const fullTitle = title ? site.titleTemplate.replace('%s', title) : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
@@ -49,37 +47,25 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
         document.documentElement.dataset.theme = pref ?? (light ? 'light' : 'dark');
       })();
     </script>
-    <slot name="head" />
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
     <div class="notebook">
-      <div class="notebook-rail">
-        <Rail />
-      </div>
-      <div class="notebook-bar">
-        <MobileBar />
-      </div>
+      <div class="notebook-rail"><Rail /></div>
+      <div class="notebook-bar"><MobileBar /></div>
       <main id="main" class="notebook-main">
         <slot />
+        <footer class="colophon-link meta"><a href="/colophon">Colophon</a></footer>
       </main>
     </div>
   </body>
 </html>
 
 <style>
-  .notebook {
-    max-width: 1120px;
-    margin: 0 auto;
-    padding: 0 var(--space-6);
-  }
-  .notebook-rail {
-    display: none;
-  }
-  .notebook-main {
-    max-width: var(--content-max);
-    padding: var(--space-12) 0 var(--space-24);
-  }
+  .notebook { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-6); }
+  .notebook-rail { display: none; }
+  .notebook-main { max-width: var(--content-max); padding: var(--space-12) 0 var(--space-24); }
+  .colophon-link { margin-top: var(--space-16); }
   @media (min-width: 1024px) {
     .notebook {
       display: grid;
@@ -87,15 +73,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
       gap: var(--space-16);
       padding: 0 var(--space-12);
     }
-    .notebook-rail {
-      display: block;
-      border-right: 1px solid var(--line);
-    }
-    .notebook-bar {
-      display: none;
-    }
-    .notebook-main {
-      padding-top: var(--space-16);
-    }
+    .notebook-rail { display: block; border-right: 1px solid var(--line); }
+    .notebook-bar { display: none; }
+    .notebook-main { padding-top: var(--space-16); }
   }
 </style>

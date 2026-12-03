@@ -1,25 +1,19 @@
 ---
-description: Fact rules for all biographical and project content
+description: Fact rules for biographical and project content
 globs: src/content/**,src/pages/**,**/*.mdx
 alwaysApply: false
 ---
 
-# Content facts (hard constraints)
+# Content facts
 
-1. Use ONLY facts in `src/content/profile.ts`. If a section needs a missing fact, render `<TodoChip note="…" />` (dev only) and omit the element in production.
-2. Never invent metrics, users, revenue, funding, awards, quotes, testimonials, press, partners, affiliations, co-authors, citation counts, or dates.
-3. He is "Founder" (never "co-founder") and "Executive Chairman" of Ancoda Labs. Never "CEO" (except "stepped down as CEO"). "Co-founder & CTO" appears only for Kaushala.
-4. VISTA is "under review" at CVPR 2027 — never "accepted" or "to appear".
-5. Tokenizer paper: venue TBD — never name a conference.
-6. No VioPose or Vio-DDSP paper. No publications beyond the four in profile.ts.
-7. Danta Med: "Top 5 finalist / nominee" and "national nominee" only — never "winner". Never write "patient data never leaves the hospital".
-8. Tarka: strategic compute partner only; he is NOT a Tarka founder. Never mention a Tarka coding platform or HimalayaAI Labs.
-9. OCR = "coming soon"; drones = "exploration in progress"; TinyACE = "in progress".
-10. Never list Samriddhi.
-11. Harvard: "Research Intern, Harvard Ophthalmology AI & Robotics Lab (Mass Eye and Ear / Harvard Medical School)". Never imply Harvard student, alum, or employee; DCE is a summer course only.
-12. Policy phrasing stays modest: "contributed inputs … forwarded to the Prime Minister's Office". Never "advised the Prime Minister".
-13. GPA exactly "3.888/4.0"; CGPA "8.22/10".
-14. No email/phone/address unless provided in profile.ts.
-15. `pnpm facts:check` greps built HTML for banned phrases and must pass before deploy.
+Use only `src/content/profile.ts`. Missing facts render `TodoChip` in dev and nothing in production.
 
-Every status shown to readers comes from the `status`/`statusLabel` fields, rendered with `<StatusChip>`.
+- Founder and Executive Chairman of Ancoda Labs. Never CEO, except "Stepped down as CEO". Never co-founder of Ancoda.
+- VISTA is under review at CVPR 2027. Never accepted or "to appear".
+- Tokenizer venue stays TBD.
+- No VioPose paper. No publications beyond the four.
+- Danta Med is a finalist/nominee, never a winner. Never write that patient data never leaves the hospital.
+- Tarka is a strategic compute partner only. Never mention HimalayaAI Labs or Samriddhi.
+- OCR is coming soon. Drones are exploration. TinyACE is in progress.
+- GPA is 3.888/4.0. CGPA is 8.22/10.
+- No email unless `person.links.email` is set.

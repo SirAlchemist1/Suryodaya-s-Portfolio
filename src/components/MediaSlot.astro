@@ -1,9 +1,5 @@
 ---
-import type { ImageMetadata } from 'astro';
-import { Picture } from 'astro:assets';
-
-export type Aspect = '16/9' | '4/3' | '3/4' | '1/1' | '9/19.5' | '3/2' | '4/5' | '16/10';
-export type MediaKind = 'image' | 'video' | 'figure' | 'logo' | 'headshot';
+import type { Aspect, MediaKind } from '../content/media';
 
 interface Props {
   id: string;
@@ -11,19 +7,14 @@ interface Props {
   aspect: Aspect;
   label: string;
   alt: string;
-  /** Where the file should be dropped, shown in the placeholder. */
   path: string;
-  src?: ImageMetadata | string;
-  /** Optional WebM alternative for videos. */
-  webm?: string;
+  src?: string;
   poster?: string;
   caption?: string;
-  /** Fill the parent instead of keeping the aspect box (used inside DeviceFrame). */
   fill?: boolean;
 }
 
-const { id, kind, aspect, label, alt, path, src, webm, poster, caption, fill = false } = Astro.props;
-
+const { id, kind, aspect, label, alt, path, src, poster, caption, fill = false } = Astro.props;
 const recommended: Record<Aspect, string> = {
   '16/9': '1920×1080',
   '4/3': '1600×1200',
@@ -34,11 +25,11 @@ const recommended: Record<Aspect, string> = {
   '4/5': '1200×1500',
   '16/10': '1920×1200',
 };
-
 const [aw, ah] = aspect.split('/').map(Number);
-const baseWidth = 1600;
-const baseHeight = Math.round((baseWidth * ah) / aw);
-const isVideo = kind === 'video';
+const width = 1600;
+const height = Math.round((width * ah) / aw);
+const dev = import.meta.env.DEV;
+if (!src && !dev) return;
 ---
 
 <figure class:list={['media-slot', { 'is-fill': fill }]} data-media-id={id} data-filled={src ? 'true' : 'false'}>
@@ -46,22 +37,15 @@ const isVideo = kind === 'video';
     {
       !src ? (
         <div class="media-empty dot-grid" role="img" aria-label={`Placeholder: ${alt}`}>
-          <span class="meta">
-            PREVIEW: {label} — drop file at {path}
-          </span>
-          <span class="meta">
-            {aspect} · {recommended[aspect]}px recommended
-          </span>
+          <span class="meta">PREVIEW: {label} — drop file at {path}</span>
+          <span class="meta">{aspect} · {recommended[aspect]}px recommended</span>
         </div>
-      ) : isVideo ? (
+      ) : kind === 'video' ? (
         <video controls muted playsinline preload="none" poster={poster} aria-label={alt}>
-          {webm && <source src={webm} type="video/webm" />}
-          <source src={src as string} type="video/mp4" />
+          <source src={src} type="video/mp4" />
         </video>
-      ) : typeof src === 'string' ? (
-        <img src={src} alt={alt} width={baseWidth} height={baseHeight} loading="lazy" decoding="async" />
       ) : (
-        <Picture src={src} alt={alt} formats={['avif', 'webp']} width={baseWidth} loading="lazy" />
+        <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
       )
     }
   </div>
@@ -69,25 +53,10 @@ const isVideo = kind === 'video';
 </figure>
 
 <style>
-  .media-slot {
-    margin: 0;
-  }
-  .media-slot.is-fill,
-  .is-fill .media-box {
-    height: 100%;
-  }
-  .media-box {
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    background: var(--bg-2);
-  }
-  .media-box :is(img, video) {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
+  .media-slot { margin: 0; }
+  .media-slot.is-fill, .is-fill .media-box { height: 100%; }
+  .media-box { position: relative; width: 100%; overflow: hidden; background: var(--bg-2); }
+  .media-box :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .media-empty {
     position: absolute;
     inset: 0;
@@ -100,7 +69,5 @@ const isVideo = kind === 'video';
     text-align: center;
     overflow-wrap: anywhere;
   }
-  figcaption {
-    margin-top: var(--space-2);
-  }
+  figcaption { margin-top: var(--space-2); }
 </style>

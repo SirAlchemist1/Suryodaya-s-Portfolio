@@ -1,0 +1,28 @@
+---
+import { existsSync } from 'node:fs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const pdf = '/cv/Suryodaya_Shahi_CV.pdf';
+const hasPdf = existsSync(`public${pdf}`);
+const dev = import.meta.env.DEV;
+---
+
+<BaseLayout title="CV">
+  <h1>CV</h1>
+  {
+    hasPdf ? (
+      <>
+        <p><a href={pdf} download>Download CV (PDF)</a></p>
+        <iframe title="CV" src={pdf}></iframe>
+      </>
+    ) : dev ? (
+      <p class="cv-slot meta">CV: drop file at /public/cv/Suryodaya_Shahi_CV.pdf</p>
+    ) : null
+  }
+</BaseLayout>
+
+<style>
+  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-4); }
+  .cv-slot { padding: var(--space-8); border: 1px dashed var(--fg-muted); }
+  iframe { width: 100%; height: 80vh; border: 1px solid var(--line); background: var(--bg-2); }
+</style>

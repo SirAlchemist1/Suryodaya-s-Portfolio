@@ -1,17 +1,10 @@
 ---
-/*
- * Official logo files only (never drawn, traced, recolored or generated).
- * Without a file: dashed slot in dev, plain-text org name in production.
- */
 interface Props {
   org: string;
-  /** Path under /public to an official, unmodified file. */
   src?: string;
-  /** Required when the logo is a link (arXiv, GitHub, Hugging Face). */
   href?: string;
   height?: number;
 }
-
 const { org, src, href, height = 24 } = Astro.props;
 const dev = import.meta.env.DEV;
 const Tag = href ? 'a' : 'span';
@@ -30,16 +23,7 @@ const Tag = href ? 'a' : 'span';
 </Tag>
 
 <style>
-  .logo-slot {
-    display: inline-flex;
-    align-items: center;
-    color: var(--fg);
-  }
-  .logo-empty {
-    padding: var(--space-1) var(--space-3);
-    border: 1px dashed var(--fg-muted);
-  }
-  .logo-text {
-    font-size: var(--fs-small);
-  }
+  .logo-slot { display: inline-flex; align-items: center; color: var(--fg); }
+  .logo-empty { padding: var(--space-1) var(--space-3); border: 1px dashed var(--fg-muted); }
+  .logo-text { font-size: var(--fs-small); }
 </style>

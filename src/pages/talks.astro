@@ -1,0 +1,51 @@
+---
+import MediaSlot from '../components/MediaSlot.astro';
+import TodoChip from '../components/TodoChip.astro';
+import { mediaById } from '../content/media';
+import { experience, talks } from '../content/profile';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const fellowship = experience.find((item) => item.org.includes('Policy Research Institute'));
+const photo = mediaById('talk-nrb');
+const dev = import.meta.env.DEV;
+const listed = talks.filter((talk) => talk.host || dev);
+---
+
+<BaseLayout title="Talks and policy">
+  <h1>Talks and policy</h1>
+  {
+    fellowship && (
+      <section class="block">
+        <h2>{fellowship.role}</h2>
+        <p>{fellowship.org}</p>
+        {'start' in fellowship && fellowship.start && <p class="meta">{fellowship.start} – {fellowship.end}</p>}
+        <ul>{fellowship.bullets.map((bullet) => <li>{bullet}</li>)}</ul>
+      </section>
+    )
+  }
+  <section class="block">
+    <h2>Talks</h2>
+    <ol class="plain talks">
+      {
+        listed.map((talk) => (
+          <li>
+            <p class="title">{talk.title}</p>
+            {(talk.host || talk.date) && (
+              <p class="meta">{[talk.host, talk.date].filter(Boolean).join(' · ')}</p>
+            )}
+            {!talk.host && <TodoChip note="talk host" />}
+          </li>
+        ))
+      }
+    </ol>
+    <MediaSlot {...photo} />
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { font-size: var(--fs-3xl); margin: 0; }
+  .talks { display: grid; }
+  .talks li { padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+  .title { margin: 0; font-size: var(--fs-lg); }
+  .talks .meta { margin: var(--space-1) 0 0; }
+</style>

@@ -1,0 +1,44 @@
+---
+import Bibtex from '../components/Bibtex.astro';
+import StatusChip from '../components/StatusChip.astro';
+import { papers } from '../lib/catalog';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Publications">
+  <h1>Publications</h1>
+  <ol class="plain pubs">
+    {
+      papers.map((paper) => (
+        <li>
+          <h2><a href={paper.href}>{paper.title}</a></h2>
+          {paper.status && <p><StatusChip status={paper.status} label={paper.statusLabel} /></p>}
+          {paper.role && <p>{paper.role}</p>}
+          {paper.venue && paper.status === 'published' && <p>{paper.venue}</p>}
+          {paper.when && <p class="meta">{paper.when}</p>}
+          {paper.authors && (
+            <p>
+              {paper.authors.map((name, index) => (
+                <>
+                  {index > 0 && ', '}
+                  {name.includes('Suryodaya') ? <strong>{name}</strong> : name}
+                </>
+              ))}
+            </p>
+          )}
+          <ul class="plain">
+            {paper.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+          </ul>
+          {paper.bibtex && <Bibtex value={paper.bibtex} />}
+        </li>
+      ))
+    }
+  </ol>
+</BaseLayout>
+
+<style>
+  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-8); }
+  .pubs { display: grid; gap: var(--space-12); }
+  .pubs h2 { font-size: var(--fs-xl); margin: 0 0 var(--space-3); }
+  .pubs > li { padding-top: var(--space-6); border-top: 1px solid var(--line); }
+</style>
