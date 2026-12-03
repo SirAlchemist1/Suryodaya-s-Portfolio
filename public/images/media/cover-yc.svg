@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img">
+  <defs><linearGradient id="y" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a1008"/><stop offset="100%" stop-color="#33200e"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#y)"/>
+  <text x="48" y="72" fill="#f26522" font-family="ui-monospace,monospace" font-size="13" letter-spacing="0.14em">Y COMBINATOR</text>
+  <text x="48" y="140" fill="#fff" font-family="Georgia,serif" font-size="34" font-weight="600">AI Startup School</text>
+  <text x="48" y="182" fill="#e8c4a8" font-family="system-ui,sans-serif" font-size="17">Day 2 notes — agents &amp; Software 3.0</text>
+  <rect x="48" y="230" width="64" height="3" fill="#f26522"/>
+</svg>

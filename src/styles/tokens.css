@@ -1,0 +1,104 @@
+/*
+ * Field Notebook (आँकडा) design tokens.
+ * Palette is the brief's proposal; replace with values from public/brand/ancoda/colors.json
+ * once official Ancoda hexes are supplied. scripts/contrast.ts parses this file.
+ */
+
+:root {
+  /* Raw palette */
+  --obsidian: #0b0f0e;
+  --obsidian-2: #121816;
+  --line-dark: #1f2a26;
+  --paper: #f6f5f1;
+  --paper-2: #eceae3;
+  --line-light: #d9d6cc;
+  --emerald: #10b981;
+  --emerald-ink: #047857;
+  --emerald-glow: rgba(16, 185, 129, 0.14);
+  --ink: #0b0f0e;
+  --ink-muted: #4b5550;
+  --fg-dark: #f2f4f3;
+  --fg-dark-muted: #9aa6a0;
+
+  /* Status chips: filled, with --chip-ink text */
+  --status-under-review: #f5b83d;
+  --status-in-progress: #7cc4fa;
+  --status-coming-soon: #a8a29e;
+  --status-deployed: #10b981;
+  --chip-ink: #0b0f0e;
+
+  /* Spacing (8px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Type scale (rem) */
+  --fs-micro: 0.8125rem;
+  --fs-small: 0.9375rem;
+  --fs-body: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.625rem;
+  --fs-2xl: 2.25rem;
+  --fs-3xl: 3.25rem;
+  --fs-hero: 4.5rem;
+  --lh-body: 1.55;
+  --lh-display: 1.1;
+  --measure: 66ch;
+  --content-max: 720px;
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 280ms;
+
+  /* Semantic: dark (default) */
+  --bg: var(--obsidian);
+  --bg-2: var(--obsidian-2);
+  --line: var(--line-dark);
+  --fg: var(--fg-dark);
+  --fg-muted: var(--fg-dark-muted);
+  --accent: var(--emerald);
+  --link: var(--emerald);
+  --glow: var(--emerald-glow);
+  --focus: var(--emerald);
+  --grid-dot: rgba(242, 244, 243, 0.04);
+  color-scheme: dark;
+}
+
+:root[data-theme='light'] {
+  --bg: var(--paper);
+  --bg-2: var(--paper-2);
+  --line: var(--line-light);
+  --fg: var(--ink);
+  --fg-muted: var(--ink-muted);
+  --accent: var(--emerald-ink);
+  --link: var(--emerald-ink);
+  --glow: rgba(4, 120, 87, 0.08);
+  --focus: var(--emerald-ink);
+  --grid-dot: rgba(11, 15, 14, 0.04);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: var(--paper);
+    --bg-2: var(--paper-2);
+    --line: var(--line-light);
+    --fg: var(--ink);
+    --fg-muted: var(--ink-muted);
+    --accent: var(--emerald-ink);
+    --link: var(--emerald-ink);
+    --glow: rgba(4, 120, 87, 0.08);
+    --focus: var(--emerald-ink);
+    --grid-dot: rgba(11, 15, 14, 0.04);
+    color-scheme: light;
+  }
+}

@@ -1,0 +1,6 @@
+dist
+.astro
+_archive
+legacy
+pnpm-lock.yaml
+public

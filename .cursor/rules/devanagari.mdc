@@ -1,0 +1,13 @@
+---
+description: When editing Devanagari text, fonts, or the tokenizer playground
+alwaysApply: false
+---
+
+# Devanagari
+
+- Wrap every Devanagari run in an element with `lang="ne"` (global.css switches fonts on `:lang(ne)`).
+- Fonts: IBM Plex Sans Devanagari for body/UI, Noto Serif Devanagari for display. Both are self-hosted via @fontsource and imported in BaseLayout; no CDN.
+- Never substitute transliteration or images for the script. Never guess spellings: his Devanagari name comes only from `person.nameDevanagari` in profile.ts; if null, render nothing (TodoChip in dev).
+- The tokenizer playground is a demo: label it "Demo: shows why splitting inside a letter unit (akshara) breaks Devanagari. This is NOT the released Ancoda tokenizer." and link to the real one on Hugging Face. No paper-result claims.
+- Grapheme clusters come from `Intl.Segmenter('ne', { granularity: 'grapheme' })`; results depend on the browser's Unicode version.
+- Preset chips need `aria-label`s that include code points.

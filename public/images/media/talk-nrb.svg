@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1f17"/>
+      <stop offset="100%" stop-color="#143d2c"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#g)"/>
+  <circle cx="520" cy="80" r="90" fill="#1f6b4a" opacity="0.35"/>
+  <circle cx="80" cy="300" r="120" fill="#0e2f22" opacity="0.8"/>
+  <text x="48" y="72" fill="#9ad4b5" font-family="ui-monospace,monospace" font-size="14" letter-spacing="0.12em">NEPAL RASTRA BANK</text>
+  <text x="48" y="140" fill="#fff" font-family="Georgia,serif" font-size="36" font-weight="600">AI for central banks</text>
+  <text x="48" y="182" fill="#c8e6d6" font-family="system-ui,sans-serif" font-size="18">Implications for the financial sector &amp; the broader economy</text>
+  <rect x="48" y="230" width="72" height="3" fill="#6bcf9a"/>
+  <text x="48" y="270" fill="#9ad4b5" font-family="ui-monospace,monospace" font-size="13">Talk · Kathmandu · 2026</text>
+</svg>

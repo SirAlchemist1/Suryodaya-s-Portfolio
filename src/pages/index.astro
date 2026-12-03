@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HexPrism from '../components/HexPrism.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout>
+  <section class="dot-grid hero">
+    <h1>{site.title}</h1>
+    <p class="meta">Site in progress. Content pages arrive in Phase 2.</p>
+    <a href="/styleguide">View the styleguide</a>
+  </section>
+  <HexPrism size="hero" class="hero-prism" />
+</BaseLayout>
+
+<style>
+  .hero {
+    padding: var(--space-12) 0;
+  }
+  h1 {
+    font-size: clamp(var(--fs-2xl), 7vw, var(--fs-hero));
+    margin: 0 0 var(--space-4);
+  }
+  .hero-prism {
+    margin-top: var(--space-8);
+  }
+</style>

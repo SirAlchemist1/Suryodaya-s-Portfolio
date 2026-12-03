@@ -1,0 +1,101 @@
+---
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-sans/latin-ext-400.css';
+import '@fontsource/ibm-plex-sans-devanagari/devanagari-400.css';
+import '@fontsource/ibm-plex-sans-devanagari/devanagari-500.css';
+import '@fontsource/ibm-plex-sans-devanagari/devanagari-600.css';
+import '@fontsource/noto-serif-devanagari/devanagari-400.css';
+import '@fontsource/noto-serif-devanagari/devanagari-600.css';
+import '@fontsource/instrument-serif/latin-400.css';
+import '@fontsource/instrument-serif/latin-400-italic.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '../styles/global.css';
+
+import { site } from '../data/site';
+import Rail from '../components/shell/Rail.astro';
+import MobileBar from '../components/shell/MobileBar.astro';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex = false } = Astro.props;
+const fullTitle = title ? site.titleTemplate.replace('%s', title) : site.title;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0B0F0E" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)" />
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('theme');
+        const pref = stored === 'light' || stored === 'dark' ? stored : null;
+        const light = window.matchMedia('(prefers-color-scheme: light)').matches;
+        document.documentElement.dataset.theme = pref ?? (light ? 'light' : 'dark');
+      })();
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+    <div class="notebook">
+      <div class="notebook-rail">
+        <Rail />
+      </div>
+      <div class="notebook-bar">
+        <MobileBar />
+      </div>
+      <main id="main" class="notebook-main">
+        <slot />
+      </main>
+    </div>
+  </body>
+</html>
+
+<style>
+  .notebook {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 var(--space-6);
+  }
+  .notebook-rail {
+    display: none;
+  }
+  .notebook-main {
+    max-width: var(--content-max);
+    padding: var(--space-12) 0 var(--space-24);
+  }
+  @media (min-width: 1024px) {
+    .notebook {
+      display: grid;
+      grid-template-columns: 280px minmax(0, var(--content-max));
+      gap: var(--space-16);
+      padding: 0 var(--space-12);
+    }
+    .notebook-rail {
+      display: block;
+      border-right: 1px solid var(--line);
+    }
+    .notebook-bar {
+      display: none;
+    }
+    .notebook-main {
+      padding-top: var(--space-16);
+    }
+  }
+</style>

@@ -1,0 +1,313 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StatusChip from '../components/StatusChip.astro';
+import MediaSlot, { type Aspect } from '../components/MediaSlot.astro';
+import LogoSlot from '../components/LogoSlot.astro';
+import TodoChip from '../components/TodoChip.astro';
+import DeviceFrame from '../components/DeviceFrame.astro';
+import HexPrism from '../components/HexPrism.astro';
+import { statusMeta, type Status } from '../lib/status';
+import { checkAll, parseTokens } from '../lib/contrast';
+import tokensCss from '../styles/tokens.css?raw';
+
+const results = checkAll(tokensCss);
+const themes = parseTokens(tokensCss);
+const swatches = [
+  'obsidian', 'obsidian-2', 'line-dark', 'paper', 'paper-2', 'line-light',
+  'emerald', 'emerald-ink', 'ink', 'ink-muted', 'fg-dark', 'fg-dark-muted',
+  'status-under-review', 'status-in-progress', 'status-coming-soon', 'status-deployed',
+];
+const typeScale = [
+  ['hero', '--fs-hero'], ['3xl', '--fs-3xl'], ['2xl', '--fs-2xl'], ['xl', '--fs-xl'],
+  ['lg', '--fs-lg'], ['body', '--fs-body'], ['small', '--fs-small'], ['micro', '--fs-micro'],
+];
+const spacing = [4, 8, 12, 16, 24, 32, 48, 64, 96, 128];
+const aspects: Aspect[] = ['16/9', '4/3', '3/2', '1/1', '4/5', '3/4', '16/10', '9/19.5'];
+const statuses = Object.keys(statusMeta) as Status[];
+---
+
+<BaseLayout title="Styleguide" noindex>
+  <header class="sg-head">
+    <p class="meta">Field Notebook · आँकडा</p>
+    <h1>Styleguide</h1>
+    <p>Tokens and primitives for the site. Toggle the theme from the rail to check both modes.</p>
+  </header>
+
+  <section>
+    <h2><span class="meta">01</span> Color</h2>
+    <ul class="swatches">
+      {
+        swatches.map((name) => (
+          <li>
+            <span class="swatch" style={`background: var(--${name})`} />
+            <span class="meta">--{name}</span>
+            <span class="meta">{themes.dark[name]}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <h3>Contrast (WCAG AA)</h3>
+    <table class="ratios">
+      <thead>
+        <tr><th>Theme</th><th>Pair</th><th>Ratio</th><th>Min</th><th>Result</th></tr>
+      </thead>
+      <tbody>
+        {
+          results.map((r) => (
+            <tr>
+              <td>{r.theme}</td>
+              <td>{r.fg} on {r.bg}</td>
+              <td>{r.ratio.toFixed(2)}</td>
+              <td>{r.min}</td>
+              <td>{r.pass ? 'Pass' : 'Fail'}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="meta">02</span> Type</h2>
+    <ul class="type-scale">
+      {
+        typeScale.map(([name, v]) => (
+          <li>
+            <span class="meta">{name}</span>
+            <span class={name === 'body' || name === 'small' || name === 'micro' ? '' : 'font-display'} style={`font-size: var(${v}); line-height: 1.1`}>
+              Field notes
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="sample-display font-display">Building AI that is <em>accessible</em></p>
+    <p>
+      Body, IBM Plex Sans at 1.0625rem with a 1.55 line-height and a 66ch measure. Lists over cards,
+      hairlines over boxes.
+    </p>
+    <p class="meta">Mono · 2026 · arXiv:0000.00000</p>
+    <h3>Devanagari</h3>
+    <p lang="ne" class="deva-display">नेपालमा एआई</p>
+    <p lang="ne">क्षत्रिय · विद्यार्थी · स्वास्थ्य सेवा · क्षेत्र</p>
+    <p lang="ne" class="meta-deva">आँकडा</p>
+  </section>
+
+  <section>
+    <h2><span class="meta">03</span> Spacing</h2>
+    <ul class="spacing">
+      {
+        spacing.map((s) => (
+          <li>
+            <span class="meta">{s}</span>
+            <span class="bar" style={`width: ${s}px`} />
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="meta">04</span> Status chips</h2>
+    <ul class="chips">
+      {statuses.map((s) => <li><StatusChip status={s} /></li>)}
+    </ul>
+    <p><TodoChip note="example missing fact (dev only)" /></p>
+  </section>
+
+  <section>
+    <h2><span class="meta">05</span> Media slots</h2>
+    <div class="slots">
+      {
+        aspects.map((a) => (
+          <MediaSlot
+            id={`sg-${a}`}
+            kind="image"
+            aspect={a}
+            label={`example ${a}`}
+            alt={`Empty ${a} slot`}
+            path="/public/media/example.jpg"
+          />
+        ))
+      }
+    </div>
+    <h3>Filled</h3>
+    <MediaSlot
+      id="sg-filled"
+      kind="figure"
+      aspect="16/9"
+      label="VISTA pipeline"
+      alt="Styleguide sample of a filled figure slot"
+      path="/public/images/research/vista-pipeline.png"
+      src="/images/research/vista-pipeline.png"
+      caption="Filled slot (sample image)."
+    />
+  </section>
+
+  <section>
+    <h2><span class="meta">06</span> Logo slots</h2>
+    <div class="row">
+      <LogoSlot org="Ancoda Labs" />
+      <LogoSlot org="arXiv" href="https://arxiv.org" />
+    </div>
+    <p class="meta">In production these render as plain text.</p>
+  </section>
+
+  <section>
+    <h2><span class="meta">07</span> Device frames</h2>
+    <div class="devices">
+      <DeviceFrame device="laptop">
+        <MediaSlot id="sg-laptop" kind="image" aspect="16/10" fill label="laptop" alt="Empty laptop screen" path="/public/media/example-laptop.png" />
+      </DeviceFrame>
+      <DeviceFrame device="phone">
+        <MediaSlot id="sg-phone" kind="image" aspect="9/19.5" fill label="phone" alt="Empty phone screen" path="/public/media/example-phone.png" />
+      </DeviceFrame>
+    </div>
+    <DeviceFrame device="browser" url="https://example.com/page">
+      <MediaSlot id="sg-browser" kind="image" aspect="16/9" fill label="browser" alt="Empty browser viewport" path="/public/media/example-browser.png" />
+    </DeviceFrame>
+  </section>
+
+  <section>
+    <h2><span class="meta">08</span> Motif</h2>
+    <div class="row prisms">
+      <HexPrism size="divider" />
+      <HexPrism size="mark" />
+      <HexPrism size="hero" />
+    </div>
+    <p class="meta">Hero prism rotates 8° on hover; static with reduced motion.</p>
+  </section>
+
+  <section>
+    <h2><span class="meta">09</span> Focus & links</h2>
+    <p>Tab through: <a href="#main">a text link</a>, <button type="button" class="btn">a button</button>.</p>
+    <div class="dot-grid grid-demo meta">Hero dotted grid · 24px · 4%</div>
+  </section>
+</BaseLayout>
+
+<style>
+  section {
+    padding: var(--space-12) 0;
+    border-top: 1px solid var(--line);
+  }
+  .sg-head h1 {
+    font-size: var(--fs-3xl);
+    margin: var(--space-2) 0 var(--space-4);
+  }
+  h2 {
+    font-size: var(--fs-2xl);
+    margin: 0 0 var(--space-6);
+    display: flex;
+    gap: var(--space-3);
+    align-items: baseline;
+  }
+  h3 {
+    font-size: var(--fs-xl);
+    margin: var(--space-8) 0 var(--space-4);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--space-4);
+  }
+  .swatches li {
+    display: grid;
+    gap: var(--space-1);
+  }
+  .swatch {
+    height: 48px;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .ratios {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-mono);
+    font-size: var(--fs-micro);
+  }
+  .ratios :is(th, td) {
+    text-align: left;
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--line);
+  }
+  .type-scale li {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    align-items: baseline;
+    gap: var(--space-4);
+    padding: var(--space-2) 0;
+    border-bottom: 1px solid var(--line);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .sample-display {
+    font-size: var(--fs-2xl);
+    line-height: var(--lh-display);
+    margin: var(--space-8) 0 var(--space-4);
+  }
+  .deva-display {
+    font-family: var(--font-deva-display);
+    font-size: var(--fs-2xl);
+    margin: 0;
+  }
+  .meta-deva {
+    font-size: var(--fs-small);
+    color: var(--fg-muted);
+  }
+  .spacing li {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-1) 0;
+  }
+  .bar {
+    height: 8px;
+    background: var(--accent);
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .slots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+    align-items: start;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    align-items: center;
+  }
+  .devices {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--space-8);
+    align-items: end;
+    margin-bottom: var(--space-8);
+  }
+  .prisms :global(.hex-hero) {
+    max-width: 160px;
+  }
+  .btn {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--fg);
+    padding: var(--space-1) var(--space-3);
+    cursor: pointer;
+  }
+  .grid-demo {
+    margin-top: var(--space-6);
+    height: 120px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--line);
+  }
+</style>

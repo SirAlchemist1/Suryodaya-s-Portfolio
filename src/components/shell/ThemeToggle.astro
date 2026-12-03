@@ -1,0 +1,56 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<button type="button" class:list={['theme-toggle meta', className]} data-theme-toggle>
+  Theme: <span data-theme-label>system</span>
+</button>
+
+<script>
+  type Pref = 'system' | 'light' | 'dark';
+  const order: Pref[] = ['system', 'light', 'dark'];
+  const media = window.matchMedia('(prefers-color-scheme: light)');
+
+  const read = (): Pref => {
+    const v = localStorage.getItem('theme');
+    return v === 'light' || v === 'dark' ? v : 'system';
+  };
+
+  const apply = (pref: Pref) => {
+    const resolved = pref === 'system' ? (media.matches ? 'light' : 'dark') : pref;
+    document.documentElement.dataset.theme = resolved;
+    document.querySelectorAll('[data-theme-label]').forEach((el) => (el.textContent = pref));
+    document
+      .querySelectorAll('[data-theme-toggle]')
+      .forEach((el) => el.setAttribute('aria-label', `Theme: ${pref}. Switch theme`));
+  };
+
+  apply(read());
+
+  document.querySelectorAll('[data-theme-toggle]').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const next = order[(order.indexOf(read()) + 1) % order.length];
+      if (next === 'system') localStorage.removeItem('theme');
+      else localStorage.setItem('theme', next);
+      apply(next);
+    }),
+  );
+
+  media.addEventListener('change', () => read() === 'system' && apply('system'));
+</script>
+
+<style>
+  .theme-toggle {
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-align: left;
+  }
+  .theme-toggle:hover {
+    color: var(--fg);
+  }
+</style>

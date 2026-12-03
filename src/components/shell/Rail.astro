@@ -1,0 +1,123 @@
+---
+import { nav, cvHref, isActive } from '../../data/nav';
+import { site } from '../../data/site';
+import { legendStatuses } from '../../lib/status';
+import HexPrism from '../HexPrism.astro';
+import StatusChip from '../StatusChip.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const pathname = Astro.url.pathname;
+---
+
+<aside class="rail" aria-label="Site">
+  <a href="/" class="rail-name">
+    <HexPrism size="mark" />
+    <span>{site.title}</span>
+  </a>
+
+  <nav aria-label="Sections">
+    <ol class="rail-index">
+      {
+        nav.map((item, i) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href, pathname) ? 'page' : undefined}>
+              <span class="meta" aria-hidden="true">
+                {String(i).padStart(2, '0')}
+              </span>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+
+  <div class="rail-foot">
+    <div>
+      <p class="meta rail-heading">Status legend</p>
+      <ul class="rail-legend">
+        {
+          legendStatuses.map((s) => (
+            <li>
+              <StatusChip status={s} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <a href={cvHref} class="rail-cv">CV (PDF)</a>
+    <ThemeToggle />
+  </div>
+</aside>
+
+<style>
+  .rail {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding: var(--space-12) var(--space-8) var(--space-8) 0;
+  }
+  .rail-name {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--fg);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-size: var(--fs-lg);
+    line-height: var(--lh-display);
+  }
+  .rail-index {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-1);
+  }
+  .rail-index a {
+    display: flex;
+    gap: var(--space-3);
+    align-items: baseline;
+    padding: var(--space-1) 0;
+    color: var(--fg-muted);
+    text-decoration: none;
+    font-size: var(--fs-small);
+  }
+  .rail-index a:hover,
+  .rail-index a[aria-current='page'] {
+    color: var(--fg);
+  }
+  .rail-index a[aria-current='page'] .meta {
+    color: var(--accent);
+  }
+  .rail-foot {
+    margin-top: auto;
+    display: grid;
+    gap: var(--space-6);
+  }
+  .rail-heading {
+    margin: 0 0 var(--space-2);
+  }
+  .rail-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+  .rail-cv {
+    justify-self: start;
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--accent);
+    color: var(--fg);
+    text-decoration: none;
+    font-size: var(--fs-small);
+  }
+  .rail-cv:hover {
+    background: var(--glow);
+  }
+</style>
