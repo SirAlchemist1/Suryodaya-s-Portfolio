@@ -5,7 +5,17 @@ test('every route responds', async ({ page }) => {
   for (const route of routes) {
     const response = await page.goto(route);
     expect(response?.status(), route).toBeLessThan(400);
-    await expect(page.locator('body'), route).not.toContainText('TODO_SURYODAYA');
+    const body = page.locator('body');
+    await expect(body, route).not.toContainText('TODO_SURYODAYA');
+    await expect(body, route).not.toContainText('PREVIEW:');
+    await expect(body, route).not.toContainText('drop file at');
+  }
+});
+
+test('dev pages are not published', async ({ page }) => {
+  for (const route of ['/styleguide', '/dev/media']) {
+    const response = await page.goto(route);
+    expect(response?.status(), route).toBe(404);
   }
 });
 

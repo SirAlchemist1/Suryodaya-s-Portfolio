@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 function htmlFiles(dir: string): string[] {
@@ -19,9 +19,17 @@ const banned = [
   'winner',
   'vio-ddsp',
   'advised the prime minister',
+  'preview:',
+  'drop file at',
 ];
 
 let failed = false;
+for (const path of ['dist/styleguide', 'dist/dev']) {
+  if (existsSync(path)) {
+    console.error(`${path} is in the production build`);
+    failed = true;
+  }
+}
 for (const file of htmlFiles('dist')) {
   const text = readFileSync(file, 'utf8')
     .replace(/<[^>]+>/g, ' ')

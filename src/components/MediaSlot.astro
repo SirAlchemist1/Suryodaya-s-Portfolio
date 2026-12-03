@@ -28,6 +28,8 @@ const recommended: Record<Aspect, string> = {
 const [aw, ah] = aspect.split('/').map(Number);
 const width = 1600;
 const height = Math.round((width * ah) / aw);
+const dev = import.meta.env.DEV;
+if (!src && !dev) return;
 ---
 
 <figure class:list={['media-slot', { 'is-fill': fill }]} data-media-id={id} data-filled={src ? 'true' : 'false'}>

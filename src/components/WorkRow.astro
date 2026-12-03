@@ -9,7 +9,8 @@ interface Props {
   groups?: string[];
 }
 const { item, groups = [item.group] } = Astro.props;
-const preview = item.frames[0] ? mediaById(item.frames[0].id) : undefined;
+const slot = item.frames[0] ? mediaById(item.frames[0].id) : undefined;
+const preview = slot && (slot.src || import.meta.env.DEV) ? slot : undefined;
 ---
 
 <li class="work-row" data-slug={item.slug} data-groups={groups.join(' ')}>

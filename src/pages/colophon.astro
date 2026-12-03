@@ -14,7 +14,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     <li>IBM Plex Mono</li>
   </ul>
   <p>The fonts are self-hosted. No request leaves for a font service.</p>
-  <p class="meta">Trademark notices are added with the polish pass. Media inventory: <a href="/dev/media">/dev/media</a>.</p>
+  <p class="meta">Trademark notices are added with the polish pass.</p>
+  {import.meta.env.DEV && <p class="meta">Media inventory: <a href="/dev/media">/dev/media</a>.</p>}
 </BaseLayout>
 
 <style>

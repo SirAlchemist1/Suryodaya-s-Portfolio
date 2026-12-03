@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const pdf = '/cv/Suryodaya_Shahi_CV.pdf';
 const hasPdf = existsSync(`public${pdf}`);
+const dev = import.meta.env.DEV;
 ---
 
 <BaseLayout title="CV">
@@ -14,9 +15,9 @@ const hasPdf = existsSync(`public${pdf}`);
         <p><a href={pdf} download>Download CV (PDF)</a></p>
         <iframe title="CV" src={pdf}></iframe>
       </>
-    ) : (
+    ) : dev ? (
       <p class="cv-slot meta">CV: drop file at /public/cv/Suryodaya_Shahi_CV.pdf</p>
-    )
+    ) : null
   }
 </BaseLayout>
 

@@ -308,7 +308,7 @@ export const lenses: { slug: string; label: string; links: { title: string; href
   {
     slug: 'media-lab',
     label: 'MIT Media Lab',
-    links: [vista, tokenizer, danta, tinyace, viopose, atlas].map((item) => ({
+    links: [vista, viopose, tokenizer, danta, atlas, tinyace].map((item) => ({
       title: item.title,
       href: item.href ?? '/',
     })),
@@ -367,6 +367,4 @@ export const routes = [
   ...lenses.map((lens) => `/for/${lens.slug}`),
   '/cv',
   '/colophon',
-  '/dev/media',
-  '/styleguide',
 ].filter((href): href is string => Boolean(href));

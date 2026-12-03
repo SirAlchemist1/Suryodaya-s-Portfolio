@@ -1,11 +1,14 @@
 ---
 import MediaSlot from '../components/MediaSlot.astro';
+import TodoChip from '../components/TodoChip.astro';
 import { mediaById } from '../content/media';
 import { experience, talks } from '../content/profile';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const fellowship = experience.find((item) => item.org.includes('Policy Research Institute'));
 const photo = mediaById('talk-nrb');
+const dev = import.meta.env.DEV;
+const listed = talks.filter((talk) => talk.host || dev);
 ---
 
 <BaseLayout title="Talks and policy">
@@ -24,10 +27,13 @@ const photo = mediaById('talk-nrb');
     <h2>Talks</h2>
     <ol class="plain talks">
       {
-        talks.map((talk) => (
+        listed.map((talk) => (
           <li>
             <p class="title">{talk.title}</p>
-            <p class="meta">{[talk.host, talk.date].filter(Boolean).join(' · ')}</p>
+            {(talk.host || talk.date) && (
+              <p class="meta">{[talk.host, talk.date].filter(Boolean).join(' · ')}</p>
+            )}
+            {!talk.host && <TodoChip note="talk host" />}
           </li>
         ))
       }
