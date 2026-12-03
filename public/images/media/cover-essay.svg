@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img">
+  <defs><linearGradient id="e" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#101010"/><stop offset="100%" stop-color="#1c1c1c"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#e)"/>
+  <text x="48" y="72" fill="#a0a0a0" font-family="ui-monospace,monospace" font-size="13" letter-spacing="0.14em">ESSAY</text>
+  <text x="48" y="140" fill="#fff" font-family="Georgia,serif" font-size="30" font-weight="600">Data that leaves</text>
+  <text x="48" y="178" fill="#fff" font-family="Georgia,serif" font-size="30" font-weight="600">never returns</text>
+  <text x="48" y="230" fill="#b8b8b8" font-family="system-ui,sans-serif" font-size="17">On sovereignty and what Ancoda is for</text>
+  <rect x="48" y="268" width="64" height="3" fill="#fff"/>
+</svg>

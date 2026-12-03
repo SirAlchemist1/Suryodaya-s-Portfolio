@@ -1,11 +1,11 @@
 ---
-interface Props { size?: 'mark' | 'hero' | 'divider' }
-const { size = 'mark' } = Astro.props;
+interface Props { size?: 'mark' | 'hero' | 'divider'; class?: string }
+const { size = 'mark', class: className } = Astro.props;
 const px = { mark: 28, hero: 220, divider: 20 }[size];
 const stroke = size === 'hero' ? 1 : 2.5;
 ---
 
-<svg class:list={['hex-prism', `hex-${size}`]} width={px} height={px} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<svg class:list={['hex-prism', `hex-${size}`, className]} width={px} height={px} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
   <g stroke="var(--emerald)" stroke-width={stroke} stroke-linejoin="round" vector-effect="non-scaling-stroke">
     <polygon points="14,28 32,40 32,84 14,72" fill="#0B0F0E"></polygon>
     <polygon points="32,40 68,40 68,84 32,84" fill="#121816"></polygon>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img">
+  <defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a0a0a"/><stop offset="100%" stop-color="#1a2228"/></linearGradient></defs>
+  <rect width="640" height="360" fill="url(#a)"/>
+  <circle cx="480" cy="120" r="70" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.35"/>
+  <circle cx="480" cy="120" r="40" fill="none" stroke="#fff" stroke-width="1.5" opacity="0.25"/>
+  <path d="M0 250 Q160 200 320 240 T640 210 V360 H0Z" fill="#151b20" opacity="0.9"/>
+  <text x="48" y="72" fill="#9aa4ad" font-family="ui-monospace,monospace" font-size="13" letter-spacing="0.14em">ANCODA ATLAS</text>
+  <text x="48" y="140" fill="#fff" font-family="Georgia,serif" font-size="34" font-weight="600">Crisis intelligence</text>
+  <text x="48" y="182" fill="#c5ccd2" font-family="system-ui,sans-serif" font-size="17">Open-sourced for Rasuwa–Bhotekoshi</text>
+  <rect x="48" y="230" width="64" height="3" fill="#fff"/>
+</svg>

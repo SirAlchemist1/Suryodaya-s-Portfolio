@@ -4,7 +4,9 @@ import { lenses } from '../../lib/catalog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export function getStaticPaths() {
-  return lenses.map((lens) => ({ params: { program: lens.slug } }));
+  return lenses
+    .filter((lens) => lens.slug !== 'media-lab')
+    .map((lens) => ({ params: { program: lens.slug } }));
 }
 
 const program = Astro.params.program;

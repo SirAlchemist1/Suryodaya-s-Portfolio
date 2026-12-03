@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 640" role="img">
+  <defs>
+    <linearGradient id="vg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0e0e12"/><stop offset="100%" stop-color="#1c1c28"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="640" fill="url(#vg)"/>
+  <rect x="36" y="36" width="408" height="568" fill="none" stroke="#333" stroke-width="1"/>
+  <text x="56" y="80" fill="#888" font-family="ui-monospace,monospace" font-size="11" letter-spacing="0.12em">CVPR 2027 · UNDER REVIEW</text>
+  <text x="56" y="130" fill="#fff" font-family="Georgia,serif" font-size="26" font-weight="600">VISTA</text>
+  <text x="56" y="162" fill="#bbb" font-family="system-ui,sans-serif" font-size="13">Egocentric benchmark for</text>
+  <text x="56" y="182" fill="#bbb" font-family="system-ui,sans-serif" font-size="13">blind &amp; low-vision assistance</text>
+  <rect x="56" y="210" width="368" height="2" fill="#2a2a35"/>
+  <rect x="56" y="240" width="220" height="8" rx="2" fill="#2a2a35"/>
+  <rect x="56" y="260" width="340" height="8" rx="2" fill="#2a2a35"/>
+  <rect x="56" y="280" width="280" height="8" rx="2" fill="#2a2a35"/>
+  <rect x="56" y="320" width="368" height="180" fill="#16161f" stroke="#2a2a35"/>
+  <circle cx="240" cy="410" r="42" fill="none" stroke="#6a6a88" stroke-width="2" opacity="0.6"/>
+  <path d="M220 410h40M240 390v40" stroke="#6a6a88" stroke-width="2" opacity="0.5"/>
+  <text x="56" y="540" fill="#888" font-family="ui-monospace,monospace" font-size="12">997 Meta Aria sessions</text>
+  <text x="56" y="565" fill="#666" font-family="ui-monospace,monospace" font-size="11">*co-first · arXiv:2610.22822</text>
+</svg>

@@ -73,6 +73,11 @@
 }
 
 @layer components {
+  .font-display {
+    font-family: var(--font-display);
+    line-height: var(--lh-display);
+  }
+
   .skip-link {
     position: absolute;
     left: var(--space-4);
