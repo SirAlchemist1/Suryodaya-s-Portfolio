@@ -1,0 +1,14 @@
+---
+description: Motion budget, accessibility, and contrast
+globs: src/components/**,src/pages/**,src/layouts/**
+alwaysApply: false
+---
+
+# Motion and accessibility
+
+- Motion is 120–280ms, ease-out. No bounce, parallax, or cursor effects.
+- `prefers-reduced-motion` disables non-essential motion.
+- Videos have controls, stay muted, and use `preload="none"`.
+- Keep the skip link, a 2px focus ring, and text on every status chip.
+- New color pairs go in `src/lib/contrast.ts`. Run `pnpm contrast`.
+- Use `--link` and `--fg` rather than raw palette values for text.

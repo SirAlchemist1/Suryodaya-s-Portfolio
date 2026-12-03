@@ -1,0 +1,11 @@
+---
+description: When editing Devanagari text, fonts, or the tokenizer playground
+alwaysApply: false
+---
+
+# Devanagari
+
+- Put `lang="ne"` on every Devanagari run.
+- Use IBM Plex Sans Devanagari for UI text and Noto Serif Devanagari for display. Both are self-hosted.
+- Never guess his Devanagari name. Render `person.nameDevanagari` or nothing.
+- The tokenizer playground is a demo, not the released Ancoda tokenizer.

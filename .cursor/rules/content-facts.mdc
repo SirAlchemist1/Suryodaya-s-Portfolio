@@ -1,0 +1,19 @@
+---
+description: Fact rules for biographical and project content
+globs: src/content/**,src/pages/**,**/*.mdx
+alwaysApply: false
+---
+
+# Content facts
+
+Use only `src/content/profile.ts`. Missing facts render `TodoChip` in dev and nothing in production.
+
+- Founder and Executive Chairman of Ancoda Labs. Never CEO, except "Stepped down as CEO". Never co-founder of Ancoda.
+- VISTA is under review at CVPR 2027. Never accepted or "to appear".
+- Tokenizer venue stays TBD.
+- No VioPose paper. No publications beyond the four.
+- Danta Med is a finalist/nominee, never a winner. Never write that patient data never leaves the hospital.
+- Tarka is a strategic compute partner only. Never mention HimalayaAI Labs or Samriddhi.
+- OCR is coming soon. Drones are exploration. TinyACE is in progress.
+- GPA is 3.888/4.0. CGPA is 8.22/10.
+- No email unless `person.links.email` is set.

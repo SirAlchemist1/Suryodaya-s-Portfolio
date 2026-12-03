@@ -1,0 +1,155 @@
+---
+import { mediaById } from '../content/media';
+import type { CatalogItem } from '../lib/catalog';
+import Bibtex from './Bibtex.astro';
+import DeviceFrame from './DeviceFrame.astro';
+import MediaSlot from './MediaSlot.astro';
+import StatusChip from './StatusChip.astro';
+import TodoChip from './TodoChip.astro';
+
+interface Props {
+  item: CatalogItem;
+  prev?: { href: string; title: string };
+  next?: { href: string; title: string };
+  /** True only when the MDX body has prose. Slot detection is not reliable here. */
+  showNarrative?: boolean;
+}
+const { item, prev, next, showNarrative = false } = Astro.props;
+---
+
+<article>
+  <header class="entry-head">
+    <h1>
+      {item.title}
+      {item.devanagari && <span lang="ne"> {item.devanagari}</span>}
+    </h1>
+    {item.status && <p><StatusChip status={item.status} label={item.statusLabel} /></p>}
+    {item.summary && <p>{item.summary}</p>}
+    {!item.summary && <TodoChip note="one-sentence summary" />}
+  </header>
+
+  {(item.role || item.roleNotes || item.collaborators || import.meta.env.DEV) && (
+    <section class="block">
+      <h2>My role</h2>
+      {item.role ? <p>{item.role}</p> : <TodoChip note="my role, in my words" />}
+      {
+        item.roleNotes && (
+          <ul>
+            {item.roleNotes.map((note) => <li>{note}</li>)}
+          </ul>
+        )
+      }
+      {item.collaborators && <p>Collaborators: {item.collaborators.join(', ')}</p>}
+    </section>
+  )}
+
+  {import.meta.env.DEV && (
+    <section class="block">
+      <h2>Problem and who it serves</h2>
+      <TodoChip note="problem and who it serves" />
+    </section>
+  )}
+
+  {
+    item.frames.length > 0 && (
+      <section class="block">
+        <h2>Process</h2>
+        <div class="frames">
+          {item.frames.map((frame) => {
+            const slot = mediaById(frame.id);
+            return frame.device ? (
+              <DeviceFrame device={frame.device} url={frame.url}>
+                <MediaSlot {...slot} fill />
+              </DeviceFrame>
+            ) : (
+              <MediaSlot {...slot} />
+            );
+          })}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="block">
+    <h2>What exists today</h2>
+    {item.statusLabel && <p>{item.statusLabel}</p>}
+    {item.when && <p class="meta">{item.when}</p>}
+    {item.venue && item.status === 'published' && <p>{item.venue}</p>}
+    {item.license && <p>License: {item.license}</p>}
+    {item.parent && <p>{item.parent}</p>}
+    {
+      item.facts.length > 0 && (
+        <ul>{item.facts.map((fact) => <li>{fact}</li>)}</ul>
+      )
+    }
+    {
+      item.features && (
+        <ul>{item.features.map((feature) => <li>{feature}</li>)}</ul>
+      )
+    }
+    {
+      item.recognition && (
+        <ul>{item.recognition.map((line) => <li>{line}</li>)}</ul>
+      )
+    }
+  </section>
+
+  {
+    item.authors && (
+      <section class="block">
+        <h2>Authors</h2>
+        <p>
+          {item.authors.map((name, index) => (
+            <>
+              {index > 0 && ', '}
+              {name.includes('Suryodaya') ? <strong>{name}</strong> : name}
+            </>
+          ))}
+        </p>
+      </section>
+    )
+  }
+
+  {
+    item.links.length > 0 && (
+      <section class="block">
+        <h2>Links</h2>
+        <ul class="plain">
+          {item.links.map((link) => (
+            <li><a href={link.href}>{link.label}</a></li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {(showNarrative || import.meta.env.DEV) && (
+    <section class="block">
+      <h2>Why this matters to my research</h2>
+      {showNarrative ? <slot name="narrative" /> : <TodoChip note="why this matters to my research" />}
+    </section>
+  )}
+
+  {item.bibtex && (
+    <section class="block">
+      <h2>BibTeX</h2>
+      <Bibtex value={item.bibtex} />
+    </section>
+  )}
+
+  <nav class="entry-nav" aria-label="Adjacent work">
+    {prev ? <a href={prev.href}>Previous: {prev.title}</a> : <span></span>}
+    {next && <a href={next.href}>Next: {next.title}</a>}
+  </nav>
+</article>
+
+<style>
+  h1 { font-size: clamp(var(--fs-2xl), 5vw, var(--fs-3xl)); margin: 0 0 var(--space-4); }
+  .entry-head p { margin: 0 0 var(--space-3); }
+  .frames { display: grid; gap: var(--space-6); }
+  .entry-nav {
+    display: flex; justify-content: space-between; gap: var(--space-4);
+    margin-top: var(--space-12); padding-top: var(--space-4); border-top: 1px solid var(--line);
+  }
+  .entry-nav a { max-width: 46%; }
+</style>

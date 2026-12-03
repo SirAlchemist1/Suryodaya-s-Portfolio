@@ -1,0 +1,81 @@
+---
+import { cvHref, isActive, nav } from '../../data/nav';
+import { site } from '../../data/site';
+import HexPrism from '../HexPrism.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+const pathname = Astro.url.pathname;
+---
+
+<header class="mobile-bar">
+  <a href="/" class="mobile-name">
+    <HexPrism size="mark" />
+    <span>{site.title}</span>
+  </a>
+  <button type="button" class="mobile-open meta" data-sheet-open aria-haspopup="dialog">Index</button>
+</header>
+
+<dialog class="sheet" data-sheet aria-label="Site index">
+  <div class="sheet-head">
+    <p class="meta">Index</p>
+    <button type="button" class="meta sheet-close" data-sheet-close>Close</button>
+  </div>
+  <nav aria-label="Sections">
+    <ol class="sheet-index">
+      {
+        nav.map((item, i) => (
+          <li>
+            <a href={item.href} aria-current={isActive(item.href, pathname) ? 'page' : undefined}>
+              <span class="meta" aria-hidden="true">{String(i).padStart(2, '0')}</span>
+              {item.label}
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
+  <div class="sheet-foot">
+    <a href={cvHref}>CV (PDF)</a>
+    <ThemeToggle />
+  </div>
+</dialog>
+
+<script>
+  const sheet = document.querySelector<HTMLDialogElement>('[data-sheet]');
+  document.querySelector('[data-sheet-open]')?.addEventListener('click', () => sheet?.showModal());
+  document.querySelector('[data-sheet-close]')?.addEventListener('click', () => sheet?.close());
+  sheet?.addEventListener('click', (event) => {
+    if (event.target === sheet) sheet.close();
+  });
+</script>
+
+<style>
+  .mobile-bar {
+    position: sticky; top: 0; z-index: 20; display: flex; align-items: center;
+    justify-content: space-between; gap: var(--space-4); padding: var(--space-3) 0;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .mobile-name {
+    display: flex; align-items: center; gap: var(--space-2); color: var(--fg);
+    text-decoration: none; font-family: var(--font-display); font-size: var(--fs-lg);
+  }
+  .mobile-open, .sheet-close {
+    background: none; border: 1px solid var(--line); padding: var(--space-1) var(--space-3);
+    cursor: pointer; color: var(--fg);
+  }
+  .sheet {
+    margin: auto 0 0; width: 100%; max-width: 100%; max-height: 80dvh;
+    padding: var(--space-6) var(--space-6) var(--space-8); background: var(--bg-2);
+    color: var(--fg); border: 0; border-top: 1px solid var(--line);
+  }
+  .sheet::backdrop { background: rgba(11, 15, 14, 0.6); }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4); }
+  .sheet-head p { margin: 0; }
+  .sheet-index { list-style: none; margin: 0; padding: 0; }
+  .sheet-index a {
+    display: flex; gap: var(--space-3); align-items: baseline; padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--line); color: var(--fg); text-decoration: none;
+  }
+  .sheet-index a[aria-current='page'] .meta { color: var(--accent); }
+  .sheet-foot { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-6); }
+</style>

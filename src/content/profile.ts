@@ -1,0 +1,140 @@
+// src/content/profile.ts — SINGLE SOURCE OF TRUTH. Do not add facts not present here.
+export type { Status } from '../lib/status';
+import type { Status } from '../lib/status';
+
+export const person = {
+  name: "Suryodaya Bikram Shahi",
+  nameDevanagari: null as string | null, // DEVANAGARI_NAME_TBD — supplied by Suryodaya only
+  location: "Kathmandu, Nepal",
+  oneLiner: "AI researcher and founder from Kathmandu, building AI that is accessible, adaptable and affordable — for Nepal and other low-resource places.",
+  throughline: "Making AI accessible, adaptable and affordable.",
+  interests: ["Multisensory / egocentric AI", "World models", "Wearables & assistive tech", "Edge AI", "Low-resource language AI", "AI policy for low-resource countries"],
+  links: {
+    linkedin: "https://www.linkedin.com/in/suryodaya-b-shahi/",
+    github: "https://github.com/SirAlchemist1",
+    orcid: "https://orcid.org/0009-0000-2961-440X",
+    ancodaGithub: "https://github.com/ancoda-labs",
+    email: null as string | null, // EMAIL_TBD — never invent
+  },
+  roles: [
+    { title: "Founder & Executive Chairman", org: "Ancoda Labs", note: "Leads the research arm, A4 Research Lab. Stepped down as CEO in Sep 2026.", start: "2026-02" },
+    { title: "Visiting AI Policy Research Fellow", org: "Policy Research Institute (PRI), Government of Nepal", start: "2026-06", end: "present" },
+  ],
+};
+
+export const education = [
+  { degree: "MS, Data Science", school: "University of Maryland, College Park", end: "Dec 2025", gpa: "3.888/4.0" },
+  { degree: "B.Tech, Software Engineering", school: "Delhi Technological University", start: "2019", end: "2023", gpa: "CGPA 8.22/10", note: "ICCR fully funded Government of India scholarship (General Scholarship Scheme)" },
+  { degree: "Summer course: DGMD S-14 — Wearable Devices and Computer Vision", school: "Harvard Division of Continuing Education" },
+];
+
+export const experience = [
+  { role: "Research Intern (unpaid, CPT)", org: "Harvard Ophthalmology AI & Robotics Lab (Mass Eye and Ear / Harvard Medical School)", pi: "Dr. Mengyu Wang", start: "May 2025", end: "May 2026",
+    bullets: [
+      "VISTA: egocentric dataset recorded with Meta Project Aria glasses for blind and low-vision users.",
+      "Recorded 1,000+ sessions (997 in the final benchmark); handled consent and face blurring; co-led the dataset team.",
+      "Built annotation automation with the Google Drive API, OpenCV and the Anthropic API.",
+    ] },
+  { role: "AI Researcher", org: "UMD Perception and Robotics Group",
+    bullets: [
+      "VioPose work: camera/audio/motion synchronization and calibration tools.",
+      "Vector-correction module that reduced finger-joint drift by ~30%.",
+    ] }, // NO VioPose / Vio-DDSP paper claims
+  { role: "Research Intern", org: "Delhi Technological University", pi: "Priya Singh", start: "Jan 2022", end: "Jun 2023", bullets: ["Vehicle trajectory prediction."] },
+  { role: "Summer Intern, IT Department", org: "Nepal Electricity Authority", start: "May 2022", end: "Jul 2022", bullets: ["ML inventory model."] },
+  { role: "Visiting AI Policy Research Fellow", org: "Policy Research Institute (PRI), Government of Nepal", start: "Jun 2026", end: "present",
+    bullets: [
+      "Contributed inputs to Nepal's AI/digital policy work via PRI, which were forwarded to the Prime Minister's Office.",
+      "Organized a meetup of AI practitioners from across Nepal to gather public feedback for AI policy.",
+    ] },
+];
+
+export const publications = [
+  { id: "vista", title: "VISTA: A Multimodal Egocentric Benchmark for Goal-Oriented Perception and Assistance to Blind and Low-Vision Users",
+    venue: "CVPR 2027", status: "under-review" as Status, statusLabel: "Under review, CVPR 2027", contribution: "Co-first author (equal contribution)",
+    authors: ["Noé Mosca","Mohamed Rayan Barhdadi","Muhammad Hamza","Joshua Yeh","Suryodaya Bikram Shahi","Zhiyan Li","Selim-Antoine Lali","Weiyue Li","Hasan Kurban","Erchin Serpedin","Gang Luo","Yue Zhang","Minghan Li","Mengyu Wang"], // order as on arXiv v1; equal-contribution marks must match the paper PDF
+    arxiv: "2610.22822", arxivUrl: "https://arxiv.org/abs/2610.22822", projectPage: "https://harvard-ai-and-robotics-lab.github.io/VISTA/",
+    facts: ["~1,000 egocentric recordings captured with Project Aria glasses", "six sensor streams used as model inputs", "three annotation types across ten task categories", "14 vision-language models evaluated zero-shot plus a lightweight multimodal baseline"] },
+  { id: "devanagari-tokenizer", title: "Fewer Tokens Are Not Enough: A Devanagari Tokenizer with Protected Letter Units, Tested at the Model Level",
+    venue: null, status: "preprint" as Status, statusLabel: "Preprint (arXiv) — venue TBD", contribution: "Sole author", authors: ["Suryodaya Bikram Shahi"],
+    arxiv: "2612.03368", arxivUrl: "https://arxiv.org/abs/2612.03368", code: "https://github.com/SirAlchemist1/ancoda-tokenizer",
+    huggingface: "https://huggingface.co/SirAlchemist1/ancoda-tokenizer", license: "CC BY-NC 4.0" },
+  { id: "trajectory-survey", title: "Deep Learning Methods for Vehicle Trajectory Prediction: A Survey",
+    venue: "ICICNIS 2023, Springer LNNS vol. 789, pp. 539–554", status: "published" as Status, statusLabel: "Published",
+    authors: ["Shuvam Shiwakoti","Suryodaya Bikram Shahi","Priya Singh"], doi: null /* DOI_TBD — add only from Springer page */ },
+  { id: "ai-public-service-nepal", title: "Application of AI in Public Service Delivery in Nepal: Inception Report",
+    venue: "Policy Research Institute, Government of Nepal", date: "Oct 2026", status: "policy-report" as Status, statusLabel: "Policy paper",
+    authors: ["Mukti Ram Rijal","Ashok Pandey","Parbat Bhattarai","Suryodaya B. Shahi","Sushan Tamang"] },
+]; // NO OTHER PUBLICATIONS EXIST.
+
+export const ancoda = {
+  legalName: "Ancoda Labs Pvt. Ltd.", url: "https://ancodalabs.com", started: "Feb 2026", incorporated: "27 April 2026",
+  descriptor: "Nepal's AI research and deployment company",
+  tagline: "The future, encoded.",
+  nameOrigin: "From Nepali आँकडा (data) + encoder.",
+  mission: "We develop safe models and tools for the frontier — built on what the current frontier has never seen. We believe AI will transform how nations work, and a nation that builds, holds, and governs its own AI will have its future in its hands. We exist so Nepal is in that position.",
+  founderLine: "Built in Nepal. Built for the world.",
+  researchArm: "A4 Research Lab",
+  team: [{ name: "Suryodaya Bikram Shahi", role: "Founder & Executive Chairman" }, { name: "Arjun", role: "Co-founder & CTO" }, { name: "Sushant", role: "Co-founder & COO" }],
+  programs: ["Member of the NVIDIA Inception program"],
+  partners: ["Strategic compute partner to Tarka (an AI inference platform for Nepal)"],
+  palette: ["emerald", "obsidian", "white"], motif: "hexagonal prism",
+};
+
+export const products = [
+  { id: "danta-med", name: "Danta Med", nameDevanagari: "दन्त-मेड", parent: "Danta — multilingual ambient AI platform", status: "in-use" as Status,
+    summary: "Nepal's first multilingual clinical AI scribe (first vertical of Danta).",
+    facts: ["Built March 2026", "Used by 20 doctors across 2 hospitals", "On-device, offline speech transcription with speaker diarization",
+      "Notes generated by an open-weight medical model fine-tuned for Nepali and regional languages, running on a hospital server hosted by Ancoda",
+      "Helps hospitals keep digital OPD records and prescriptions"],
+    recognition: ["Top 5 finalist (nominee), Best Product — ICT Award 2026, Nepal (results 18 Dec 2026)", "Nepal's national nominee — World Summit Awards (WSA) 2026, Health & Well-Being"] },
+  { id: "parichaya-ai", name: "Parichaya AI (ANCODA Verify)", status: "in-use" as Status, url: "https://parichaya-ai.ancodalabs.com",
+    summary: "KYC/KYB verification for banks and financial institutions with in-house dual liveness detection.",
+    facts: ["In use since Sep 2026 by 2 payment service providers"] },
+  { id: "ancoda-atlas", name: "Ancoda Atlas", status: "deployed" as Status, url: "https://atlas.ancodalabs.com", repo: "https://github.com/ancoda-labs/Ancoda-Atlas", license: "AGPL-3.0",
+    summary: "Open-source natural-hazard and disaster intelligence platform for Nepal.",
+    facts: ["Deployed Aug 2026", "Used by 17k+ people during the Bhotekoshi flood"],
+    features: ["Alerts", "Crowdsourced photo upload", "Structured news", "Searchable name list", "AI news summaries in 100+ languages", "Helpline info"] },
+  { id: "devanagari-tokenizer", name: "Ancoda Devanagari Tokenizer", status: "deployed" as Status, kind: "research asset", see: "publications.devanagari-tokenizer" },
+  { id: "tinyace", name: "TinyACE", status: "in-progress" as Status, repo: "https://github.com/ancoda-labs/TinyACE",
+    summary: "Research in progress: ACE-style context adaptation for Nepali on edge small language models (\"Playbooks Under Scarcity\"), applied as an offline Nepali farm assistant.",
+    collaborators: ["Dr. Bipendra Basnyat"] },
+  { id: "nepali-ocr", name: "Nepali / Devanagari OCR", status: "coming-soon" as Status, summary: "Coming soon." },
+  { id: "drones", name: "FPV and medicine/relief delivery drones", status: "exploration" as Status, summary: "Exploration in progress with Tri Vision (part of the Vision One team)." },
+];
+
+export const ventures = [
+  { name: "Kaushala", year: "2022", role: "Co-founder & CTO", summary: "Edtech for financial literacy, classes 6–9; bootstrapped to 6 schools and 1,000+ students." },
+  { name: "StockDigit", summary: "Multi-tenant inventory system for Nepali businesses." },
+  { name: "Innspyre", summary: "Multi-tenant hotel management system that auto-generated booking websites." },
+  { name: "Zubbla", summary: "Marketplace for daily-wage workers." },
+  { name: "Kravings Nepal", summary: "Weekly meal plans." },
+];
+
+export const talks = [
+  { title: "AI Workshop for central bank staff", host: "Nepal Rastra Bank", date: "1 Oct 2026" },
+  { title: "AI in Surgery (keynote)", host: "Global Surgical Simulation Network", date: null },
+  { title: "AI for banking — executive masterclass", host: null, date: "May 2026" },
+  { title: "Sovereign AI panel", host: null, date: null },
+];
+
+export const awards = [
+  { title: "ICCR Scholarship", org: "Government of India", year: "2019" },
+  { title: "Rank 1, Science Olympiad (Gold Medalist)", org: "TechFest, IIT Bombay", year: "2018" },
+  { title: "Karate silver medal for Nepal", org: "SKIF India–Nepal", year: "2015" },
+  { title: "Shotokan Karate Sho-Dan (black belt)", org: null, year: null },
+];
+
+export const service = [
+  { title: "Reviewer", venue: "MM4SG Workshop, ACM TheWebConf 2026 (OpenReview)" }, // CONFIRM_WITH_SURYODAYA before deploy
+];
+
+export const personal = {
+  school: "Head boy, Kendriya Vidyalaya (Embassy of India school), Kathmandu",
+  childhood: "Lived in Canada as a child (2008–2010)",
+  music: "Self-taught guitar, keyboard and drums; sings; won a French singing competition at Alliance Française Nepal",
+  running: "Ran a 20 km hill run with Mira Rai",
+  esports: "Business development for an esports team that won the VCC Nepal/Bhutan qualifiers",
+  interests: ["DJing", "Philosophy", "Edge devices", "VR/AR"],
+  ritual: "Writes a new quote on a whiteboard every morning",
+};

@@ -1,0 +1,111 @@
+---
+import JourneyList from '../components/JourneyList.astro';
+import TodoChip from '../components/TodoChip.astro';
+import { awards, education, experience, personal, person, service } from '../content/profile';
+import { quotes } from '../content/quotes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="About" description={person.oneLiner}>
+  <h1>About</h1>
+  <p>{person.oneLiner}</p>
+  <p>{person.throughline}</p>
+
+  <section class="block">
+    <h2>Journey</h2>
+    <JourneyList />
+  </section>
+
+  <section class="block">
+    <h2>Education</h2>
+    <ul class="plain">
+      {
+        education.map((item) => (
+          <li>
+            <p>{item.degree}</p>
+            <p class="meta">
+              {item.school}
+              {'end' in item && item.end ? ` · ${item.end}` : ''}
+              {'gpa' in item && item.gpa ? ` · ${item.gpa}` : ''}
+            </p>
+            {'note' in item && item.note && <p>{item.note}</p>}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Experience</h2>
+    <ul class="plain">
+      {
+        experience.map((job) => (
+          <li>
+            <p>{job.role}, {job.org}</p>
+            <p class="meta">
+              {'start' in job && job.start ? `${job.start}${job.end ? ` – ${job.end}` : ''}` : ''}
+              {'pi' in job && job.pi ? ` · ${job.pi}` : ''}
+            </p>
+            <ul>{job.bullets.map((bullet) => <li>{bullet}</li>)}</ul>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Beyond the work</h2>
+    <p>{personal.school}</p>
+    <p>{personal.childhood}</p>
+    <p>{personal.music}</p>
+    <p>{personal.running}</p>
+    <p>{personal.esports}</p>
+    <ul>{personal.interests.map((interest) => <li>{interest}</li>)}</ul>
+  </section>
+
+  <section class="block">
+    <h2>Whiteboard</h2>
+    <p>{personal.ritual}</p>
+    {
+      quotes.length > 0 ? (
+        <ul class="plain">
+          {quotes.map((quote) => <li><q>{quote.text}</q>{quote.date && <span class="meta"> {quote.date}</span>}</li>)}
+        </ul>
+      ) : (
+        <TodoChip note="whiteboard quote" />
+      )
+    }
+  </section>
+
+  <section class="block">
+    <h2>Awards</h2>
+    <ul class="plain">
+      {
+        awards.map((award) => (
+          <li>
+            {award.title}
+            {award.org ? `, ${award.org}` : ''}
+            {award.year ? ` · ${award.year}` : ''}
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Service</h2>
+    <ul class="plain">
+      {service.map((item) => <li>{item.title}, {item.venue}</li>)}
+    </ul>
+  </section>
+
+  <section class="block">
+    <h2>Interests</h2>
+    <ul>{person.interests.map((interest) => <li>{interest}</li>)}</ul>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-4); }
+  .plain > li + li { margin-top: var(--space-4); }
+</style>

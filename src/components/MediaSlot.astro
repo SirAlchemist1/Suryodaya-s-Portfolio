@@ -1,0 +1,71 @@
+---
+import type { Aspect, MediaKind } from '../content/media';
+
+interface Props {
+  id: string;
+  kind: MediaKind;
+  aspect: Aspect;
+  label: string;
+  alt: string;
+  path: string;
+  src?: string;
+  poster?: string;
+  caption?: string;
+  fill?: boolean;
+}
+
+const { id, kind, aspect, label, alt, path, src, poster, caption, fill = false } = Astro.props;
+const recommended: Record<Aspect, string> = {
+  '16/9': '1920×1080',
+  '4/3': '1600×1200',
+  '3/4': '1200×1600',
+  '1/1': '1200×1200',
+  '9/19.5': '1170×2532',
+  '3/2': '1800×1200',
+  '4/5': '1200×1500',
+  '16/10': '1920×1200',
+};
+const [aw, ah] = aspect.split('/').map(Number);
+const width = 1600;
+const height = Math.round((width * ah) / aw);
+---
+
+<figure class:list={['media-slot', { 'is-fill': fill }]} data-media-id={id} data-filled={src ? 'true' : 'false'}>
+  <div class="media-box" style={fill ? undefined : `aspect-ratio: ${aspect}`}>
+    {
+      !src ? (
+        <div class="media-empty dot-grid" role="img" aria-label={`Placeholder: ${alt}`}>
+          <span class="meta">PREVIEW: {label} — drop file at {path}</span>
+          <span class="meta">{aspect} · {recommended[aspect]}px recommended</span>
+        </div>
+      ) : kind === 'video' ? (
+        <video controls muted playsinline preload="none" poster={poster} aria-label={alt}>
+          <source src={src} type="video/mp4" />
+        </video>
+      ) : (
+        <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+      )
+    }
+  </div>
+  {caption && <figcaption class="meta">{caption}</figcaption>}
+</figure>
+
+<style>
+  .media-slot { margin: 0; }
+  .media-slot.is-fill, .is-fill .media-box { height: 100%; }
+  .media-box { position: relative; width: 100%; overflow: hidden; background: var(--bg-2); }
+  .media-box :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .media-empty {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--space-1);
+    padding: var(--space-4);
+    border: 1px dashed var(--fg-muted);
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  figcaption { margin-top: var(--space-2); }
+</style>

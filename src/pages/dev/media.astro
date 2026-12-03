@@ -1,0 +1,28 @@
+---
+import { media } from '../../content/media';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const filled = media.filter((slot) => slot.src);
+const missing = media.filter((slot) => !slot.src);
+---
+
+<BaseLayout title="Media inventory" noindex>
+  <h1>Media inventory</h1>
+  <p class="meta">{filled.length} filled · {missing.length} missing</p>
+  <h2>Missing</h2>
+  <ul>
+    {missing.map((slot) => <li><code>{slot.id}</code> — {slot.path}</li>)}
+  </ul>
+  <h2>Filled</h2>
+  {
+    filled.length === 0 ? <p>None yet.</p> : (
+      <ul>{filled.map((slot) => <li><code>{slot.id}</code> — {slot.src}</li>)}</ul>
+    )
+  }
+</BaseLayout>
+
+<style>
+  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-3); }
+  h2 { font-size: var(--fs-xl); }
+  code { font-family: var(--font-mono); font-size: var(--fs-micro); }
+</style>

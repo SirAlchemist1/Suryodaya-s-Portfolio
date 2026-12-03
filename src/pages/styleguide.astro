@@ -1,0 +1,32 @@
+---
+import DeviceFrame from '../components/DeviceFrame.astro';
+import HexPrism from '../components/HexPrism.astro';
+import LogoSlot from '../components/LogoSlot.astro';
+import MediaSlot from '../components/MediaSlot.astro';
+import StatusChip from '../components/StatusChip.astro';
+import { statusMeta, type Status } from '../lib/status';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const statuses = Object.keys(statusMeta) as Status[];
+---
+
+<BaseLayout title="Styleguide" noindex>
+  <h1>Styleguide</h1>
+  <p lang="ne">नेपालमा एआई · क्षत्रिय · विद्यार्थी</p>
+  <ul class="chips">
+    {statuses.map((status) => <li><StatusChip status={status} /></li>)}
+  </ul>
+  <LogoSlot org="Ancoda Labs" />
+  <div class="pair">
+    <DeviceFrame device="phone">
+      <MediaSlot id="sg-phone" kind="image" aspect="9/19.5" fill label="phone" alt="Empty phone slot" path="/public/media/example-phone.png" />
+    </DeviceFrame>
+    <HexPrism size="hero" />
+  </div>
+</BaseLayout>
+
+<style>
+  h1 { font-size: var(--fs-3xl); }
+  .chips { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0; list-style: none; }
+  .pair { display: grid; grid-template-columns: 160px 1fr; gap: var(--space-6); align-items: end; margin-top: var(--space-8); }
+</style>

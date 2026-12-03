@@ -1,0 +1,29 @@
+---
+interface Props {
+  org: string;
+  src?: string;
+  href?: string;
+  height?: number;
+}
+const { org, src, href, height = 24 } = Astro.props;
+const dev = import.meta.env.DEV;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag class="logo-slot" href={href}>
+  {
+    src ? (
+      <img src={src} alt={org} height={height} style={`height:${height}px;width:auto`} />
+    ) : dev ? (
+      <span class="logo-empty meta">LOGO: {org} — drop official SVG here</span>
+    ) : (
+      <span class="logo-text">{org}</span>
+    )
+  }
+</Tag>
+
+<style>
+  .logo-slot { display: inline-flex; align-items: center; color: var(--fg); }
+  .logo-empty { padding: var(--space-1) var(--space-3); border: 1px dashed var(--fg-muted); }
+  .logo-text { font-size: var(--fs-small); }
+</style>

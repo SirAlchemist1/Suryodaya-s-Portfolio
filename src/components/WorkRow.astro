@@ -1,0 +1,66 @@
+---
+import { mediaById } from '../content/media';
+import type { CatalogItem } from '../lib/catalog';
+import MediaSlot from './MediaSlot.astro';
+import StatusChip from './StatusChip.astro';
+
+interface Props {
+  item: CatalogItem;
+  groups?: string[];
+}
+const { item, groups = [item.group] } = Astro.props;
+const preview = item.frames[0] ? mediaById(item.frames[0].id) : undefined;
+---
+
+<li class="work-row" data-slug={item.slug} data-groups={groups.join(' ')}>
+  {
+    item.href ? (
+      <a class="work-main" href={item.href}>
+        <span class="work-title">{item.title}</span>
+        {item.devanagari && <span lang="ne">{item.devanagari}</span>}
+        {item.oneLine && <span class="work-line">{item.oneLine}</span>}
+        <span class="work-meta">
+          {item.role && <span class="work-role">{item.role}</span>}
+          {item.status && <StatusChip status={item.status} label={item.statusLabel} />}
+          {item.year && <span class="meta">{item.year}</span>}
+        </span>
+      </a>
+    ) : (
+      <div class="work-main">
+        <span class="work-title">{item.title}</span>
+        {item.oneLine && <span class="work-line">{item.oneLine}</span>}
+        <span class="work-meta">
+          {item.role && <span class="work-role">{item.role}</span>}
+          {item.status && <StatusChip status={item.status} label={item.statusLabel} />}
+          {item.year && <span class="meta">{item.year}</span>}
+        </span>
+      </div>
+    )
+  }
+  {
+    preview && (
+      <div class="work-preview">
+        <MediaSlot {...preview} />
+      </div>
+    )
+  }
+</li>
+
+<style>
+  .work-row { border-bottom: 1px solid var(--line); }
+  .work-main {
+    display: grid;
+    gap: var(--space-1) var(--space-4);
+    padding: var(--space-4) 0;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .work-title { font-size: var(--fs-lg); }
+  .work-line, .work-role { color: var(--fg-muted); font-size: var(--fs-small); }
+  .work-meta { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+  .work-preview { display: none; padding-bottom: var(--space-4); }
+  @media (min-width: 800px) and (hover: hover) {
+    .work-row:hover .work-preview,
+    .work-row:focus-within .work-preview { display: block; }
+  }
+</style>

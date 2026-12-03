@@ -1,0 +1,15 @@
+---
+interface Props { note: string }
+const { note } = Astro.props;
+---
+
+{import.meta.env.DEV && <span class="todo-chip meta">TODO_SURYODAYA: {note}</span>}
+
+<style>
+  .todo-chip {
+    display: inline-block;
+    padding: 1px var(--space-2);
+    border: 1px dashed var(--status-under-review);
+    color: var(--fg);
+  }
+</style>
