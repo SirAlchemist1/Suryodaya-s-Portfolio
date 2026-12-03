@@ -7,13 +7,14 @@ import StatusChip from './StatusChip.astro';
 interface Props {
   item: CatalogItem;
   groups?: string[];
+  layout?: 'row' | 'card';
 }
-const { item, groups = [item.group] } = Astro.props;
+const { item, groups = [item.group], layout = 'row' } = Astro.props;
 const slot = item.frames[0] ? mediaById(item.frames[0].id) : undefined;
 const preview = slot && (slot.src || import.meta.env.DEV) ? slot : undefined;
 ---
 
-<li class="work-row" data-slug={item.slug} data-groups={groups.join(' ')}>
+<li class:list={['work-row', { 'is-card': layout === 'card' }]} data-slug={item.slug} data-groups={groups.join(' ')}>
   {
     item.href ? (
       <a class="work-main" href={item.href}>
@@ -49,14 +50,22 @@ const preview = slot && (slot.src || import.meta.env.DEV) ? slot : undefined;
 
 <style>
   .work-row { border-bottom: 1px solid var(--line); }
+  .work-row.is-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg-2);
+    height: 100%;
+  }
+  .work-row.is-card .work-main { height: 100%; padding: var(--space-4); }
   .work-main {
     display: grid;
-    gap: var(--space-1) var(--space-4);
+    gap: var(--space-2);
+    align-content: start;
     padding: var(--space-4) 0;
     color: var(--fg);
     text-decoration: none;
   }
-  .work-title { font-size: var(--fs-lg); }
+  .work-title { font-size: 1.05rem; font-weight: 500; line-height: 1.35; }
   .work-line, .work-role { color: var(--fg-muted); font-size: var(--fs-small); }
   .work-meta { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
   .work-preview { display: none; padding-bottom: var(--space-4); }

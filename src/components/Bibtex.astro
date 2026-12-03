@@ -3,10 +3,11 @@ interface Props { value: string }
 const { value } = Astro.props;
 ---
 
-<div class="bibtex">
+<details class="bibtex">
+  <summary>BibTeX</summary>
   <pre class="meta">{value}</pre>
   <button type="button" data-bibtex={value}>Copy BibTeX</button>
-</div>
+</details>
 
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-bibtex]').forEach((button) => {
@@ -24,6 +25,7 @@ const { value } = Astro.props;
 
 <style>
   .bibtex { display: grid; gap: var(--space-2); }
+  summary { cursor: pointer; color: var(--fg-muted); width: fit-content; }
   pre {
     margin: 0;
     padding: var(--space-4);

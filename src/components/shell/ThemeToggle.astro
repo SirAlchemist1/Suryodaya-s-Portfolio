@@ -1,18 +1,13 @@
-<button type="button" class="theme-toggle meta" data-theme-toggle>
-  Theme: <span data-theme-label>system</span>
+<button type="button" class="theme-toggle" data-theme-toggle>
+  <span data-theme-label>light</span>
 </button>
 
 <script>
-  type Pref = 'system' | 'light' | 'dark';
-  const order: Pref[] = ['system', 'light', 'dark'];
-  const media = window.matchMedia('(prefers-color-scheme: light)');
-  const read = (): Pref => {
-    const stored = localStorage.getItem('theme');
-    return stored === 'light' || stored === 'dark' ? stored : 'system';
-  };
+  type Pref = 'light' | 'dark';
+  const order: Pref[] = ['light', 'dark'];
+  const read = (): Pref => (localStorage.getItem('theme') === 'dark' ? 'dark' : 'light');
   const apply = (pref: Pref) => {
-    const resolved = pref === 'system' ? (media.matches ? 'light' : 'dark') : pref;
-    document.documentElement.dataset.theme = resolved;
+    document.documentElement.dataset.theme = pref;
     document.querySelectorAll('[data-theme-label]').forEach((el) => {
       el.textContent = pref;
     });
@@ -24,17 +19,23 @@
   document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const next = order[(order.indexOf(read()) + 1) % order.length];
-      if (next === 'system') localStorage.removeItem('theme');
-      else localStorage.setItem('theme', next);
+      localStorage.setItem('theme', next);
       apply(next);
     });
-  });
-  media.addEventListener('change', () => {
-    if (read() === 'system') apply('system');
   });
 </script>
 
 <style>
-  .theme-toggle { background: none; border: 0; padding: 0; cursor: pointer; text-align: left; }
+  .theme-toggle {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--fg-muted);
+    border-radius: 999px;
+    padding: 0.35rem 0.7rem;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.85rem;
+    text-transform: capitalize;
+  }
   .theme-toggle:hover { color: var(--fg); }
 </style>

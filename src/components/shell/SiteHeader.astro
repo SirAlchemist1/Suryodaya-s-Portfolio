@@ -1,0 +1,153 @@
+---
+import { cvHref, isActive, nav } from '../../data/nav';
+import { person } from '../../content/profile';
+import ThemeToggle from './ThemeToggle.astro';
+
+const pathname = Astro.url.pathname;
+const primary = nav.filter((item) => item.href !== '/playground');
+---
+
+<header class="site-header">
+  <a href="/" class="brand">{person.name}</a>
+  <nav class="site-nav" aria-label="Sections">
+    {
+      primary.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href, pathname) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+  <div class="header-tools">
+    <a class="cv-link" href={cvHref}>CV</a>
+    <ThemeToggle />
+    <button type="button" class="menu-open" data-sheet-open aria-haspopup="dialog" aria-expanded="false">
+      Menu
+    </button>
+  </div>
+</header>
+
+<dialog class="sheet" data-sheet aria-label="Sections">
+  <div class="sheet-head">
+    <p class="brand-sm">{person.name}</p>
+    <button type="button" class="sheet-close" data-sheet-close>Close</button>
+  </div>
+  <nav aria-label="Sections">
+    {
+      primary.map((item) => (
+        <a href={item.href} aria-current={isActive(item.href, pathname) ? 'page' : undefined}>
+          {item.label}
+        </a>
+      ))
+    }
+    <a href={cvHref}>CV</a>
+  </nav>
+  <ThemeToggle />
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-sheet]');
+  const open = document.querySelector<HTMLButtonElement>('[data-sheet-open]');
+  open?.addEventListener('click', () => {
+    dialog?.showModal();
+    open.setAttribute('aria-expanded', 'true');
+  });
+  document.querySelector('[data-sheet-close]')?.addEventListener('click', () => dialog?.close());
+  dialog?.addEventListener('close', () => open?.setAttribute('aria-expanded', 'false'));
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    min-height: 4.25rem;
+    padding: 0 var(--space-6);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+  }
+  .brand {
+    color: var(--fg);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.1;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .site-nav {
+    display: none;
+    align-items: center;
+    gap: var(--space-1);
+    margin-left: auto;
+  }
+  .site-nav a,
+  .sheet nav a {
+    color: var(--fg-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 0.4rem 0.7rem;
+    border-radius: 999px;
+  }
+  .site-nav a:hover,
+  .site-nav a[aria-current='page'],
+  .sheet nav a:hover,
+  .sheet nav a[aria-current='page'] {
+    color: var(--fg);
+    background: var(--bg-2);
+  }
+  .header-tools {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-left: auto;
+  }
+  .site-nav + .header-tools { margin-left: 0; }
+  .cv-link {
+    display: none;
+    color: var(--bg);
+    background: var(--fg);
+    text-decoration: none;
+    font-size: 0.9rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: 999px;
+  }
+  .cv-link:hover { background: var(--accent); color: var(--bg); }
+  .menu-open,
+  .sheet-close {
+    background: none;
+    border: 1px solid var(--line);
+    color: var(--fg);
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.9rem;
+  }
+  .sheet {
+    width: min(22rem, calc(100vw - 2rem));
+    margin: 0.75rem 0.75rem 0.75rem auto;
+    padding: var(--space-4);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--bg);
+    color: var(--fg);
+  }
+  .sheet::backdrop { background: rgba(11, 15, 14, 0.4); }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+  .brand-sm { margin: 0; font-family: var(--font-display); }
+  .sheet nav { display: grid; margin: var(--space-4) 0; }
+  .sheet nav a { padding: 0.7rem 0.4rem; border-bottom: 1px solid var(--line); border-radius: 0; }
+  @media (min-width: 960px) {
+    .site-header { padding: 0 var(--space-8); }
+    .site-nav { display: flex; }
+    .cv-link { display: inline-block; }
+    .menu-open { display: none; }
+  }
+</style>

@@ -1,6 +1,7 @@
 ---
 import WorkRow from '../../components/WorkRow.astro';
 import type { CatalogItem } from '../../lib/catalog';
+import { person } from '../../content/profile';
 import { productRows, researchPages, ventureRows } from '../../lib/catalog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -25,8 +26,10 @@ const filters = [
 ];
 ---
 
-<BaseLayout title="Research">
-  <h1>Lab notebook</h1>
+<BaseLayout title="Research" description="Research, products, policy, and earlier ventures.">
+  <p class="kicker">Work</p>
+  <h1>Research</h1>
+  <p class="lede">{person.throughline}</p>
   <nav class="filters" aria-label="Filter work" data-filters>
     {filters.map((filter) => <a href={filter.href} data-filter={filter.id}>{filter.label}</a>)}
   </nav>
@@ -51,8 +54,16 @@ const filters = [
 </script>
 
 <style>
-  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-6); }
-  .filters { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6); }
-  .filters a { color: var(--fg-muted); text-decoration: none; }
-  .filters a[aria-current='page'] { color: var(--fg); }
+  .kicker { margin: 0 0 var(--space-2); color: var(--accent); letter-spacing: 0.04em; text-transform: uppercase; font-size: var(--fs-small); }
+  h1 { font-size: clamp(2.4rem, 5vw, 3.4rem); margin: 0; letter-spacing: -0.03em; }
+  .lede { color: var(--fg-muted); margin: var(--space-3) 0 var(--space-6); }
+  .filters { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-6); }
+  .filters a {
+    color: var(--fg-muted);
+    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+  }
+  .filters a[aria-current='page'] { color: var(--fg); background: var(--bg-2); }
 </style>

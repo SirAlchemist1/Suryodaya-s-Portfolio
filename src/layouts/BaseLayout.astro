@@ -13,9 +13,9 @@ import '@fontsource/instrument-serif/latin-400-italic.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
+import { person } from '../content/profile';
 import { site } from '../data/site';
-import MobileBar from '../components/shell/MobileBar.astro';
-import Rail from '../components/shell/Rail.astro';
+import SiteHeader from '../components/shell/SiteHeader.astro';
 
 interface Props {
   title?: string;
@@ -25,6 +25,11 @@ interface Props {
 const { title, description, noindex = false } = Astro.props;
 const fullTitle = title ? site.titleTemplate.replace('%s', title) : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
+const links = [
+  { label: 'GitHub', href: person.links.github },
+  { label: 'LinkedIn', href: person.links.linkedin },
+  { label: 'ORCID', href: person.links.orcid },
+];
 ---
 
 <!doctype html>
@@ -42,39 +47,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
     <script is:inline>
       (() => {
         const stored = localStorage.getItem('theme');
-        const pref = stored === 'light' || stored === 'dark' ? stored : null;
-        const light = window.matchMedia('(prefers-color-scheme: light)').matches;
-        document.documentElement.dataset.theme = pref ?? (light ? 'light' : 'dark');
+        document.documentElement.dataset.theme = stored === 'dark' ? 'dark' : 'light';
       })();
     </script>
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
-    <div class="notebook">
-      <div class="notebook-rail"><Rail /></div>
-      <div class="notebook-bar"><MobileBar /></div>
-      <main id="main" class="notebook-main">
-        <slot />
-        <footer class="colophon-link meta"><a href="/colophon">Colophon</a></footer>
-      </main>
-    </div>
+    <SiteHeader />
+    <main id="main" class="site-main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>{person.name} · {person.location}</p>
+      <ul>
+        {links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
+        <li><a href="/colophon">Colophon</a></li>
+      </ul>
+    </footer>
   </body>
 </html>
-
-<style>
-  .notebook { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-6); }
-  .notebook-rail { display: none; }
-  .notebook-main { max-width: var(--content-max); padding: var(--space-12) 0 var(--space-24); }
-  .colophon-link { margin-top: var(--space-16); }
-  @media (min-width: 1024px) {
-    .notebook {
-      display: grid;
-      grid-template-columns: 280px minmax(0, var(--content-max));
-      gap: var(--space-16);
-      padding: 0 var(--space-12);
-    }
-    .notebook-rail { display: block; border-right: 1px solid var(--line); }
-    .notebook-bar { display: none; }
-    .notebook-main { padding-top: var(--space-16); }
-  }
-</style>
