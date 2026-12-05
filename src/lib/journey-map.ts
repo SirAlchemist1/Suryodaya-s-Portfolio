@@ -25,6 +25,18 @@ export interface JourneyRouteStop {
   text: string;
 }
 
+/** Callout offset from each impact anchor on the map grid (cols × rows). */
+export const journeyReachCallout: Record<
+  (typeof journeyImpacts)[number]['id'],
+  { dx: number; dy: number; anchor: 'start' | 'end' | 'middle' }
+> = {
+  devanagari: { dx: -13, dy: 11, anchor: 'end' },
+  'nepal-hospitals': { dx: 5.5, dy: -7.5, anchor: 'start' },
+  'nepal-fintech': { dx: -11, dy: 4, anchor: 'end' },
+  'nepal-disaster': { dx: 6, dy: 5.5, anchor: 'start' },
+  vista: { dx: 5, dy: -8, anchor: 'start' },
+};
+
 export const journeyRoute: JourneyRouteStop[] = [
   {
     place: 'kathmandu',

@@ -4,7 +4,13 @@
  * Route stops and impact reach come from profile.ts and journey-map.ts; land is Natural Earth (public domain).
  */
 import world from '../content/world-dots.json';
-import { journeyImpacts, journeyPlaces, journeyRoute } from '../lib/journey-map';
+import { withBase } from '../data/nav';
+import {
+  journeyImpacts,
+  journeyPlaces,
+  journeyReachCallout,
+  journeyRoute,
+} from '../lib/journey-map';
 
 interface Props {
   /** Show route stops, impact list, and credits (the full journey page). */
@@ -20,7 +26,26 @@ const places = Object.fromEntries(
 ) as Record<string, { name: string; x: number; y: number }>;
 
 const stops = journeyRoute;
-const impacts = journeyImpacts.map((impact) => ({ ...impact, ...at(impact.lon, impact.lat) }));
+const pad = 2;
+const mapW = world.cols + 2 * pad;
+const mapH = world.rows + 2 * pad;
+const gridPct = (x: number, y: number) => ({
+  left: ((x + pad) / mapW) * 100,
+  top: ((y + pad) / mapH) * 100,
+});
+
+const impacts = journeyImpacts.map((impact) => {
+  const point = at(impact.lon, impact.lat);
+  const layout = journeyReachCallout[impact.id];
+  const callout = { x: point.x + layout.dx, y: point.y + layout.dy };
+  return {
+    ...impact,
+    ...point,
+    callout,
+    layout,
+    href: impact.href ? withBase(impact.href) : undefined,
+  };
+});
 
 // Each leg bends north (outbound) or south (return) so the route reads as a loop.
 const legs = stops.slice(1).map((stop, index) => {
@@ -37,7 +62,6 @@ const pins = Object.entries(places).map(([key, place]) => ({
   ...place,
   numbers: stops.flatMap((stop, index) => (stop.place === key ? [index + 1] : [])),
 }));
-const pad = 2;
 const box = `${-pad} ${-pad} ${world.cols + 2 * pad} ${world.rows + 2 * pad}`;
 const mapLabel =
   'Map of places lived and worked, with reach rings for Devanagari languages, Nepal products, and VISTA assistive research';
@@ -65,7 +89,12 @@ const mapLabel =
   </svg>
 ) : (
 <figure class:list={['journey', { full }]} data-journey>
-  <div class="map" style={`aspect-ratio: ${world.cols + 2 * pad} / ${world.rows + 2 * pad}`}>
+  {
+    full && (
+      <h2 id="reach-heading" class="reach-heading">Where the work reaches</h2>
+    )
+  }
+  <div class="map" style={`aspect-ratio: ${mapW} / ${mapH}`}>
     <svg viewBox={box} role="img" aria-label={mapLabel}>
       <path class="land" d={world.path}></path>
       {impacts.map((impact) =>
@@ -80,23 +109,60 @@ const mapLabel =
         ) : null,
       )}
       {legs.map((leg, index) => <path class="leg" d={leg} pathLength="1" style={`--i:${index}`}></path>)}
-      {impacts
-        .filter((impact) => !impact.ring)
-        .map((impact) => <circle class="reach-pin" cx={impact.x} cy={impact.y} r="0.55"></circle>)}
+      {
+        full &&
+          impacts.map((impact) => (
+            <line
+              class="reach-leader"
+              x1={impact.x}
+              y1={impact.y}
+              x2={impact.callout.x}
+              y2={impact.callout.y}
+            ></line>
+          ))
+      }
+      {impacts.map((impact) => (
+        <circle
+          class:list={['reach-pin', { hub: !impact.ring }]}
+          cx={impact.x}
+          cy={impact.y}
+          r={impact.ring ? 0.45 : 0.55}
+        ></circle>
+      ))}
       {pins.map((pin) => <circle class="pin" cx={pin.x} cy={pin.y} r="0.9"></circle>)}
     </svg>
+  {
+    full &&
+      impacts.map((impact) => {
+        const pos = gridPct(impact.callout.x, impact.callout.y);
+        return (
+          <a
+            class:list={['reach-callout', `anchor-${impact.layout.anchor}`]}
+            style={`left:${pos.left}%;top:${pos.top}%`}
+            href={impact.href}
+          >
+            <span class="reach-callout-title">{impact.label}</span>
+            <span class="reach-callout-scale">{impact.reach}</span>
+            <span class="reach-callout-detail">{impact.detail}</span>
+          </a>
+        );
+      })
+  }
     {
-      pins.map((pin) => (
+      pins.map((pin) => {
+        const pos = gridPct(pin.x, pin.y);
+        return (
         <button
           type="button"
           class="stop"
-          style={`left:${((pin.x + pad) / (world.cols + 2 * pad)) * 100}%;top:${((pin.y + pad) / (world.rows + 2 * pad)) * 100}%`}
+          style={`left:${pos.left}%;top:${pos.top}%`}
           data-stop={pin.numbers[0] - 1}
           aria-label={`${pin.name}: stop ${pin.numbers.join(' and ')}`}
         >
           <span class="stop-label">{pin.name}</span>
         </button>
-      ))
+        );
+      })
     }
   </div>
   <ol class="stops" data-stops>
@@ -113,24 +179,6 @@ const mapLabel =
       ))
     }
   </ol>
-  {
-    full && (
-      <section class="reach" aria-labelledby="reach-heading">
-        <h2 id="reach-heading">Where the work reaches</h2>
-        <ul class="reach-list">
-          {journeyImpacts.map((impact) => (
-            <li>
-              <p class="reach-title">
-                {impact.href ? <a href={impact.href}>{impact.label}</a> : impact.label}
-              </p>
-              <p class="reach-scale">{impact.reach}</p>
-              <p class="reach-detail">{impact.detail}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
   <figcaption class="credit">
     Solid line: places lived and worked. Dashed rings and small circles: areas the work is built for. Land outlines:
     Natural Earth, public domain.
@@ -141,6 +189,14 @@ const mapLabel =
 <style>
   .journey { margin: 0; }
   .journey-preview { display: block; width: 100%; height: auto; }
+  .reach-heading {
+    margin: var(--space-12) 0 var(--space-4);
+    font-size: var(--fs-small);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--fg-muted);
+  }
+  .journey.full .map { overflow: visible; margin-bottom: var(--space-4); }
   .map { position: relative; width: 100%; }
   .map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
   .land { fill: none; stroke: var(--fg-muted); stroke-opacity: 0.28; stroke-width: 0.5; stroke-linecap: round; }
@@ -154,9 +210,44 @@ const mapLabel =
     stroke-dasharray: 0.55 0.45;
   }
   .reach-pin { fill: var(--bg); stroke: var(--accent); stroke-opacity: 0.55; stroke-width: 0.35; }
+  .reach-pin.hub { fill: var(--accent); fill-opacity: 0.35; stroke-width: 0.4; }
+  .reach-leader {
+    fill: none;
+    stroke: var(--accent);
+    stroke-opacity: 0.35;
+    stroke-width: 0.28;
+    stroke-dasharray: 0.35 0.4;
+  }
+
+  .reach-callout {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    gap: 2px;
+    width: min(12.5rem, 30vw);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: var(--surface);
+    color: var(--fg);
+    text-decoration: none;
+    line-height: 1.35;
+    transition: border-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease);
+  }
+  .reach-callout:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .reach-callout:hover .reach-callout-detail { color: var(--fg-muted); }
+  .reach-callout.anchor-start { transform: translate(0, -0.35rem); }
+  .reach-callout.anchor-end { transform: translate(-100%, -0.35rem); }
+  .reach-callout.anchor-middle { transform: translate(-50%, -50%); }
+  .reach-callout-title { font-size: var(--fs-micro); font-weight: 500; color: inherit; }
+  .reach-callout-scale { font-size: var(--fs-micro); font-style: italic; color: var(--accent); }
+  .reach-callout-detail { font-size: 0.68rem; color: var(--fg-muted); }
 
   .stop {
-    position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0;
+    position: absolute; z-index: 3; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0;
     border: 0; border-radius: 50%; background: transparent; cursor: pointer;
   }
   .stop:hover, .stop:focus-visible { background: var(--glow); }
@@ -180,20 +271,13 @@ const mapLabel =
   .what { margin: 0 0 var(--space-4) calc(2rem + var(--space-3)); color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.55; max-width: 62ch; }
   .stops li[data-open] .where { color: var(--accent); }
 
-  section.reach { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--line); max-width: var(--content-max); }
-  section.reach h2 {
-    margin: 0 0 var(--space-6); font-size: var(--fs-small); font-style: italic; font-weight: 400; color: var(--fg-muted);
-  }
-  .reach-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
-  .reach-list li { margin: 0; max-width: 62ch; }
-  .reach-title { margin: 0; font-size: var(--fs-lg); line-height: 1.35; }
-  .reach-title a { color: var(--fg); text-decoration-color: var(--line); }
-  .reach-title a:hover { color: var(--accent); }
-  .reach-scale { margin: var(--space-1) 0 0; color: var(--accent); font-size: var(--fs-small); font-style: italic; }
-  .reach-detail { margin: var(--space-2) 0 0; color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.55; }
-
   .credit { margin-top: var(--space-3); color: var(--fg-muted); font-size: var(--fs-micro); line-height: 1.45; max-width: 62ch; }
-  .journey:not(.full) .stops, .journey:not(.full) section.reach, .journey:not(.full) .credit { display: none; }
+  .journey:not(.full) .stops, .journey:not(.full) .reach-heading, .journey:not(.full) .credit { display: none; }
+
+  @media (max-width: 720px) {
+    .reach-callout-detail { display: none; }
+    .reach-callout { width: min(9.5rem, 42vw); padding: var(--space-1) var(--space-2); }
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     .journey[data-ready] .leg { stroke-dashoffset: 1; }
