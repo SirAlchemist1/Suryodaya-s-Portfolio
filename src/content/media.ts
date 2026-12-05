@@ -24,6 +24,7 @@ export interface MediaDef {
  */
 export const media: MediaDef[] = [
   { id: 'vista-hands', kind: 'image', aspect: '3/2', label: 'Aria glasses', alt: 'A hand holding a pair of Meta Project Aria research glasses over a laptop keyboard', path: '/public/media/wall/aria-in-hand.webp', src: '/media/wall/aria-in-hand.webp', caption: 'The Project Aria glasses I recorded the VISTA sessions with.' },
+  { id: 'trajectory-cover', kind: 'figure', aspect: '2/3', label: 'LNNS book cover', alt: 'Cover of IoT Based Control Networks and Intelligent Systems, Springer LNNS vol. 789', path: '/public/media/previews/trajectory-survey.jpg', src: '/media/previews/trajectory-survey.jpg', caption: 'Book cover from the Springer chapter page.' },
   { id: 'trajectory-fig', kind: 'figure', aspect: '5/3', label: 'trajectory figure', alt: 'A street scene with detected vehicles and pedestrians, and diagrams of their possible future paths', path: '/public/media/wall/trajectory-figure.webp', src: '/media/wall/trajectory-figure.webp', caption: 'Trajectory prediction: from a street scene to the paths each road user might take next.' },
   { id: 'danta-promo', kind: 'image', aspect: '19/10', label: 'Danta Med', alt: 'The Danta Med preview published on danta-med.ancodalabs.com: the app on a phone beside an illustrated doctor', path: '/public/media/previews/danta.jpg', src: '/media/previews/danta.jpg' },
   { id: 'parichaya-art', kind: 'image', aspect: '2/3', label: 'Parichaya AI', alt: 'The green voxel portrait published on parichaya-ai.ancodalabs.com', path: '/public/media/previews/parichaya.webp', src: '/media/previews/parichaya.webp' },
@@ -61,7 +62,7 @@ const pagePreviews: Record<string, { src: string; alt: string; kind: MediaKind; 
   'parichaya-ai': { src: '/media/previews/parichaya.webp', alt: 'The voxel portrait published by Parichaya AI', kind: 'figure', width: 1024, height: 1536 },
   'ancoda-atlas': { src: '/media/previews/atlas.jpg', alt: 'The Bhotekoshi flood desk on Ancoda Atlas', kind: 'figure', width: 1280, height: 800 },
   tinyace: { src: '/media/previews/tinyace.jpg', alt: 'The GitHub preview for ancoda-labs/TinyACE', kind: 'figure', width: 1200, height: 600 },
-  'trajectory-survey': { src: '/media/wall/trajectory-figure.webp', alt: 'Street scene with predicted paths for vehicles and pedestrians', kind: 'figure', width: 1400, height: 831 },
+  'trajectory-survey': { src: '/media/previews/trajectory-survey.jpg', alt: 'Cover of IoT Based Control Networks and Intelligent Systems on Springer', kind: 'figure', width: 316, height: 479 },
   'viopose-tools': { src: '/media/wall/viopose-figure.webp', alt: 'Pose-estimation results compared around a violinist', kind: 'figure', width: 1400, height: 834 },
   ancoda: { src: '/media/previews/ancoda.png', alt: 'The social preview published by Ancoda Labs', kind: 'image', width: 1200, height: 630 },
 };

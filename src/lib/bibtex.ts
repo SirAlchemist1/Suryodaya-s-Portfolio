@@ -23,6 +23,7 @@ export function toBibtex(pub: Pub): string {
     'arxiv' in pub ? field('eprint', pub.arxiv) : undefined,
     'arxiv' in pub && pub.arxiv ? field('archiveprefix', 'arXiv') : undefined,
     'arxivUrl' in pub ? field('url', pub.arxivUrl) : undefined,
+    !('arxivUrl' in pub) && 'page' in pub ? field('url', pub.page) : undefined,
     'doi' in pub ? field('doi', pub.doi) : undefined,
     field('note', notes.join('. ')),
   ].filter((line): line is string => Boolean(line));
