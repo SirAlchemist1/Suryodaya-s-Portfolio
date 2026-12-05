@@ -4,6 +4,8 @@
  * in media.ts, and add an entry here. The Artifacts page and search pick it up.
  */
 
+import { products } from './profile';
+
 export type ArtifactKind = 'demo' | 'photo' | 'figure' | 'product';
 
 export interface Artifact {
@@ -20,6 +22,10 @@ export interface Artifact {
   action: string;
   tags: string[];
 }
+
+const atlas = products.find((item) => item.id === 'ancoda-atlas');
+if (!atlas || !('floodUrl' in atlas) || !atlas.floodUrl) throw new Error('Atlas is missing its flood page');
+const atlasFlood = atlas.floodUrl;
 
 export const artifactKinds: { kind: ArtifactKind; label: string }[] = [
   { kind: 'demo', label: 'Demos' },
@@ -124,7 +130,7 @@ export const artifacts: Artifact[] = [
     kind: 'product',
     caption: 'The open-source disaster information platform that 17,000+ people used during the Bhotekoshi flood.',
     media: 'atlas-cover',
-    href: 'https://atlas.ancodalabs.com',
+    href: atlasFlood,
     action: 'Visit Atlas',
     tags: ['disaster response', 'open source'],
   },

@@ -2,7 +2,7 @@
 import MediaSlot from '../components/MediaSlot.astro';
 import TodoChip from '../components/TodoChip.astro';
 import { mediaById } from '../content/media';
-import { experience, talks } from '../content/profile';
+import { experience, talkPosts, talks } from '../content/profile';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const fellowship = experience.find((item) => item.org.includes('Policy Research Institute'));
@@ -34,11 +34,15 @@ const listed = talks.filter((talk) => talk.host || dev);
           <li>
             <p class="what">{talk.title}</p>
             {(talk.host || talk.date) && <p class="where">{[talk.host, talk.date].filter(Boolean).join(', ')}</p>}
+            {'url' in talk && talk.url && <p class="read"><a href={talk.url}>Read</a></p>}
             {!talk.host && <TodoChip note="talk host" />}
           </li>
         ))
       }
     </ol>
+    <ul class="posts">
+      {talkPosts.map((post) => <li><a href={post.url}>{post.title}</a></li>)}
+    </ul>
     <MediaSlot {...photo} />
   </section>
 </BaseLayout>
@@ -53,4 +57,7 @@ const listed = talks.filter((talk) => talk.host || dev);
   .talks li { padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
   .talks li:first-child { padding-top: 0; }
   .talks li:last-child { border-bottom: 0; }
+  .read { margin: var(--space-2) 0 0; font-size: var(--fs-small); }
+  .posts { list-style: none; margin: var(--space-6) 0 0; padding: 0; font-size: var(--fs-small); }
+  .posts li + li { margin-top: var(--space-2); }
 </style>

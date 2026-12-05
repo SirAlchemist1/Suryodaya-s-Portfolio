@@ -142,8 +142,8 @@ const vista: CatalogItem = {
   authors: vistaPub.authors,
   venue: vistaPub.venue,
   links: [
+    { label: 'Read', href: text(vistaPub.projectPage, 'VISTA project') },
     { label: 'arXiv', href: text(vistaPub.arxivUrl, 'VISTA arXiv') },
-    { label: 'Lab project page', href: text(vistaPub.projectPage, 'VISTA project') },
   ],
   frames: [{ id: 'vista-hands' }, { id: 'vista-aria' }, { id: 'vista-overview' }, { id: 'vista-teaser' }],
   bibtex: toBibtex(vistaPub),
@@ -163,6 +163,7 @@ const tokenizer: CatalogItem = {
   authors: tokenPub.authors,
   license: tokenPub.license,
   links: [
+    { label: 'Read', href: text('page' in tokenPub ? tokenPub.page : undefined, 'tokenizer page') },
     { label: 'arXiv', href: text(tokenPub.arxivUrl, 'tokenizer arXiv') },
     { label: 'Code', href: text(tokenPub.code, 'tokenizer code') },
     { label: 'Hugging Face', href: text(tokenPub.huggingface, 'tokenizer model') },
@@ -263,6 +264,7 @@ function ancodaProduct(id: string, frames: FrameSlot[]): CatalogItem {
     license: 'license' in item ? item.license : undefined,
     links: [
       ...('url' in item && item.url ? [{ label: 'Live', href: item.url }] : []),
+      ...('floodUrl' in item && item.floodUrl ? [{ label: 'Bhotekoshi flood', href: item.floodUrl }] : []),
       ...('repo' in item && item.repo ? [{ label: 'Code', href: item.repo }] : []),
     ],
     frames,
@@ -283,7 +285,7 @@ const parichaya = ancodaProduct('parichaya-ai', [
 const atlasUrl = product('ancoda-atlas');
 const atlas = ancodaProduct('ancoda-atlas', [
   { id: 'atlas-cover' },
-  { id: 'atlas-browser', device: 'browser', url: 'url' in atlasUrl ? atlasUrl.url : undefined },
+  { id: 'atlas-browser', device: 'browser', url: 'floodUrl' in atlasUrl ? atlasUrl.floodUrl : undefined },
   { id: 'atlas-phone', device: 'phone' },
 ]);
 
