@@ -42,6 +42,8 @@ export interface CatalogItem {
   bibtex?: string;
   /** Topic tags; set in topicTags below. */
   tags?: string[];
+  /** Embedded deck iframe src (Danta Med). */
+  deckEmbedUrl?: string;
 }
 
 /**
@@ -272,16 +274,24 @@ function ancodaProduct(id: string, frames: FrameSlot[]): CatalogItem {
     license: 'license' in item ? item.license : undefined,
     links: [
       ...('url' in item && item.url ? [{ label: 'Live', href: item.url }] : []),
-      ...('deckUrl' in item && item.deckUrl ? [{ label: 'Product flow deck', href: item.deckUrl }] : []),
+      ...('deckUrl' in item && item.deckUrl
+        ? [{
+            label: 'Product deck',
+            href: `${item.deckUrl}${'deckSlideStart' in item && item.deckSlideStart ? `#${item.deckSlideStart}` : ''}`,
+          }]
+        : []),
       ...('floodUrl' in item && item.floodUrl ? [{ label: 'Bhotekoshi flood', href: item.floodUrl }] : []),
       ...('repo' in item && item.repo ? [{ label: 'Code', href: item.repo }] : []),
     ],
+    deckEmbedUrl:
+      'deckUrl' in item && item.deckUrl && 'deckSlideStart' in item && item.deckSlideStart
+        ? `${item.deckUrl}#${item.deckSlideStart}`
+        : undefined,
     frames,
   };
 }
 
 const danta = ancodaProduct('danta-med', [
-  { id: 'danta-flow-teaser' },
   { id: 'danta-promo' },
   { id: 'danta-phone', device: 'phone' },
   { id: 'danta-laptop', device: 'laptop' },

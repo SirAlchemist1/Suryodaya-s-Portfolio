@@ -1,5 +1,5 @@
 /**
- * Capture DantaPPT slides 7–10 (FEATURES through QUALITY · THE PROOF) with ICT marks hidden.
+ * Capture DantaPPT slides 07–10 (USERBASE through TEAM; host hash #8–#11) with ICT hidden.
  * One-off asset build; run: node scripts/capture-danta-deck-slides.mjs
  */
 import { mkdirSync } from 'node:fs';
@@ -8,7 +8,7 @@ import { chromium } from '@playwright/test';
 
 const URL = 'https://siralchemist1.github.io/DantaPPT/?v=2';
 const OUT = join(import.meta.dirname, '../public/media/danta-med/deck-capture');
-const SLIDE_KEYS = ['7', '8', '9', '0']; // presentation slides 7–10 in this deck
+const SLIDE_KEYS = ['8', '9', '0']; // #8→07 USERBASE; then 08 demo, 09 proof; call page.go(10) for slide 10 TEAM
 
 mkdirSync(OUT, { recursive: true });
 

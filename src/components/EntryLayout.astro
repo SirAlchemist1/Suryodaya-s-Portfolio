@@ -5,6 +5,7 @@ import Bibtex from './Bibtex.astro';
 import DeviceFrame from './DeviceFrame.astro';
 import MediaSlot from './MediaSlot.astro';
 import StatusChip from './StatusChip.astro';
+import DantaDeckPreview from './DantaDeckPreview.astro';
 import TodoChip from './TodoChip.astro';
 
 interface Props {
@@ -34,6 +35,15 @@ const frames = item.frames.filter((frame) => dev || mediaById(frame.id).src);
       </p>
     )}
   </header>
+
+  {
+    item.deckEmbedUrl && (
+      <section class="block deck-block">
+        <h2>Deck preview</h2>
+        <DantaDeckPreview src={item.deckEmbedUrl} />
+      </section>
+    )
+  }
 
   {(showNarrative || import.meta.env.DEV) && (
     <section class="block narrative">

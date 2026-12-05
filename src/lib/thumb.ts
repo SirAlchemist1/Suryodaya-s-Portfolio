@@ -10,7 +10,6 @@ export interface WorkThumb {
 
 const previewVideoSlots: Record<string, string> = {
   'devanagari-tokenizer': 'tokenizer-teaser',
-  'danta-med': 'danta-flow-teaser',
 };
 
 /** Linked-page preview first; looped video when the product page publishes one; else the first real figure. */

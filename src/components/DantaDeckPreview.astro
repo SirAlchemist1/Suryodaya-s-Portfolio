@@ -1,0 +1,61 @@
+---
+/**
+ * Interactive Danta Med deck (GitHub Pages). Slide numbers on the deck are the
+ * slide index (07 = USERBASE). Hash is index + 1, so #8 opens slide 07.
+ * ICT award mark on the host deck is covered; do not trace or recolor it.
+ */
+interface Props {
+  src: string;
+  title?: string;
+}
+const { src, title = 'Danta Med product deck' } = Astro.props;
+const openHref = src.split('#')[0] + (src.includes('#') ? src.slice(src.indexOf('#')) : '');
+---
+
+<div class="deck-wrap">
+  <iframe class="deck" src={src} title={title} loading="lazy" allow="fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  <p class="deck-mask" aria-hidden="true"></p>
+</div>
+<p class="deck-note">
+  Slides <strong>07–10</strong>: hospitals live, demo, quality proof, and team. Arrow keys, space, and click work inside the
+  frame. <a href={openHref}>Open the deck full screen</a>
+</p>
+
+<style>
+  .deck-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    background: #faf6ee;
+    overflow: hidden;
+  }
+  .deck {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #faf6ee;
+  }
+  /* Covers the injected .ict badge on the hosted deck (top-right). */
+  .deck-mask {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: min(14rem, 22%);
+    height: min(9rem, 24%);
+    margin: 0;
+    background: #faf6ee;
+    pointer-events: none;
+  }
+  .deck-note {
+    margin: var(--space-3) 0 0;
+    font-size: var(--fs-small);
+    color: var(--fg-muted);
+    line-height: 1.55;
+    max-width: 62ch;
+  }
+  .deck-note strong { font-weight: 500; color: var(--fg); }
+</style>
