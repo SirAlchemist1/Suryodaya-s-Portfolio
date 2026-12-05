@@ -2,6 +2,7 @@
 import Bibtex from '../components/Bibtex.astro';
 import StatusChip from '../components/StatusChip.astro';
 import { papers } from '../lib/catalog';
+import { thumbForItem } from '../lib/thumb';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
@@ -9,50 +10,75 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <h1>Publications</h1>
   <ol class="plain pubs">
     {
-      papers.map((paper) => (
-        <li>
-          <h2><a href={paper.href}>{paper.title}</a></h2>
-          {paper.authors && (
-            <p class="authors">
-              {paper.authors.map((name, index) => (
-                <>
-                  {index > 0 && ', '}
-                  {name.includes('Suryodaya') ? <strong>{name}</strong> : name}
-                </>
-              ))}
-            </p>
-          )}
-          <p class="meta-line">
-            {paper.status && <StatusChip status={paper.status} label={paper.statusLabel} />}
-            {paper.venue && paper.status === 'published' && <span>{paper.venue}</span>}
-            {paper.when && <span>{paper.when}</span>}
-            {paper.role?.includes('author') && <span>{paper.role}</span>}
-          </p>
-          {(paper.links.length > 0 || paper.bibtex) && (
-            <div class="actions">
-              {paper.links.map((link) => <a href={link.href}>{link.label}</a>)}
-              {paper.bibtex && (
-                <details>
-                  <summary>BibTeX</summary>
-                  <Bibtex value={paper.bibtex} />
-                </details>
+      papers.map((paper) => {
+        const thumb = thumbForItem(paper);
+        return (
+          <li class:list={[{ 'has-thumb': thumb }]}>
+            {thumb && (
+              <a class:list={['thumb', `kind-${thumb.kind}`]} href={paper.href} tabindex="-1" aria-hidden="true">
+                <img src={thumb.src} alt="" loading="lazy" decoding="async" style={thumb.position ? `object-position:${thumb.position}` : undefined} />
+              </a>
+            )}
+            <div class="text">
+              <h2><a href={paper.href}>{paper.title}</a></h2>
+              {paper.authors && (
+                <p class="authors">
+                  {paper.authors.map((name, index) => (
+                    <>
+                      {index > 0 && ', '}
+                      {name.includes('Suryodaya') ? <strong>{name}</strong> : name}
+                    </>
+                  ))}
+                </p>
+              )}
+              {paper.summary && <p class="summary">{paper.summary}</p>}
+              <p class="meta-line">
+                {paper.status && <StatusChip status={paper.status} label={paper.statusLabel} />}
+                {paper.venue && paper.status === 'published' && <span>{paper.venue}</span>}
+                {paper.when && <span>{paper.when}</span>}
+                {paper.role?.includes('author') && <span>{paper.role}</span>}
+              </p>
+              {(paper.links.length > 0 || paper.bibtex) && (
+                <div class="actions">
+                  {paper.links.map((link) => <a href={link.href}>{link.label}</a>)}
+                  {paper.bibtex && (
+                    <details>
+                      <summary>BibTeX</summary>
+                      <Bibtex value={paper.bibtex} />
+                    </details>
+                  )}
+                </div>
               )}
             </div>
-          )}
-        </li>
-      ))
+          </li>
+        );
+      })
     }
   </ol>
 </BaseLayout>
 
 <style>
   h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-8); }
-  .pubs > li { padding: var(--space-8) 0; border-top: 1px solid var(--line); }
+  .pubs > li {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-8) 0;
+    border-top: 1px solid var(--line);
+  }
+  .pubs > li.has-thumb { grid-template-columns: 104px minmax(0, 1fr); align-items: start; }
+  .thumb {
+    display: block; width: 100%; aspect-ratio: 16 / 10; margin-top: 0.2em;
+    border-radius: 3px; overflow: hidden; background: var(--bg-2);
+  }
+  .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .thumb.kind-figure { background: var(--mat); border: 1px solid var(--line); }
+  .thumb.kind-figure img { object-fit: contain; padding: 4px; }
   .pubs h2 { font-size: var(--fs-xl); line-height: 1.25; margin: 0 0 var(--space-3); text-wrap: balance; }
   .pubs h2 a { color: var(--fg); text-decoration: none; }
   .pubs h2 a:hover { color: var(--accent); }
   .authors { margin: 0 0 var(--space-2); font-size: var(--fs-small); line-height: 1.55; }
   .authors strong { font-weight: 600; }
+  .summary { margin: 0 0 var(--space-3); color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.55; max-width: 60ch; }
   .meta-line {
     display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); align-items: center;
     margin: 0 0 var(--space-4); font-size: var(--fs-small); font-style: italic; color: var(--fg-muted);
@@ -65,4 +91,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   summary::after { content: ' +'; }
   details[open] summary::after { content: ' −'; }
   details[open] summary { margin-bottom: var(--space-3); }
+  @media (min-width: 720px) {
+    .pubs > li.has-thumb { grid-template-columns: 176px minmax(0, 1fr); gap: var(--space-8); }
+  }
 </style>

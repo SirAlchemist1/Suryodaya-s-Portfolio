@@ -1,21 +1,14 @@
 ---
 import JourneyMap from '../components/JourneyMap.astro';
 import StatusChip from '../components/StatusChip.astro';
-import { mediaById, previewFor } from '../content/media';
+import { mediaById } from '../content/media';
 import { person } from '../content/profile';
-import { findPage, papers, productPages, researchPages, type CatalogItem } from '../lib/catalog';
+import { findPage, papers, productPages, researchPages } from '../lib/catalog';
+import { thumbForItem } from '../lib/thumb';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const all = [...researchPages, ...productPages];
 const page = (slug: string) => findPage(slug, all);
-const thumbOf = (item: CatalogItem) => {
-  const preview = previewFor(item.slug);
-  if (preview) return { src: preview.src, kind: preview.kind, position: undefined as string | undefined };
-  const slot = item.frames[0] ? mediaById(item.frames[0].id) : undefined;
-  if (!slot?.src || slot.brand) return undefined;
-  return { src: slot.src, kind: slot.kind, position: slot.position };
-};
-
 /** The work list, newest first. Short names here; full titles live on each page. */
 const work = [
   { year: '2026', name: 'VISTA', item: page('vista') },
@@ -38,7 +31,7 @@ const wall = [
   { id: 'parichaya-art', href: '/ancoda/parichaya-ai', label: 'Parichaya AI' },
   { id: 'vista-overview', href: '/research/vista', label: 'VISTA: multisensory baseline' },
   { id: 'atlas-desk', href: '/ancoda/ancoda-atlas', label: 'Ancoda Atlas' },
-  { id: 'trajectory-fig', href: '/research/trajectory-survey', label: 'Trajectory prediction' },
+  { id: 'trajectory-cover', href: '/research/trajectory-survey', label: 'Trajectory prediction survey' },
   { id: 'coverage-techpana', href: 'https://techpana.com/2026/158062/building-nepals-ai-future-the-vision-behind-ancoda-labs-and-its-mission-to-put-nepali-innovation-on-the-global-map', label: 'TechPana profile' },
 ]
   .map((tile) => ({ ...tile, media: mediaById(tile.id) }))
@@ -73,21 +66,24 @@ const wall = [
       <section aria-labelledby="work-title">
         <h2 id="work-title">Work</h2>
         <ol class="work">
-          {work.map(({ year, name, item }) => (
-            <li>
-              <span class="year">{year}</span>
-              <div>
-                <a class="work-name" href={item.href}>{name}</a>
-                {item.oneLine && <p class="work-line">{item.oneLine}</p>}
-                {item.status && <StatusChip status={item.status} label={item.statusLabel} />}
-              </div>
-              {thumbOf(item) && (
-                <a class:list={['work-thumb', `kind-${thumbOf(item)?.kind}`]} href={item.href} tabindex="-1" aria-hidden="true">
-                  <img src={thumbOf(item)?.src} alt="" loading="lazy" decoding="async" style={thumbOf(item)?.position ? `object-position:${thumbOf(item)?.position}` : undefined} />
-                </a>
-              )}
-            </li>
-          ))}
+          {work.map(({ year, name, item }) => {
+            const thumb = thumbForItem(item);
+            return (
+              <li>
+                <span class="year">{year}</span>
+                <div>
+                  <a class="work-name" href={item.href}>{name}</a>
+                  {item.oneLine && <p class="work-line">{item.oneLine}</p>}
+                  {item.status && <StatusChip status={item.status} label={item.statusLabel} />}
+                </div>
+                {thumb && (
+                  <a class:list={['work-thumb', `kind-${thumb.kind}`]} href={item.href} tabindex="-1" aria-hidden="true">
+                    <img src={thumb.src} alt="" loading="lazy" decoding="async" style={thumb.position ? `object-position:${thumb.position}` : undefined} />
+                  </a>
+                )}
+              </li>
+            );
+          })}
         </ol>
       </section>
 
@@ -120,6 +116,7 @@ const wall = [
           {papers.map((paper) => (
             <li>
               <a href={paper.href}>{paper.title}</a>
+              {paper.summary && <p class="paper-line">{paper.summary}</p>}
               <p class="paper-meta">
                 {paper.status && <StatusChip status={paper.status} label={paper.statusLabel} />}
                 {paper.role?.includes('author') && <span>{paper.role}</span>}
@@ -216,6 +213,7 @@ const wall = [
   .papers li { padding: var(--space-3) 0; }
   .papers a { color: var(--fg); text-decoration-color: var(--line); }
   .papers a:hover { color: var(--accent); text-decoration-color: currentColor; }
+  .paper-line { margin: var(--space-1) 0 0; color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.5; }
   .paper-meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: var(--space-1) 0 0; font-size: var(--fs-small); color: var(--fg-muted); font-style: italic; }
   .more { margin-top: var(--space-4); font-size: var(--fs-small); }
 

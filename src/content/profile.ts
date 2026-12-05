@@ -73,6 +73,7 @@ export const publications = [
     page: "https://link.springer.com/chapter/10.1007/978-981-99-6586-1_37" },
   { id: "ai-public-service-nepal", title: "Application of AI in Public Service Delivery in Nepal: Inception Report",
     venue: "Policy Research Institute, Government of Nepal", date: "Oct 2026", status: "policy-report" as Status, statusLabel: "Policy paper",
+    summary: "Inception report on applying AI in public service delivery in Nepal, for the Policy Research Institute.",
     authors: ["Mukti Ram Rijal","Ashok Pandey","Parbat Bhattarai","Suryodaya B. Shahi","Sushan Tamang"] },
 ]; // NO OTHER PUBLICATIONS EXIST.
 

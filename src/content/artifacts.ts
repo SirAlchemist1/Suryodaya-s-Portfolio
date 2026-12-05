@@ -99,7 +99,7 @@ export const artifacts: Artifact[] = [
     title: 'Predicting where road users go',
     kind: 'figure',
     caption: 'From a street scene to the paths each road user might take next, the subject of my first paper.',
-    media: 'trajectory-fig',
+    media: 'trajectory-cover',
     href: '/research/trajectory-survey',
     action: 'Read the survey page',
     tags: ['forecasting', 'autonomous driving'],

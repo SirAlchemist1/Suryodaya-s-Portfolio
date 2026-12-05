@@ -9,6 +9,7 @@ const photo = mediaById('talk-nrb');
 const rooms = mediaById('talk-rooms');
 const dev = import.meta.env.DEV;
 const listed = talks.filter((talk) => talk.host || dev);
+const posts = talkPosts.filter((post) => dev || post.title !== 'LinkedIn');
 ---
 
 <BaseLayout title="Talks and policy" description="Talks, workshops and AI policy work in Nepal.">
@@ -42,7 +43,7 @@ const listed = talks.filter((talk) => talk.host || dev);
       }
     </ol>
     <ul class="posts">
-      {talkPosts.map((post) => (
+      {posts.map((post) => (
         <li>
           <a href={post.url}>{post.title}</a>
           {post.title === 'Three rooms. One realization.' && rooms.src && <img class="shot" src={rooms.src} alt={rooms.alt} />}

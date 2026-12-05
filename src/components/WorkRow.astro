@@ -1,8 +1,9 @@
 ---
-import { mediaById, previewFor } from '../content/media';
 import type { CatalogItem } from '../lib/catalog';
 import { tagSlug } from '../lib/catalog';
+import { withBase } from '../data/nav';
 import { statusMeta } from '../lib/status';
+import { thumbForItem } from '../lib/thumb';
 import StatusChip from './StatusChip.astro';
 
 interface Props {
@@ -10,9 +11,7 @@ interface Props {
   groups?: string[];
 }
 const { item, groups = [item.group] } = Astro.props;
-const preview = previewFor(item.slug);
-const slot = item.frames[0] ? mediaById(item.frames[0].id) : undefined;
-const thumb = preview ?? (slot?.src && !slot.brand ? slot : undefined);
+const thumb = thumbForItem(item);
 const role = item.rowRole ?? item.role;
 // "Coming soon." under a "Coming soon" label says the same thing twice.
 const shownLabel = item.statusLabel ?? (item.status ? statusMeta[item.status].label : undefined);
@@ -39,8 +38,8 @@ const Tag = item.href ? 'a' : 'div';
     </span>
     {
       thumb && (
-        <span class:list={['thumb', `kind-${thumb.kind}`, { brand: 'brand' in thumb && thumb.brand }]}>
-          <img src={thumb.src} alt="" loading="lazy" decoding="async" style={'position' in thumb && thumb.position ? `object-position:${thumb.position}` : undefined} />
+        <span class:list={['thumb', `kind-${thumb.kind}`]}>
+          <img src={thumb.src} alt="" loading="lazy" decoding="async" style={thumb.position ? `object-position:${thumb.position}` : undefined} />
         </span>
       )
     }
@@ -49,7 +48,7 @@ const Tag = item.href ? 'a' : 'div';
     item.tags && item.tags.length > 0 && (
       <ul class="tags" aria-label="Topics">
         {item.tags.map((tag) => (
-          <li><a href={`/research?topic=${tagSlug(tag)}`}>{tag}</a></li>
+          <li><a href={withBase(`/research?topic=${tagSlug(tag)}`)}>{tag}</a></li>
         ))}
       </ul>
     )
