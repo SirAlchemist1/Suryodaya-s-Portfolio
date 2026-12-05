@@ -29,7 +29,9 @@ export function thumbForItem(item: Pick<CatalogItem, 'slug' | 'frames'>): WorkTh
     }
   }
   const preview = previewFor(item.slug);
-  if (preview) return { src: asset(preview.src), kind: preview.kind };
+  // Danta Med uses the live DantaPPT iframe everywhere viewers interact; keep preview src for OG only.
+  if (preview && item.slug !== 'danta-med') return { src: asset(preview.src), kind: preview.kind };
+  if (preview && item.slug === 'danta-med') return undefined;
   for (const frame of item.frames) {
     const slot = mediaById(frame.id);
     if (slot.src && !slot.brand) return { src: asset(slot.src), kind: slot.kind, position: slot.position };

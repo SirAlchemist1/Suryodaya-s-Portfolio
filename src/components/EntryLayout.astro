@@ -40,7 +40,7 @@ const frames = item.frames.filter((frame) => dev || mediaById(frame.id).src);
     item.deckEmbedUrl && (
       <section class="block deck-block">
         <h2>Deck preview</h2>
-        <DantaDeckPreview src={item.deckEmbedUrl} />
+        <DantaDeckPreview src={item.deckEmbedUrl} repoHref={item.deckRepoUrl ?? 'https://github.com/SirAlchemist1/DantaPPT'} />
       </section>
     )
   }

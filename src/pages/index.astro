@@ -5,6 +5,8 @@ import { mediaById } from '../content/media';
 import { person } from '../content/profile';
 import { findPage, papers, productPages, researchPages } from '../lib/catalog';
 import { withBase } from '../data/nav';
+import DantaDeckFrame from '../components/DantaDeckFrame.astro';
+import WorkThumb from '../components/WorkThumb.astro';
 import { thumbForItem } from '../lib/thumb';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -28,7 +30,6 @@ const wall = [
   { id: 'vista-teaser', href: '/research/vista', label: 'VISTA: task categories montage' },
   { id: 'tokenizer-teaser', href: '/research/devanagari-tokenizer', label: 'Ancoda Devanagari tokenizer' },
   { id: 'vista-aria', href: '/research/vista', label: 'VISTA: what the glasses record' },
-  { id: 'danta-deck-poster', href: '/ancoda/danta-med', label: 'Danta Med · slide 07' },
   { id: 'viopose-rig', href: '/research/viopose-tools', label: 'VioPose sync tools' },
   { id: 'parichaya-art', href: '/ancoda/parichaya-ai', label: 'Parichaya AI' },
   { id: 'vista-overview', href: '/research/vista', label: 'VISTA: multisensory baseline' },
@@ -38,6 +39,7 @@ const wall = [
 ]
   .map((tile) => ({ ...tile, media: mediaById(tile.id) }))
   .filter((tile) => tile.media.src);
+const dantaMed = page('danta-med');
 ---
 
 <BaseLayout description={person.oneLiner} wide>
@@ -70,30 +72,26 @@ const wall = [
         <ol class="work">
           {work.map(({ year, name, item }) => {
             const thumb = thumbForItem(item);
+            const hasThumb = Boolean(item.deckEmbedUrl || thumb);
             return (
-              <li>
+              <li class:list={[{ 'has-deck-thumb': item.deckEmbedUrl }]}>
                 <span class="year">{year}</span>
                 <div>
                   <a class="work-name" href={item.href}>{name}</a>
                   {item.oneLine && <p class="work-line">{item.oneLine}</p>}
                   {item.status && <StatusChip status={item.status} label={item.statusLabel} />}
                 </div>
-                {thumb && (
-                  <a class:list={['work-thumb', `kind-${thumb.kind}`, { video: thumb.videoSrc }]} href={item.href} tabindex="-1" aria-hidden="true">
-                    {
-                      thumb.videoSrc ? (
-                        <>
-                          <video class="thumb-motion" muted loop playsinline autoplay preload="metadata" poster={thumb.src} aria-hidden="true">
-                            <source src={thumb.videoSrc} type="video/mp4" />
-                          </video>
-                          <img class="thumb-still" src={thumb.src} alt="" aria-hidden="true" />
-                        </>
-                      ) : (
-                        <img src={thumb.src} alt="" loading="lazy" decoding="async" style={thumb.position ? `object-position:${thumb.position}` : undefined} />
-                      )
-                    }
-                  </a>
-                )}
+                {
+                  hasThumb && (
+                    item.deckEmbedUrl ? (
+                      <div class="work-thumb deck-live"><WorkThumb item={item} /></div>
+                    ) : (
+                      <a class:list={['work-thumb', `kind-${thumb!.kind}`, { video: thumb!.videoSrc }]} href={item.href} tabindex="-1" aria-hidden="true">
+                        <WorkThumb item={item} />
+                      </a>
+                    )
+                  )
+                }
               </li>
             );
           })}
@@ -142,6 +140,14 @@ const wall = [
     </div>
 
     <aside class="wall" aria-label="Pictures from the work">
+      {
+        dantaMed.deckEmbedUrl && (
+          <div class="tile deck-live" style={`--i:${wall.length}`}>
+            <DantaDeckFrame src={dantaMed.deckEmbedUrl} compact title="Danta Med deck" />
+            <a class="tile-label" href={dantaMed.href}>Danta Med deck (live)</a>
+          </div>
+        )
+      }
       {wall.map((tile, index) => (
         <a class:list={['tile', { brand: tile.media.brand, video: tile.media.kind === 'video' }]} href={tile.href} style={`--i:${index}`}>
           {
@@ -214,6 +220,8 @@ const wall = [
   }
   .work-thumb :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .work-thumb.video .thumb-still { display: none; }
+  .work-thumb.deck-live { padding: 0; background: #faf6ee; pointer-events: auto; }
+  .work-thumb.deck-live :global(.thumb) { margin: 0; height: 100%; }
   @media (prefers-reduced-motion: reduce) {
     .work-thumb.video .thumb-motion { display: none; }
     .work-thumb.video .thumb-still { display: block; object-fit: cover; }
@@ -278,6 +286,9 @@ const wall = [
   }
   .tile.brand { background: #000; }
   .tile.brand img { object-fit: contain; }
+  .tile.deck-live { width: min(78vw, 340px); background: #faf6ee; }
+  .tile.deck-live :global(.deck-wrap) { height: 100%; width: 100%; border: 0; border-radius: 0; aspect-ratio: auto; }
+  .tile.deck-live .tile-label { pointer-events: auto; }
   .tile-label {
     position: absolute; left: var(--space-2); bottom: var(--space-2);
     padding: 2px var(--space-2);

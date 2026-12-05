@@ -112,7 +112,8 @@ export const products = [
       "Helps hospitals keep digital OPD records and prescriptions"],
     recognition: ["Nepal's national nominee — World Summit Awards (WSA) 2026, Health & Well-Being"],
     deckUrl: "https://siralchemist1.github.io/DantaPPT/?v=2",
-    /** URL hash: deck shows slide index 07 USERBASE at #8 (host uses go(hash − 1)). */
+    deckRepo: "https://github.com/SirAlchemist1/DantaPPT",
+    /** URL hash: deck label 07 USERBASE at #8 (host uses go(hash − 1)). */
     deckSlideStart: 8 },
   { id: "parichaya-ai", name: "Parichaya AI (ANCODA Verify)", status: "in-use" as Status, url: "https://parichaya-ai.ancodalabs.com",
     summary: "KYC/KYB verification for banks and financial institutions with in-house dual liveness detection.",

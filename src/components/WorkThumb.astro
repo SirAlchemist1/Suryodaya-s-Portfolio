@@ -1,0 +1,59 @@
+---
+import DantaDeckFrame from './DantaDeckFrame.astro';
+import type { CatalogItem } from '../lib/catalog';
+import { thumbForItem } from '../lib/thumb';
+
+interface Props {
+  item: Pick<CatalogItem, 'slug' | 'frames' | 'deckEmbedUrl'>;
+  compact?: boolean;
+}
+const { item, compact = false } = Astro.props;
+const thumb = item.deckEmbedUrl ? undefined : thumbForItem(item);
+---
+
+{
+  item.deckEmbedUrl ? (
+    <span class:list={['thumb', 'deck-live', { compact }]} data-live-deck>
+      <DantaDeckFrame src={item.deckEmbedUrl} compact title={`${item.slug} deck preview`} />
+    </span>
+  ) : (
+    thumb && (
+      <span class:list={['thumb', `kind-${thumb.kind}`, { video: thumb.videoSrc, compact }]}>
+        {
+          thumb.videoSrc ? (
+            <>
+              <video class="thumb-motion" muted loop playsinline autoplay preload="metadata" poster={thumb.src} aria-hidden="true">
+                <source src={thumb.videoSrc} type="video/mp4" />
+              </video>
+              <img class="thumb-still" src={thumb.src} alt="" aria-hidden="true" />
+            </>
+          ) : (
+            <img src={thumb.src} alt="" loading="lazy" decoding="async" style={thumb.position ? `object-position:${thumb.position}` : undefined} />
+          )
+        }
+      </span>
+    )
+  )
+}
+
+<style>
+  .thumb {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    margin-top: 0.2em;
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--bg-2);
+  }
+  .thumb :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .thumb.video .thumb-still { display: none; }
+  .thumb.deck-live { padding: 0; background: #faf6ee; border: 1px solid var(--line); }
+  .thumb.deck-live :global(.deck-wrap) { aspect-ratio: inherit; height: 100%; border: 0; border-radius: 0; }
+  @media (prefers-reduced-motion: reduce) {
+    .thumb.video .thumb-motion { display: none; }
+    .thumb.video .thumb-still { display: block; object-fit: cover; }
+  }
+  .thumb.kind-figure { background: var(--mat); border: 1px solid var(--line); }
+  .thumb.kind-figure img { object-fit: contain; padding: 4px; }
+</style>

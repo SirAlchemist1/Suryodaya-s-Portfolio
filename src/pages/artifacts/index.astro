@@ -1,8 +1,10 @@
 ---
 import Icon from '../../components/Icon.astro';
+import DantaDeckFrame from '../../components/DantaDeckFrame.astro';
 import JourneyMap from '../../components/JourneyMap.astro';
 import { artifactKinds, artifacts } from '../../content/artifacts';
 import { mediaById } from '../../content/media';
+import { findPage, productPages } from '../../lib/catalog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 // A static preview for the tokenizer card, computed at build time.
@@ -15,6 +17,7 @@ const cards = artifacts.map((artifact) => ({
   external: artifact.href.startsWith('http'),
 }));
 const zoomable = cards.filter((card) => card.picture?.src && card.picture.kind !== 'video');
+const dantaDeck = findPage('danta-med', productPages).deckEmbedUrl;
 ---
 
 <BaseLayout title="Artifacts" description="Demos that run in the browser, photos and figures from the research, and the products as they look." wide>
@@ -53,14 +56,19 @@ const zoomable = cards.filter((card) => card.picture?.src && card.picture.kind !
               <JourneyMap preview />
             </a>
           )}
-          {card.picture?.src && card.picture.kind === 'video' && (
+          {card.id === 'danta-med' && dantaDeck && (
+            <div class="clip deck-clip">
+              <DantaDeckFrame src={dantaDeck} compact title="Danta Med deck" />
+            </div>
+          )}
+          {card.picture?.src && card.picture.kind === 'video' && card.id !== 'danta-med' && (
             <div class="clip">
               <video controls muted loop playsinline preload="metadata" poster={card.picture.poster} aria-label={card.picture.alt}>
                 <source src={card.picture.src} type="video/mp4" />
               </video>
             </div>
           )}
-          {card.picture?.src && card.picture.kind !== 'video' && (
+          {card.picture?.src && card.picture.kind !== 'video' && card.id !== 'danta-med' && (
             <button
               type="button"
               class:list={['zoom', { figure: card.picture.kind === 'figure', brand: card.picture.brand }]}
@@ -124,6 +132,8 @@ const zoomable = cards.filter((card) => card.picture?.src && card.picture.kind !
   .card[hidden] { display: none; }
   .clip { background: var(--bg-2); }
   .clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .clip.deck-clip { background: #faf6ee; }
+  .clip.deck-clip :global(.deck-wrap) { border: 0; border-radius: 0; }
   .zoom { display: block; width: 100%; padding: 0; border: 0; background: var(--bg-2); cursor: zoom-in; }
   .zoom img { display: block; width: 100%; height: auto; object-fit: cover; transition: transform var(--dur-3) var(--ease); }
   .zoom:hover img { transform: scale(1.015); }

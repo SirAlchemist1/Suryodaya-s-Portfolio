@@ -44,6 +44,7 @@ export interface CatalogItem {
   tags?: string[];
   /** Embedded deck iframe src (Danta Med). */
   deckEmbedUrl?: string;
+  deckRepoUrl?: string;
 }
 
 /**
@@ -280,6 +281,7 @@ function ancodaProduct(id: string, frames: FrameSlot[]): CatalogItem {
             href: `${item.deckUrl}${'deckSlideStart' in item && item.deckSlideStart ? `#${item.deckSlideStart}` : ''}`,
           }]
         : []),
+      ...('deckRepo' in item && item.deckRepo ? [{ label: 'Deck source', href: item.deckRepo }] : []),
       ...('floodUrl' in item && item.floodUrl ? [{ label: 'Bhotekoshi flood', href: item.floodUrl }] : []),
       ...('repo' in item && item.repo ? [{ label: 'Code', href: item.repo }] : []),
     ],
@@ -287,6 +289,7 @@ function ancodaProduct(id: string, frames: FrameSlot[]): CatalogItem {
       'deckUrl' in item && item.deckUrl && 'deckSlideStart' in item && item.deckSlideStart
         ? `${item.deckUrl}#${item.deckSlideStart}`
         : undefined,
+    deckRepoUrl: 'deckRepo' in item && item.deckRepo ? item.deckRepo : undefined,
     frames,
   };
 }

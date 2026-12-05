@@ -5,6 +5,7 @@ import { withBase } from '../data/nav';
 import { statusMeta } from '../lib/status';
 import { thumbForItem } from '../lib/thumb';
 import StatusChip from './StatusChip.astro';
+import WorkThumb from './WorkThumb.astro';
 
 interface Props {
   item: CatalogItem;
@@ -12,19 +13,18 @@ interface Props {
 }
 const { item, groups = [item.group] } = Astro.props;
 const thumb = thumbForItem(item);
+const hasThumb = Boolean(item.deckEmbedUrl || thumb);
 const role = item.rowRole ?? item.role;
-// "Coming soon." under a "Coming soon" label says the same thing twice.
 const shownLabel = item.statusLabel ?? (item.status ? statusMeta[item.status].label : undefined);
 const line =
   item.oneLine && shownLabel && item.oneLine.replace(/\.$/, '').toLowerCase() === shownLabel.toLowerCase()
     ? undefined
     : item.oneLine;
-const Tag = item.href ? 'a' : 'div';
 ---
 
 <li class="work-row" id={item.slug} data-slug={item.slug} data-groups={groups.join(' ')} data-tags={(item.tags ?? []).map(tagSlug).join(' ')}>
-  <Tag class:list={['work-main', { 'has-thumb': thumb }]} href={item.href}>
-    <span class="work-text">
+  <div class:list={['work-main', { 'has-thumb': hasThumb }]}>
+    <a class="work-text" href={item.href}>
       <span class="work-title">
         {item.title}
         {item.devanagari && <span lang="ne" class="deva">{item.devanagari}</span>}
@@ -35,26 +35,19 @@ const Tag = item.href ? 'a' : 'div';
         {role && <span>{role}</span>}
         {item.year && <span>{item.year}</span>}
       </span>
-    </span>
+    </a>
     {
-      thumb && (
-        <span class:list={['thumb', `kind-${thumb.kind}`, { video: thumb.videoSrc }]}>
-          {
-            thumb.videoSrc ? (
-              <>
-                <video class="thumb-motion" muted loop playsinline autoplay preload="metadata" poster={thumb.src} aria-hidden="true">
-                  <source src={thumb.videoSrc} type="video/mp4" />
-                </video>
-                <img class="thumb-still" src={thumb.src} alt="" aria-hidden="true" />
-              </>
-            ) : (
-              <img src={thumb.src} alt="" loading="lazy" decoding="async" style={thumb.position ? `object-position:${thumb.position}` : undefined} />
-            )
-          }
-        </span>
+      hasThumb && (
+        item.deckEmbedUrl ? (
+          <WorkThumb item={item} />
+        ) : (
+          <a class="thumb-link" href={item.href} tabindex="-1" aria-hidden="true">
+            <WorkThumb item={item} />
+          </a>
+        )
       )
     }
-  </Tag>
+  </div>
   {
     item.tags && item.tags.length > 0 && (
       <ul class="tags" aria-label="Topics">
@@ -81,9 +74,14 @@ const Tag = item.href ? 'a' : 'div';
     gap: var(--space-4);
     padding: var(--space-6) 0;
     color: var(--fg);
+  }
+  .work-text {
+    display: grid;
+    gap: var(--space-1);
+    align-content: start;
+    color: var(--fg);
     text-decoration: none;
   }
-  .work-text { display: grid; gap: var(--space-1); align-content: start; }
   .work-title { font-size: var(--fs-lg); line-height: 1.3; text-wrap: balance; }
   .deva { margin-left: 0.35em; color: var(--fg-muted); font-size: 0.9em; }
   .work-line { color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.5; max-width: 52ch; }
@@ -91,25 +89,11 @@ const Tag = item.href ? 'a' : 'div';
     display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); align-items: center;
     margin-top: var(--space-1); font-size: var(--fs-small); font-style: italic; color: var(--fg-muted);
   }
-  a.work-main .work-title { transition: color var(--dur-2) var(--ease); }
-  a.work-main:hover .work-title { color: var(--accent); }
+  .work-text .work-title { transition: color var(--dur-2) var(--ease); }
+  .work-text:hover .work-title { color: var(--accent); }
+  .thumb-link { display: block; color: inherit; text-decoration: none; }
 
   .work-main.has-thumb { grid-template-columns: minmax(0, 1fr) 104px; align-items: start; }
-  .thumb {
-    display: block; width: 100%; aspect-ratio: 16 / 10; margin-top: 0.2em;
-    border-radius: 3px; overflow: hidden; background: var(--bg-2);
-  }
-  .thumb :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .thumb.video .thumb-still { display: none; }
-  @media (prefers-reduced-motion: reduce) {
-    .thumb.video .thumb-motion { display: none; }
-    .thumb.video .thumb-still { display: block; object-fit: cover; }
-  }
-  .thumb.kind-figure { background: var(--mat); border: 1px solid var(--line); }
-  .thumb.kind-figure img { object-fit: contain; padding: 4px; }
-  .thumb.brand { background: #000; }
-  .thumb.brand img { object-fit: contain; padding: var(--space-3); }
-
   @media (min-width: 720px) {
     .work-main.has-thumb { grid-template-columns: minmax(0, 1fr) 176px; gap: var(--space-8); }
   }
