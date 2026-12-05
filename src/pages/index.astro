@@ -31,7 +31,7 @@ const work = [
 /** The wall: real photos and figures from the work, each linking to its page. */
 const wall = [
   { id: 'headshot', href: '/about', label: 'About me' },
-  { id: 'vista-hands', href: '/research/vista', label: 'VISTA: recording with Aria glasses' },
+  { id: 'vista-teaser', href: '/research/vista', label: 'VISTA: task categories montage' },
   { id: 'vista-aria', href: '/research/vista', label: 'VISTA: what the glasses record' },
   { id: 'danta-promo', href: '/ancoda/danta-med', label: 'Danta Med' },
   { id: 'viopose-rig', href: '/research/viopose-tools', label: 'VioPose sync tools' },
@@ -133,14 +133,25 @@ const wall = [
 
     <aside class="wall" aria-label="Pictures from the work">
       {wall.map((tile, index) => (
-        <a class:list={['tile', { brand: tile.media.brand }]} href={tile.href} style={`--i:${index}`}>
-          <img
-            src={tile.media.src}
-            alt={tile.media.alt}
-            loading={index < 4 ? 'eager' : 'lazy'}
-            decoding="async"
-            style={`aspect-ratio:${tile.media.aspect}`}
-          />
+        <a class:list={['tile', { brand: tile.media.brand, video: tile.media.kind === 'video' }]} href={tile.href} style={`--i:${index}`}>
+          {
+            tile.media.kind === 'video' ? (
+              <>
+                <video class="tile-motion" muted loop playsinline autoplay preload="metadata" poster={tile.media.poster} aria-label={tile.media.alt}>
+                  <source src={tile.media.src} type="video/mp4" />
+                </video>
+                {tile.media.poster && <img class="tile-still" src={tile.media.poster} alt="" aria-hidden="true" />}
+              </>
+            ) : (
+              <img
+                src={tile.media.src}
+                alt={tile.media.alt}
+                loading={index < 4 ? 'eager' : 'lazy'}
+                decoding="async"
+                style={`aspect-ratio:${tile.media.aspect}`}
+              />
+            )
+          }
           <span class="tile-label">{tile.label}</span>
         </a>
       ))}
@@ -243,7 +254,12 @@ const wall = [
     background: var(--bg-2);
     outline-offset: 3px;
   }
-  .tile img { display: block; height: 100%; width: auto; max-width: 78vw; object-fit: cover; }
+  .tile :is(img, video) { display: block; height: 100%; width: auto; max-width: 78vw; object-fit: cover; }
+  .tile.video .tile-still { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .tile.video .tile-motion { display: none; }
+    .tile.video .tile-still { display: block; }
+  }
   .tile.brand { background: #000; }
   .tile.brand img { object-fit: contain; }
   .tile-label {
@@ -268,7 +284,7 @@ const wall = [
       overflow: visible;
     }
     .tile { height: auto; margin-bottom: var(--space-3); break-inside: avoid; }
-    .tile img { width: 100%; height: auto; max-width: none; }
+    .tile :is(img, video) { width: 100%; height: auto; max-width: none; }
     .work li { grid-template-columns: 3.25rem minmax(0, 1fr) 120px; }
     .tile-label { opacity: 0; transform: translateY(4px); transition: opacity var(--dur-2) var(--ease), transform var(--dur-2) var(--ease); }
     .tile:hover .tile-label, .tile:focus-visible .tile-label { opacity: 1; transform: none; }

@@ -56,10 +56,10 @@ export const artifacts: Artifact[] = [
   },
   {
     id: 'aria-glasses',
-    title: 'The glasses behind VISTA',
+    title: 'VISTA task categories',
     kind: 'photo',
-    caption: 'The Project Aria research glasses I recorded the VISTA sessions with.',
-    media: 'vista-hands',
+    caption: 'Task categories from the VISTA project page, followed by TC07 modalities and annotations.',
+    media: 'vista-teaser',
     href: '/research/vista',
     action: 'Read about VISTA',
     tags: ['egocentric AI', 'wearables', 'accessibility'],

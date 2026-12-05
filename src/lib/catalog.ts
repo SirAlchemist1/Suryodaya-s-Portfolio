@@ -143,7 +143,7 @@ const vista: CatalogItem = {
     { label: 'Read', href: text(vistaPub.projectPage, 'VISTA project') },
     { label: 'arXiv', href: text(vistaPub.arxivUrl, 'VISTA arXiv') },
   ],
-  frames: [{ id: 'vista-hands' }, { id: 'vista-aria' }, { id: 'vista-overview' }, { id: 'vista-teaser' }],
+  frames: [{ id: 'vista-teaser' }, { id: 'vista-aria' }, { id: 'vista-overview' }],
   bibtex: toBibtex(vistaPub),
 };
 
