@@ -1,5 +1,5 @@
 /**
- * Capture DantaPPT slides 07–10 (USERBASE through TEAM; host hash #8–#11) with ICT hidden.
+ * Capture DantaPPT slides 08–10 (LIVE DEMO through TEAM; host hash #9–#11) with ICT hidden.
  * One-off asset build; run: node scripts/capture-danta-deck-slides.mjs
  */
 import { mkdirSync } from 'node:fs';
@@ -8,13 +8,13 @@ import { chromium } from '@playwright/test';
 
 const URL = 'https://siralchemist1.github.io/DantaPPT/?v=2';
 const OUT = join(import.meta.dirname, '../public/media/danta-med/deck-capture');
-const SLIDE_KEYS = ['8', '9', '0']; // #8→07 USERBASE; then 08 demo, 09 proof; call page.go(10) for slide 10 TEAM
+const SLIDE_KEYS = ['9', '0']; // #9→08 LIVE DEMO; then 09 proof; advance for slide 10 TEAM
 
 mkdirSync(OUT, { recursive: true });
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
-await page.goto(URL, { waitUntil: 'domcontentloaded', timeout: 120_000 });
+await page.goto(`${URL}#9`, { waitUntil: 'domcontentloaded', timeout: 120_000 });
 await page.addStyleTag({ content: '.ict{display:none!important}' });
 await page.waitForSelector('.slide.on', { timeout: 120_000 });
 await page.waitForTimeout(2000);

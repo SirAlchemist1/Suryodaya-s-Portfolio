@@ -108,7 +108,7 @@ export const artifacts: Artifact[] = [
     id: 'danta-med',
     title: 'Danta Med',
     kind: 'product',
-    caption: 'Live DantaPPT deck from github.com/SirAlchemist1/DantaPPT (slide 07: hospitals live, then demo, proof, and team).',
+    caption: 'Live DantaPPT deck from github.com/SirAlchemist1/DantaPPT (slides 08–10: demo, proof, and team).',
     href: '/ancoda/danta-med',
     action: 'Open Danta Med',
     tags: ['healthcare', 'speech', 'on-device AI'],

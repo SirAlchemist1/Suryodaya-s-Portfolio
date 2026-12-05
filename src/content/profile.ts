@@ -113,8 +113,8 @@ export const products = [
     recognition: ["Nepal's national nominee — World Summit Awards (WSA) 2026, Health & Well-Being"],
     deckUrl: "https://siralchemist1.github.io/DantaPPT/?v=2",
     deckRepo: "https://github.com/SirAlchemist1/DantaPPT",
-    /** URL hash: deck label 07 USERBASE at #8 (host uses go(hash − 1)). */
-    deckSlideStart: 8 },
+    /** URL hash: deck label 08 at #9 (host uses go(hash − 1)). */
+    deckSlideStart: 9 },
   { id: "parichaya-ai", name: "Parichaya AI (ANCODA Verify)", status: "in-use" as Status, url: "https://parichaya-ai.ancodalabs.com",
     summary: "KYC/KYB verification for banks and financial institutions with in-house dual liveness detection.",
     facts: ["In use since Sep 2026 by 2 payment service providers"] },
