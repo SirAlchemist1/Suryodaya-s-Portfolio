@@ -1,5 +1,6 @@
 ---
 import LogoSlot from '../../components/LogoSlot.astro';
+import PreviewRow from '../../components/PreviewRow.astro';
 import WorkRow from '../../components/WorkRow.astro';
 import { mediaById, shareImageFor } from '../../content/media';
 import { ancoda, person } from '../../content/profile';
@@ -42,18 +43,18 @@ const coverageArt: Record<string, string> = {
 
   <section class="block">
     <h2>Coverage</h2>
-    <ol class="plain coverage">
+    <ol class="coverage">
       {
         ancoda.coverage.map((item) => {
           const art = coverageArt[item.url] ? mediaById(coverageArt[item.url]) : undefined;
           return (
-            <li>
-              {art?.src && <img src={art.src} alt={art.alt} />}
-              <div>
-                <a href={item.url}>{item.title}</a>
-                <p class="where">{[item.outlet, item.date, 'place' in item ? item.place : null].filter(Boolean).join(', ')}</p>
-              </div>
-            </li>
+            <PreviewRow
+              href={item.url}
+              title={item.title}
+              meta={[item.outlet, item.date, 'place' in item ? item.place : null].filter(Boolean).join(', ')}
+              image={art?.src}
+              imageAlt={art?.alt}
+            />
           );
         })
       }
@@ -81,18 +82,7 @@ const coverageArt: Record<string, string> = {
   }
   .founder-line { color: var(--fg-muted); font-style: italic; margin: 0 0 var(--space-12); }
   .coverage { list-style: none; margin: 0; padding: 0; }
-  .coverage li {
-    display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--space-4); align-items: start;
-    padding: var(--space-4) 0; border-bottom: 1px solid var(--line);
-  }
-  .coverage img {
-    display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain;
-    background: var(--mat); border: 1px solid var(--line); border-radius: 3px;
-  }
-  .coverage li:first-child { padding-top: 0; }
-  .coverage li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .coverage a { color: var(--fg); text-decoration: none; }
-  .coverage a:hover { color: var(--accent); }
-  .where { margin: var(--space-1) 0 0; color: var(--fg-muted); font-size: var(--fs-small); font-style: italic; }
+  .coverage :global(.preview:first-child) { padding-top: 0; }
+  .coverage :global(.preview:last-child) { border-bottom: 0; padding-bottom: 0; }
   .facts li + li { margin-top: var(--space-2); }
 </style>

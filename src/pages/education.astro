@@ -1,0 +1,16 @@
+---
+import AffiliationList from '../components/AffiliationList.astro';
+import { educationRecords } from '../lib/records';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Education" description="MS in Data Science at the University of Maryland, B.Tech at Delhi Technological University, and a Harvard summer course.">
+  <h1>Education</h1>
+  <section class="block">
+    <AffiliationList items={educationRecords()} />
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-8); }
+</style>

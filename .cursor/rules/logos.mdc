@@ -5,8 +5,8 @@ alwaysApply: true
 
 # Logos
 
-Never draw, trace, recolor, or generate a logo. Without an official file, use `LogoSlot`: a dashed drop hint in dev, the organization name as text in production.
+Never draw, trace, recolor, or generate a logo. Use the official file in `public/logos`, unaltered. Without an official file, use `LogoSlot`: a dashed drop hint in dev, the organization name as text in production.
 
-Harvard, Mass Eye and Ear, UMD, DTU, ICCR, PRI, Nepal Rastra Bank, Springer, CVPR, and IEEE stay as text.
+Mass Eye and Ear, Nepal Rastra Bank, Springer, CVPR, and IEEE stay as text until an official file is in `public/logos`.
 
 arXiv, GitHub, and Hugging Face marks are links only. The NVIDIA Inception badge, once supplied, appears only on the Ancoda page, unaltered, at least 30px tall and no larger than the Ancoda logo, with the line "Member of the NVIDIA Inception program".

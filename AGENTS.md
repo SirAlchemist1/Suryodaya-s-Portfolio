@@ -21,7 +21,7 @@ Personal research-founder portfolio. Astro (static) + TypeScript strict + Tailwi
 - Danta Med recognition is finalist/nominee only.
 - Tarka is a strategic compute partner. Do not mention HimalayaAI Labs or Samriddhi.
 - Missing facts use `TodoChip` (dev only). Missing media uses `MediaSlot` with no invented image.
-- Do not draw, trace, or generate logos. Institutions stay as text.
+- Do not draw, trace, or generate logos. Use an official file from `public/logos`, unaltered. Without one, the name stays as text.
 
 ## Design (paper and ink)
 

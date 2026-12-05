@@ -1,4 +1,6 @@
 ---
+import OrgMarks from '../components/OrgMarks.astro';
+import PreviewRow from '../components/PreviewRow.astro';
 import TodoChip from '../components/TodoChip.astro';
 import { mediaById } from '../content/media';
 import { experience, talkPosts, talks } from '../content/profile';
@@ -10,6 +12,8 @@ const rooms = mediaById('talk-rooms');
 const dev = import.meta.env.DEV;
 const listed = talks.filter((talk) => talk.host || dev);
 const posts = talkPosts.filter((post) => dev || post.title !== 'LinkedIn');
+const talkImage = (title: string) => (title === 'AI Workshop for central bank staff' && photo.src ? photo : undefined);
+const postImage = (title: string) => (title === 'Three rooms. One realization.' && rooms.src ? rooms : undefined);
 ---
 
 <BaseLayout title="Talks and policy" description="Talks, workshops and AI policy work in Nepal.">
@@ -20,8 +24,11 @@ const posts = talkPosts.filter((post) => dev || post.title !== 'LinkedIn');
         <h2>Policy</h2>
         <p class="what">{fellowship.role}</p>
         <p class="where">
-          {fellowship.org}
-          {'start' in fellowship && fellowship.start && `, ${fellowship.start} – ${fellowship.end}`}
+          <OrgMarks name={fellowship.org} />
+          <span class="org-name">
+            {fellowship.org}
+            {'start' in fellowship && fellowship.start && `, ${fellowship.start} – ${fellowship.end}`}
+          </span>
         </p>
         <ul class="notes">{fellowship.bullets.map((bullet) => <li>{bullet}</li>)}</ul>
       </section>
@@ -31,43 +38,42 @@ const posts = talkPosts.filter((post) => dev || post.title !== 'LinkedIn');
     <h2>Talks</h2>
     <ol class="talks">
       {
-        listed.map((talk) => (
-          <li>
-            <p class="what">{talk.title}</p>
-            {(talk.host || talk.date) && <p class="where">{[talk.host, talk.date].filter(Boolean).join(', ')}</p>}
-            {'url' in talk && talk.url && <p class="read"><a href={talk.url}>Read</a></p>}
-            {talk.title === 'AI Workshop for central bank staff' && photo.src && <img class="shot" src={photo.src} alt={photo.alt} />}
-            {!talk.host && <TodoChip note="talk host" />}
-          </li>
-        ))
+        listed.map((talk) => {
+          const shot = talkImage(talk.title);
+          return (
+            <PreviewRow
+              href={'url' in talk && talk.url ? talk.url : undefined}
+              title={talk.title}
+              meta={[talk.host, talk.date].filter(Boolean).join(', ') || undefined}
+              image={shot?.src}
+              imageAlt={shot?.alt}
+            >
+              {!talk.host && <TodoChip note="talk host" />}
+            </PreviewRow>
+          );
+        })
+      }
+      {
+        posts.map((post) => {
+          const shot = postImage(post.title);
+          return <PreviewRow href={post.url} title={post.title} image={shot?.src} imageAlt={shot?.alt} />;
+        })
       }
     </ol>
-    <ul class="posts">
-      {posts.map((post) => (
-        <li>
-          <a href={post.url}>{post.title}</a>
-          {post.title === 'Three rooms. One realization.' && rooms.src && <img class="shot" src={rooms.src} alt={rooms.alt} />}
-        </li>
-      ))}
-    </ul>
   </section>
 </BaseLayout>
 
 <style>
   h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-8); }
   .what { margin: 0; font-size: var(--fs-lg); }
-  .where { margin: var(--space-1) 0 0; color: var(--fg-muted); font-size: var(--fs-small); }
+  .where {
+    display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-2);
+    margin: var(--space-2) 0 0; color: var(--fg-muted); font-size: var(--fs-small);
+  }
+  .org-name { flex: 1; min-width: 0; }
   .notes { margin: var(--space-3) 0 0; padding-left: 1.1em; list-style: disc; }
   .notes li + li { margin-top: var(--space-1); }
   .talks { list-style: none; margin: 0; padding: 0; }
-  .talks li { padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
-  .talks li:first-child { padding-top: 0; }
-  .talks li:last-child { border-bottom: 0; }
-  .read { margin: var(--space-2) 0 0; font-size: var(--fs-small); }
-  .shot {
-    display: block; width: min(100%, 280px); height: auto; margin-top: var(--space-3);
-    border-radius: 3px; border: 1px solid var(--line);
-  }
-  .posts { list-style: none; margin: var(--space-6) 0 0; padding: 0; font-size: var(--fs-small); }
-  .posts li + li { margin-top: var(--space-2); }
+  .talks :global(.preview:first-child) { padding-top: 0; }
+  .talks :global(.preview:last-child) { border-bottom: 0; padding-bottom: 0; }
 </style>

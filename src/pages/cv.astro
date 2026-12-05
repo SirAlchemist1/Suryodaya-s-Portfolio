@@ -3,8 +3,8 @@
  * The CV as a web page, built from profile.ts. It prints cleanly to PDF from any
  * browser; a hand-made PDF in public/cv/ is linked too, once one exists.
  */
+import OrgMarks from '../components/OrgMarks.astro';
 import StatusChip from '../components/StatusChip.astro';
-import { orgLogos } from '../data/logos';
 import { awards, education, experience, person, personal, service, skills, talks } from '../content/profile';
 import { papers } from '../lib/catalog';
 import { cvPdf, hasCv } from '../lib/cv';
@@ -25,12 +25,14 @@ const jobs = [
   {
     role: founder.title,
     org: founder.org,
+    withWhom: undefined as string | undefined,
     when: 'Feb 2026 – now',
     notes: [founder.note],
   },
   ...[...experience.filter(isCurrent), ...experience.filter((job) => !isCurrent(job))].map((job) => ({
     role: job.role,
-    org: field(job, 'pi') ? `${job.org}, with ${field(job, 'pi')}` : job.org,
+    org: job.org,
+    withWhom: field(job, 'pi'),
     when: dates(job),
     notes: job.bullets,
   })),
@@ -90,9 +92,9 @@ const extracurricular = [
           <span class="when">{job.when}</span>
           <div class="what">
             <p class="title">{job.role}</p>
-            <p class:list={['org', { 'has-logo': orgLogos[job.org] }]}>
-              {orgLogos[job.org] && <img class="org-logo" src={orgLogos[job.org]} alt="" width="72" height="20" />}
-              <span>{job.org}</span>
+            <p class="org">
+              <OrgMarks name={job.org} />
+              <span class="org-name">{job.withWhom ? `${job.org}, with ${job.withWhom}` : job.org}</span>
             </p>
             <ul class="notes">{job.notes.map((note) => <li>{note}</li>)}</ul>
           </div>
@@ -109,8 +111,16 @@ const extracurricular = [
           <span class="when">{dates(item)}</span>
           <div class="what">
             <p class="title">{item.degree}</p>
-            <p class="org">{item.school}{field(item, 'gpa') && `, ${field(item, 'gpa')}`}</p>
-            {field(item, 'note') && <p class="org">{field(item, 'note')}</p>}
+            <p class="org">
+              <OrgMarks name={item.school} />
+              <span class="org-name">{item.school}{field(item, 'gpa') && `, ${field(item, 'gpa')}`}</span>
+            </p>
+            {field(item, 'note') && (
+              <p class="org">
+                <OrgMarks name={field(item, 'note') ?? ''} />
+                <span class="org-name">{field(item, 'note')}</span>
+              </p>
+            )}
           </div>
         </li>
       ))}
@@ -242,9 +252,8 @@ const extracurricular = [
   .title { margin: 0; font-size: var(--fs-lg); line-height: 1.35; }
   .title a { color: var(--fg); text-decoration-color: var(--line); }
   .title a:hover { color: var(--accent); }
-  .org { margin: var(--space-1) 0 0; color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.5; }
-  .org.has-logo { display: flex; align-items: center; gap: var(--space-2); }
-  .org-logo { display: block; width: auto; height: 18px; max-width: 5.5rem; object-fit: contain; object-position: left center; flex: none; }
+  .org { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--space-2); margin: var(--space-1) 0 0; color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.5; }
+  .org-name { flex: 1; min-width: 0; }
   .summary { margin: var(--space-2) 0 0; font-size: var(--fs-small); line-height: 1.55; max-width: 62ch; }
   .status-line { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); align-items: center; font-style: italic; }
   .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-2) 0 0; font-size: var(--fs-small); }
@@ -279,7 +288,6 @@ const extracurricular = [
     .what::before { display: none; }
     .when, .org, .notes, .contact, .summary, .plain-list { color: #333; }
     a { color: #000; text-decoration: none; }
-    .org-logo { filter: grayscale(1); }
   }
 </style>
 

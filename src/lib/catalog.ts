@@ -445,6 +445,8 @@ export const routes = [
   '/artifacts/tokenizer',
   '/artifacts/journey',
   '/publications',
+  '/education',
+  '/experience',
   '/talks',
   '/about',
   // Lens pages ship once src/content/lenses/<slug>.mdx exists.

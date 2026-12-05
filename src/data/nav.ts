@@ -8,6 +8,8 @@ export const nav: NavItem[] = [
   { label: 'Research', href: '/research' },
   { label: 'Ancoda Labs', href: '/ancoda' },
   { label: 'Publications', href: '/publications' },
+  { label: 'Education', href: '/education' },
+  { label: 'Experience', href: '/experience' },
   { label: 'Talks & policy', href: '/talks' },
   { label: 'About', href: '/about' },
 ];

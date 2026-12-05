@@ -1,0 +1,39 @@
+---
+import { marksFor } from '../data/logos';
+
+interface Props {
+  name: string;
+}
+const marks = marksFor(Astro.props.name);
+---
+
+{
+  marks.length > 0 && (
+    <span class="org-marks">
+      {marks.map((mark) => (
+        <img src={mark.src} alt="" style={`--mark-h:${mark.height}px`} />
+      ))}
+    </span>
+  )
+}
+
+<style>
+  .org-marks {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    padding: 3px 6px;
+    background: var(--mat);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+  }
+  .org-marks img {
+    display: block;
+    height: var(--mark-h, 28px);
+    width: auto;
+    max-width: 9rem;
+    object-fit: contain;
+    object-position: left center;
+  }
+</style>

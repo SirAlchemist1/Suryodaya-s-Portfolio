@@ -1,0 +1,47 @@
+---
+interface Props {
+  href?: string;
+  title: string;
+  meta?: string;
+  image?: string;
+  imageAlt?: string;
+}
+const { href, title, meta, image, imageAlt = '' } = Astro.props;
+---
+
+<li class:list={['preview', { 'has-shot': Boolean(image) }]}>
+  {image && <img src={image} alt={imageAlt} />}
+  <div>
+    {href ? <a href={href}>{title}</a> : <p class="what">{title}</p>}
+    {meta && <p class="where">{meta}</p>}
+    <slot />
+  </div>
+</li>
+
+<style>
+  .preview {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .preview.has-shot { grid-template-columns: 120px minmax(0, 1fr); align-items: start; gap: var(--space-4); }
+  .preview img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    object-position: center;
+    background: var(--mat);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+  }
+  .preview a { color: var(--fg); font-size: var(--fs-lg); line-height: 1.35; text-decoration: none; }
+  .preview a:hover { color: var(--accent); }
+  .what { margin: 0; font-size: var(--fs-lg); line-height: 1.35; }
+  .where { margin: var(--space-1) 0 0; color: var(--fg-muted); font-size: var(--fs-small); font-style: italic; }
+
+  @media (min-width: 720px) {
+    .preview.has-shot { grid-template-columns: 176px minmax(0, 1fr); gap: var(--space-6); }
+  }
+</style>

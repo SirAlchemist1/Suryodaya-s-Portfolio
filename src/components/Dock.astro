@@ -14,6 +14,8 @@ const pages: { label: string; href: string; icon: IconName; phone?: boolean }[] 
   { label: 'Ancoda Labs', href: '/ancoda', icon: 'ancoda' },
   { label: 'Artifacts', href: '/artifacts', icon: 'artifacts' },
   { label: 'Publications', href: '/publications', icon: 'papers' },
+  { label: 'Education', href: '/education', icon: 'education' },
+  { label: 'Experience', href: '/experience', icon: 'experience' },
   { label: 'About', href: '/about', icon: 'about' },
 ];
 const profiles: { label: string; href: string; icon: IconName }[] = [
@@ -150,7 +152,15 @@ const current = (href: string) => isActive(href, path);
   :global(:root:not([data-theme-pref])) .theme-icon[data-for='system'] { display: grid; }
 
   @media (max-width: 640px) {
+    .dock { max-width: calc(100vw - 12px); }
+    .dock-row { gap: 2px; padding: 4px; }
     .dock :global(.hide-phone) { display: none; }
+    .dock :global(.dock-item a),
+    .dock :global(.dock-item button) {
+      width: calc(32px * var(--s));
+      height: calc(32px * var(--s));
+      border-radius: 10px;
+    }
   }
   @media print {
     .dock { display: none; }

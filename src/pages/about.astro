@@ -1,35 +1,12 @@
 ---
+import AffiliationList from '../components/AffiliationList.astro';
 import JourneyMap from '../components/JourneyMap.astro';
 import { mediaById } from '../content/media';
-import { orgLogos } from '../data/logos';
-import { ancoda, awards, education, experience, person, service } from '../content/profile';
+import { awards, person, service } from '../content/profile';
+import { educationRecords, experienceRecords } from '../lib/records';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const portrait = mediaById('headshot');
-
-const datesOf = (item: object) => {
-  const start = 'start' in item && typeof item.start === 'string' ? item.start : undefined;
-  const end = 'end' in item && typeof item.end === 'string' ? item.end : undefined;
-  if (start && end) return `${start} – ${end}`;
-  return start ?? end ?? '';
-};
-const noteOf = (item: object) => ('note' in item && typeof item.note === 'string' ? item.note : undefined);
-const gpaOf = (item: object) => ('gpa' in item && typeof item.gpa === 'string' ? item.gpa : undefined);
-const piOf = (item: object) => ('pi' in item && typeof item.pi === 'string' ? item.pi : undefined);
-
-// Current roles first, then the rest in the order the profile lists them (newest first).
-const isCurrent = (job: object) => 'end' in job && job.end === 'present';
-const founder = person.roles[0];
-const founderJob = {
-  role: founder.title,
-  org: founder.org,
-  start: ancoda.started,
-  end: 'present',
-  bullets: [founder.note],
-};
-const jobs = [founderJob, ...experience.filter(isCurrent), ...experience.filter((job) => !isCurrent(job))];
-/** Official files only. Universities, Mass Eye and Ear, PRI and Nepal's public bodies stay as text. */
-const logos = orgLogos;
 ---
 
 <BaseLayout title="About" description={person.oneLiner}>
@@ -65,39 +42,14 @@ const logos = orgLogos;
     <p class="map-link"><a href="/artifacts/journey">Open the map with every stop</a></p>
   </section>
 
-  <section class="block">
-    <h2>Experience</h2>
-    <ol class="cv">
-      {jobs.map((job) => (
-        <li>
-          <span class="when">{datesOf(job)}</span>
-          <div>
-            <p class="what">{job.role}</p>
-            <p class:list={['where', { 'has-logo': logos[job.org] }]}>
-              {logos[job.org] && <img class="org-logo" src={logos[job.org]} alt="" width="20" height="20" />}
-              <span>{job.org}{piOf(job) && `, with ${piOf(job)}`}</span>
-            </p>
-            <ul class="notes">{job.bullets.map((bullet) => <li>{bullet}</li>)}</ul>
-          </div>
-        </li>
-      ))}
-    </ol>
+  <section class="block" id="experience">
+    <h2><a href="/experience">Experience</a></h2>
+    <AffiliationList items={experienceRecords()} />
   </section>
 
-  <section class="block">
-    <h2>Education</h2>
-    <ol class="cv">
-      {education.map((item) => (
-        <li>
-          <span class="when">{datesOf(item)}</span>
-          <div>
-            <p class="what">{item.degree}</p>
-            <p class="where">{item.school}{gpaOf(item) && `, ${gpaOf(item)}`}</p>
-            {noteOf(item) && <p class="where">{noteOf(item)}</p>}
-          </div>
-        </li>
-      ))}
-    </ol>
+  <section class="block" id="education">
+    <h2><a href="/education">Education</a></h2>
+    <AffiliationList items={educationRecords()} />
   </section>
 
   <section class="block">
@@ -141,16 +93,14 @@ const logos = orgLogos;
   .story p { margin: 0 0 var(--space-4); }
   .story p:first-of-type { font-size: var(--fs-lg); line-height: 1.5; }
 
+  .block h2 a { color: inherit; text-decoration: none; }
+  .block h2 a:hover { color: var(--accent); }
   .cv { list-style: none; margin: 0; padding: 0; }
   .cv > li { display: grid; grid-template-columns: 1fr; gap: var(--space-1); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
   .cv > li:last-child { border-bottom: 0; }
   .when { color: var(--fg-muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
   .what { margin: 0; }
   .where { margin: var(--space-1) 0 0; color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.5; }
-  .where.has-logo { display: flex; align-items: center; gap: var(--space-2); }
-  .org-logo { flex: none; width: auto; height: 18px; max-width: 5.5rem; object-fit: contain; object-position: left center; }
-  .notes { margin: var(--space-2) 0 0; padding-left: 1.1em; list-style: disc; font-size: var(--fs-small); color: var(--fg-muted); }
-  .notes li + li { margin-top: var(--space-1); }
   .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
   .map-link { margin: var(--space-3) 0 0; font-size: var(--fs-small); }
 

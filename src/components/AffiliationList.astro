@@ -1,0 +1,76 @@
+---
+import OrgMarks from './OrgMarks.astro';
+import type { RecordEntry } from '../lib/records';
+
+interface Props {
+  items: RecordEntry[];
+}
+const { items } = Astro.props;
+---
+
+<ol class="cv">
+  {
+    items.map((item) => (
+      <li>
+        <span class="when">{item.when}</span>
+        <div>
+          <p class="what">{item.title}</p>
+          <p class="where">
+            <OrgMarks name={item.org} />
+            <span class="org-name">{item.org}</span>
+          </p>
+          {item.detail && (
+            <p class="where">
+              <OrgMarks name={item.detail} />
+              <span class="org-name">{item.detail}</span>
+            </p>
+          )}
+          {item.notes.length > 0 && (
+            <ul class="notes">
+              {item.notes.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .cv { list-style: none; margin: 0; padding: 0; }
+  .cv > li {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .cv > li:last-child { border-bottom: 0; }
+  .when { color: var(--fg-muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
+  .what { margin: 0; }
+  .where {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: var(--space-2) 0 0;
+    color: var(--fg-muted);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+  .org-name { flex: 1; min-width: 0; }
+  .notes {
+    margin: var(--space-2) 0 0;
+    padding-left: 1.1em;
+    list-style: disc;
+    font-size: var(--fs-small);
+    color: var(--fg-muted);
+  }
+  .notes li + li { margin-top: var(--space-1); }
+
+  @media (min-width: 720px) {
+    .cv > li { grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-6); }
+  }
+</style>

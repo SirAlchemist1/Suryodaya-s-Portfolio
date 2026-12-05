@@ -18,6 +18,8 @@ const pages: SearchEntry[] = [
   { title: 'Ancoda Labs', kind: 'Page', href: '/ancoda', text: 'company founder team mission products' },
   { title: 'Artifacts', kind: 'Page', href: '/artifacts', text: 'demos photos figures gallery playground' },
   { title: 'Publications', kind: 'Page', href: '/publications', text: 'papers bibtex arxiv springer' },
+  { title: 'Education', kind: 'Page', href: '/education', text: 'university maryland dtu harvard degree ms btech scholarship' },
+  { title: 'Experience', kind: 'Page', href: '/experience', text: 'ancoda harvard umd dtu pri nepal electricity authority research intern fellow' },
   { title: 'About', kind: 'Page', href: '/about', text: 'biography education experience awards' },
   { title: 'CV', kind: 'Page', href: '/cv', text: 'resume curriculum vitae print pdf experience education' },
   { title: 'By the numbers', kind: 'Page', href: '/stats', text: 'stats numbers figures' },
