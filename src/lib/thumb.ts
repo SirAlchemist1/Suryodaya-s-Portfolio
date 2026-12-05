@@ -13,6 +13,7 @@ export interface WorkThumb {
 
 const previewVideoSlots: Record<string, string> = {
   'devanagari-tokenizer': 'tokenizer-teaser',
+  'parichaya-ai': 'parichaya-kyc-teaser',
 };
 
 /** Linked-page preview first; looped video when the product page publishes one; else the first real figure. */

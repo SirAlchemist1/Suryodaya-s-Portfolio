@@ -301,6 +301,7 @@ const danta = ancodaProduct('danta-med', [
   { id: 'danta-demo' },
 ]);
 const parichaya = ancodaProduct('parichaya-ai', [
+  { id: 'parichaya-kyc-teaser' },
   { id: 'parichaya-art' },
   { id: 'parichaya-laptop', device: 'laptop' },
   { id: 'parichaya-phone', device: 'phone' },

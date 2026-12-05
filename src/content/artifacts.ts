@@ -118,7 +118,7 @@ export const artifacts: Artifact[] = [
     title: 'Parichaya AI',
     kind: 'product',
     caption: 'Identity verification with in-house liveness detection, in use by 2 payment service providers.',
-    media: 'parichaya-art',
+    media: 'parichaya-kyc-teaser',
     href: '/ancoda/parichaya-ai',
     action: 'Read about Parichaya AI',
     tags: ['computer vision', 'identity verification'],
