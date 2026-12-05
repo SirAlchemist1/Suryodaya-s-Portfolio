@@ -24,6 +24,9 @@ pnpm-debug.log*
 # archived v1 source
 _archive/
 
+# regenerated deck frames (see scripts/capture-danta-deck-slides.mjs)
+public/media/danta-med/deck-capture/
+
 # test output
 test-results/
 playwright-report/
