@@ -1,0 +1,131 @@
+/**
+ * Artifacts: things a visitor can look at or play with, separate from the
+ * written project pages. To add one, drop the file in public/media/, register it
+ * in media.ts, and add an entry here. The Artifacts page and search pick it up.
+ */
+
+export type ArtifactKind = 'demo' | 'photo' | 'figure' | 'product';
+
+export interface Artifact {
+  id: string;
+  title: string;
+  kind: ArtifactKind;
+  /** One or two plain sentences: what it is and why it is here. */
+  caption: string;
+  /** Media id from media.ts, for photos, figures and product pictures. */
+  media?: string;
+  /** Where the card leads: a demo page, a project page or a live site. */
+  href: string;
+  /** Short label for the link, e.g. "Open the demo". */
+  action: string;
+  tags: string[];
+}
+
+export const artifactKinds: { kind: ArtifactKind; label: string }[] = [
+  { kind: 'demo', label: 'Demos' },
+  { kind: 'photo', label: 'Photos' },
+  { kind: 'figure', label: 'Figures' },
+  { kind: 'product', label: 'Products' },
+];
+
+export const artifacts: Artifact[] = [
+  {
+    id: 'tokenizer-playground',
+    title: 'Where a tokenizer cuts Nepali',
+    kind: 'demo',
+    caption:
+      'Type any Nepali text and see it as bytes, code points and letter units (aksharas), and where a byte-level cut breaks a letter apart.',
+    href: '/artifacts/tokenizer',
+    action: 'Open the demo',
+    tags: ['low-resource NLP', 'Devanagari'],
+  },
+  {
+    id: 'journey-map',
+    title: 'From Kathmandu and back',
+    kind: 'demo',
+    caption: 'A map of the route so far: Kathmandu, Delhi, College Park, Boston, and home to Kathmandu.',
+    href: '/artifacts/journey',
+    action: 'Open the map',
+    tags: ['about'],
+  },
+  {
+    id: 'aria-glasses',
+    title: 'The glasses behind VISTA',
+    kind: 'photo',
+    caption: 'The Project Aria research glasses I recorded the VISTA sessions with.',
+    media: 'vista-hands',
+    href: '/research/vista',
+    action: 'Read about VISTA',
+    tags: ['egocentric AI', 'wearables', 'accessibility'],
+  },
+  {
+    id: 'vista-sensors',
+    title: 'What smart glasses record',
+    kind: 'figure',
+    caption: 'RGB video, SLAM cameras, eye tracking, audio, IMU and more: the streams VISTA asks models to use.',
+    media: 'vista-aria',
+    href: '/research/vista',
+    action: 'Read about VISTA',
+    tags: ['egocentric AI', 'multisensory', 'wearables'],
+  },
+  {
+    id: 'vista-baseline',
+    title: 'A multisensory baseline',
+    kind: 'figure',
+    caption: 'How the VISTA baseline fuses video with the other sensor streams before a vision-language model answers.',
+    media: 'vista-overview',
+    href: '/research/vista',
+    action: 'Read about VISTA',
+    tags: ['multisensory', 'vision-language models'],
+  },
+  {
+    id: 'viopose',
+    title: 'Violin, pose and sound',
+    kind: 'figure',
+    caption: 'From the VioPose work at UMD, where I built the tools that sync camera, audio and motion recordings.',
+    media: 'viopose-rig',
+    href: '/research/viopose-tools',
+    action: 'Read about the tools',
+    tags: ['multisensory', 'motion capture', 'music'],
+  },
+  {
+    id: 'trajectory',
+    title: 'Predicting where road users go',
+    kind: 'figure',
+    caption: 'From a street scene to the paths each road user might take next, the subject of my first paper.',
+    media: 'trajectory-fig',
+    href: '/research/trajectory-survey',
+    action: 'Read the survey page',
+    tags: ['forecasting', 'autonomous driving'],
+  },
+  {
+    id: 'danta-med',
+    title: 'Danta Med',
+    kind: 'product',
+    caption: 'A clinical scribe for Nepali hospitals, built at Ancoda Labs and used by 20 doctors across 2 hospitals.',
+    media: 'danta-promo',
+    href: '/ancoda/danta-med',
+    action: 'Read about Danta Med',
+    tags: ['healthcare', 'speech', 'on-device AI'],
+  },
+  {
+    id: 'parichaya',
+    title: 'Parichaya AI',
+    kind: 'product',
+    caption: 'Identity verification with in-house liveness detection, in use by 2 payment service providers.',
+    media: 'parichaya-art',
+    href: '/ancoda/parichaya-ai',
+    action: 'Read about Parichaya AI',
+    tags: ['computer vision', 'identity verification'],
+  },
+  {
+    id: 'atlas',
+    title: 'Ancoda Atlas, live',
+    kind: 'product',
+    caption: 'The open-source disaster information platform that 17,000+ people used during the Bhotekoshi flood.',
+    media: 'atlas-cover',
+    href: 'https://atlas.ancodalabs.com',
+    action: 'Visit Atlas',
+    tags: ['disaster response', 'open source'],
+  },
+];

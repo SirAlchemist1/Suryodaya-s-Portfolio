@@ -21,4 +21,16 @@ const lenses = defineCollection({
   }),
 });
 
-export const collections = { entries, lenses };
+/** Notes: short write-ups in the user's own words. Files starting with _ are ignored. */
+const notes = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.mdx', base: './src/content/notes' }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    summary: z.string(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { entries, lenses, notes };

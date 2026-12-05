@@ -35,7 +35,8 @@ for (const file of htmlFiles('dist')) {
     .replace(/<[^>]+>/g, ' ')
     .replace(/\s+/g, ' ')
     .toLowerCase();
-  if (text.replaceAll('stepped down as ceo', '').includes('ceo')) {
+  // Whole word only: script code contains words like "instanceof".
+  if (/\bceo\b/.test(text.replaceAll('stepped down as ceo', ''))) {
     console.error(`${file}: CEO outside “stepped down as CEO”`);
     failed = true;
   }

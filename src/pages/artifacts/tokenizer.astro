@@ -1,0 +1,26 @@
+---
+import TokenizerPlayground from '../../components/TokenizerPlayground.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Where a tokenizer cuts Nepali" description="See Nepali text as bytes, code points and letter units, and where a cut breaks a letter.">
+  <p class="back"><a href="/artifacts">Artifacts</a></p>
+  <h1>Where a tokenizer cuts Nepali</h1>
+  <p class="lede">
+    In Devanagari, one letter (an akshara) is often several code points: a consonant, a vowel sign, or a virama that
+    joins two consonants into one. A tokenizer that cuts between code points or bytes can split a letter into pieces
+    that mean nothing on their own. Type below to see where those cuts would fall.
+  </p>
+  <TokenizerPlayground />
+  <p class="more">
+    My paper on this, <a href="/research/devanagari-tokenizer">Fewer Tokens Are Not Enough</a>, builds a tokenizer that
+    never breaks these letter units and tests whether that matters to the model, not only to the token count.
+  </p>
+</BaseLayout>
+
+<style>
+  .back { margin: 0 0 var(--space-4); font-size: var(--fs-small); }
+  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-4); }
+  .lede { margin: 0 0 var(--space-8); }
+  .more { margin: var(--space-12) 0 0; padding-top: var(--space-6); border-top: 1px solid var(--line); }
+</style>

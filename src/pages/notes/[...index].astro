@@ -1,0 +1,44 @@
+---
+/** The notes list. It exists only once a note is published (see src/content/notes/_template.mdx). */
+import { notes, readingMinutes } from '../../lib/notes';
+import { tagSlug } from '../../lib/catalog';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export function getStaticPaths() {
+  return notes.length > 0 ? [{ params: { index: undefined } }] : [];
+}
+const format = (date: Date) => date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout title="Notes" description="Short notes on the work, in my own words.">
+  <h1>Notes</h1>
+  <p class="lede">Short notes on the work, in my own words. Also as an <a href="/notes/rss.xml">RSS feed</a>.</p>
+  <ol class="list">
+    {notes.map((note) => (
+      <li>
+        <time datetime={note.data.date.toISOString()}>{format(note.data.date)}</time>
+        <div>
+          <a href={`/notes/${note.id}`}>{note.data.title}</a>
+          <p>{note.data.summary}</p>
+          <p class="meta-line">
+            {readingMinutes(note.body)} min read
+            {note.data.tags.map((tag) => <a href={`/research?topic=${tagSlug(tag)}`}>{tag}</a>)}
+          </p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</BaseLayout>
+
+<style>
+  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-3); }
+  .lede { color: var(--fg-muted); margin: 0 0 var(--space-8); }
+  .list { list-style: none; margin: 0; padding: 0; }
+  .list > li { display: grid; gap: var(--space-1); padding: var(--space-4) 0; border-top: 1px solid var(--line); max-width: none; }
+  .list time { color: var(--fg-muted); font-size: var(--fs-small); font-style: italic; }
+  .list a { font-size: var(--fs-lg); }
+  .list p { margin: var(--space-1) 0 0; color: var(--fg-muted); font-size: var(--fs-small); }
+  .meta-line { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .meta-line a { font-size: var(--fs-small); }
+  @media (min-width: 720px) { .list > li { grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-8); } }
+</style>

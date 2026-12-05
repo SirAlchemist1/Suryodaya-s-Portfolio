@@ -1,0 +1,213 @@
+---
+import Icon from '../../components/Icon.astro';
+import JourneyMap from '../../components/JourneyMap.astro';
+import { artifactKinds, artifacts } from '../../content/artifacts';
+import { mediaById } from '../../content/media';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+// A static preview for the tokenizer card, computed at build time.
+const sample = 'विद्यार्थी';
+const letters = [...new Intl.Segmenter('ne', { granularity: 'grapheme' }).segment(sample)].map((part) => part.segment);
+
+const cards = artifacts.map((artifact) => ({
+  ...artifact,
+  picture: artifact.media ? mediaById(artifact.media) : undefined,
+  external: artifact.href.startsWith('http'),
+}));
+const zoomable = cards.filter((card) => card.picture?.src);
+---
+
+<BaseLayout title="Artifacts" description="Demos that run in the browser, photos and figures from the research, and the products as they look." wide>
+  <header class="head">
+    <h1>Artifacts</h1>
+    <p class="lede">
+      Things to look at and play with: demos that run in your browser, photos and figures from the research, and the
+      products as they look. Every picture links back to the work it comes from.
+    </p>
+    <div class="kinds" role="group" aria-label="Show">
+      <button type="button" aria-pressed="true" data-kind="all">All <span>{cards.length}</span></button>
+      {
+        artifactKinds.map(({ kind, label }) => (
+          <button type="button" aria-pressed="false" data-kind={kind}>
+            {label} <span>{cards.filter((card) => card.kind === kind).length}</span>
+          </button>
+        ))
+      }
+    </div>
+  </header>
+
+  <ul class="art-grid" data-grid>
+    {
+      cards.map((card) => (
+        <li class:list={['card', `kind-${card.kind}`]} data-card={card.kind}>
+          {card.id === 'tokenizer-playground' && (
+            <a class="preview tokenizer-preview" href={card.href} tabindex="-1" aria-hidden="true">
+              <span class="sample" lang="ne">{sample}</span>
+              <span class="split">
+                {letters.map((letter) => <span lang="ne">{letter}</span>)}
+              </span>
+            </a>
+          )}
+          {card.id === 'journey-map' && (
+            <a class="preview journey-card" href={card.href} tabindex="-1" aria-hidden="true">
+              <JourneyMap preview />
+            </a>
+          )}
+          {card.picture?.src && (
+            <button
+              type="button"
+              class:list={['zoom', { figure: card.picture.kind === 'figure', brand: card.picture.brand }]}
+              data-zoom={zoomable.findIndex((item) => item.id === card.id)}
+              aria-label={`Enlarge: ${card.title}`}
+            >
+              <img src={card.picture.src} alt={card.picture.alt} loading="lazy" decoding="async" style={`aspect-ratio:${card.picture.aspect}`} />
+            </button>
+          )}
+          <div class="body">
+            <p class="kind">{artifactKinds.find((item) => item.kind === card.kind)?.label.replace(/s$/, '')}</p>
+            <h2>{card.title}</h2>
+            <p class="caption">{card.caption}</p>
+            <a class="action" href={card.href}>{card.action}</a>
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+
+  <dialog class="lightbox" aria-label="Enlarged picture" data-lightbox>
+    <figure>
+      <img alt="" data-lightbox-img />
+      <figcaption>
+        <span class="lb-title" data-lightbox-title></span>
+        <span class="lb-caption" data-lightbox-caption></span>
+        <a data-lightbox-link></a>
+      </figcaption>
+    </figure>
+    <div class="lb-controls">
+      <button type="button" data-lightbox-prev aria-label="Previous picture">‹</button>
+      <button type="button" data-lightbox-next aria-label="Next picture">›</button>
+      <button type="button" data-lightbox-close aria-label="Close"><Icon name="close" /></button>
+    </div>
+  </dialog>
+  <script
+    is:inline
+    type="application/json"
+    id="zoom-data"
+    set:html={JSON.stringify(
+      zoomable.map((card) => ({ src: card.picture?.src, alt: card.picture?.alt, title: card.title, caption: card.caption, href: card.href, action: card.action })),
+    ).replace(/</g, '\\u003c')}
+  />
+</BaseLayout>
+
+<style>
+  .head { max-width: var(--content-max); margin-bottom: var(--space-12); }
+  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-3); }
+  .lede { color: var(--fg-muted); margin: 0 0 var(--space-6); }
+  .kinds { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .kinds button {
+    padding: 3px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent;
+    color: var(--fg-muted); font: inherit; font-size: var(--fs-small); cursor: pointer;
+  }
+  .kinds button span { opacity: 0.6; margin-left: 2px; }
+  .kinds button:hover { color: var(--fg); border-color: var(--fg-muted); }
+  .kinds button[aria-pressed='true'] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+
+  .art-grid { columns: 1; column-gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+  .card { break-inside: avoid; margin: 0 0 var(--space-6); max-width: none; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); }
+  .card[hidden] { display: none; }
+  .zoom { display: block; width: 100%; padding: 0; border: 0; background: var(--bg-2); cursor: zoom-in; }
+  .zoom img { display: block; width: 100%; height: auto; object-fit: cover; transition: transform var(--dur-3) var(--ease); }
+  .zoom:hover img { transform: scale(1.015); }
+  .zoom.figure { background: var(--mat); padding: var(--space-3); }
+  .zoom.figure img { object-fit: contain; }
+  .zoom.brand { background: #000; }
+  .preview { display: block; text-decoration: none; }
+  .tokenizer-preview { display: grid; gap: var(--space-3); justify-items: center; padding: var(--space-8) var(--space-4); background: var(--glow); color: var(--fg); }
+  .sample { font-family: var(--font-deva); font-size: 2.4rem; line-height: 1.2; }
+  .split { display: flex; gap: 6px; }
+  .split span {
+    font-family: var(--font-deva); font-size: 1.5rem; padding: 2px 10px; border: 1px solid var(--accent);
+    border-radius: 8px; background: var(--bg);
+  }
+  .journey-card { padding: var(--space-6) var(--space-4); background: var(--bg-2); }
+  .body { padding: var(--space-4) var(--space-6) var(--space-6); }
+  .kind { margin: 0 0 var(--space-1); color: var(--fg-muted); font-size: var(--fs-micro); font-style: italic; }
+  h2 { font-size: var(--fs-xl); margin: 0 0 var(--space-2); }
+  .caption { margin: 0 0 var(--space-3); color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.55; }
+  .action { font-size: var(--fs-small); }
+
+  .lightbox {
+    width: min(1100px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: 0; border: 0;
+    border-radius: 12px; background: var(--bg); color: var(--fg); box-shadow: var(--shadow); overflow: auto;
+  }
+  .lightbox::backdrop { background: rgb(0 0 0 / 0.6); }
+  .lightbox figure { margin: 0; }
+  .lightbox img { display: block; width: 100%; max-height: 74vh; object-fit: contain; background: var(--mat); }
+  .lightbox figcaption { display: grid; gap: var(--space-1); padding: var(--space-4) var(--space-6) var(--space-6); max-width: 70ch; }
+  .lb-title { font-size: var(--fs-lg); }
+  .lb-caption { color: var(--fg-muted); font-size: var(--fs-small); }
+  .lb-controls { position: absolute; top: var(--space-3); right: var(--space-3); display: flex; gap: var(--space-2); }
+  .lb-controls button {
+    display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%;
+    background: var(--surface); color: var(--fg); font: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer;
+  }
+
+  @media (min-width: 680px) { .art-grid { columns: 2; } }
+  @media (min-width: 1080px) { .art-grid { columns: 3; } }
+</style>
+
+<script>
+  // Filter by kind.
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-kind]')];
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const kind = button.dataset.kind;
+      for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+      for (const card of document.querySelectorAll<HTMLElement>('[data-card]')) {
+        card.hidden = kind !== 'all' && card.dataset.card !== kind;
+      }
+    });
+  }
+
+  // Lightbox with previous / next and arrow keys.
+  interface Shot {
+    src: string;
+    alt: string;
+    title: string;
+    caption: string;
+    href: string;
+    action: string;
+  }
+  const shots: Shot[] = JSON.parse(document.getElementById('zoom-data')?.textContent ?? '[]');
+  const box = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const img = document.querySelector<HTMLImageElement>('[data-lightbox-img]');
+  const title = document.querySelector<HTMLElement>('[data-lightbox-title]');
+  const caption = document.querySelector<HTMLElement>('[data-lightbox-caption]');
+  const link = document.querySelector<HTMLAnchorElement>('[data-lightbox-link]');
+  let at = 0;
+  const show = (index: number) => {
+    if (!box || !img || !title || !caption || !link || !shots.length) return;
+    at = (index + shots.length) % shots.length;
+    const shot = shots[at];
+    img.src = shot.src;
+    img.alt = shot.alt;
+    title.textContent = shot.title;
+    caption.textContent = shot.caption;
+    link.href = shot.href;
+    link.textContent = shot.action;
+    if (!box.open) box.showModal();
+  };
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-zoom]')) {
+    button.addEventListener('click', () => show(Number(button.dataset.zoom)));
+  }
+  document.querySelector('[data-lightbox-prev]')?.addEventListener('click', () => show(at - 1));
+  document.querySelector('[data-lightbox-next]')?.addEventListener('click', () => show(at + 1));
+  document.querySelector('[data-lightbox-close]')?.addEventListener('click', () => box?.close());
+  box?.addEventListener('click', (event) => {
+    if (event.target === box) box.close();
+  });
+  box?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') show(at - 1);
+    if (event.key === 'ArrowRight') show(at + 1);
+  });
+</script>

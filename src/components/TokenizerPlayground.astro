@@ -1,0 +1,195 @@
+---
+/**
+ * Devanagari letter units in the browser. Splits text into aksharas with
+ * Intl.Segmenter and shows where a cut between code points would break a letter.
+ * It is a teaching demo, not the released Ancoda tokenizer.
+ */
+import { publications } from '../content/profile';
+
+interface Props {
+  /** Compact version for embedding inside another page. */
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+const paper = publications.find((item) => item.id === 'devanagari-tokenizer');
+const hf = paper && 'huggingface' in paper ? paper.huggingface : undefined;
+const presets = ['नेपालमा एआई', 'विद्यार्थी', 'क्षेत्र', 'स्वास्थ्य सेवा', 'Kathmandu मा AI'];
+---
+
+<section class:list={['playground', { compact }]} data-playground aria-label="Devanagari letter units demo">
+  <label class="field">
+    <span class="field-label">Type or paste Nepali</span>
+    <textarea lang="ne" rows="2" spellcheck="false" data-input>नेपालमा एआई</textarea>
+  </label>
+  <div class="presets" role="group" aria-label="Examples">
+    <span class="presets-label">Try</span>
+    {presets.map((text) => <button type="button" lang="ne" data-preset={text}>{text}</button>)}
+  </div>
+
+  <dl class="counts">
+    <div><dt>Letters (aksharas)</dt><dd data-count="units">0</dd></div>
+    <div><dt>Code points</dt><dd data-count="points">0</dd></div>
+    <div><dt>Bytes in UTF-8</dt><dd data-count="bytes">0</dd></div>
+    <div class="warn"><dt>Cuts inside letters</dt><dd data-count="cuts">0</dd></div>
+  </dl>
+
+  <div class="row">
+    <p class="row-label">As letters: each box is one akshara, with its size in bytes</p>
+    <ol class="units" data-units aria-live="polite"></ol>
+  </div>
+  <div class="row">
+    <p class="row-label">As code points: a red mark is a cut inside a letter</p>
+    <ol class="points" data-points></ol>
+  </div>
+
+  <p class="note">
+    This runs in your browser using Unicode’s rules for letter boundaries. It is a demo of the problem, not the
+    released Ancoda tokenizer{hf && <>, which is on <a href={hf}>Hugging Face</a></>}.
+  </p>
+  <p class="note" data-unsupported hidden>Your browser cannot split text into letters, so this demo cannot run here.</p>
+</section>
+
+<style>
+  .playground { display: grid; gap: var(--space-6); margin: 0; }
+  .field { display: grid; gap: var(--space-2); }
+  .field-label, .presets-label, .row-label { color: var(--fg-muted); font-size: var(--fs-small); font-style: italic; margin: 0; }
+  textarea {
+    width: 100%; resize: vertical; min-height: 3.2em; padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--line); border-radius: 10px; background: var(--bg-2); color: var(--fg);
+    font-family: var(--font-deva); font-size: 1.6rem; line-height: 1.5;
+  }
+  textarea:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .presets { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); }
+  .presets button {
+    padding: 2px 12px; border: 1px solid var(--line); border-radius: 999px; background: transparent;
+    color: var(--fg); font-family: var(--font-deva); font-size: var(--fs-body); cursor: pointer;
+  }
+  .presets button:hover { border-color: var(--accent); color: var(--accent); }
+
+  .counts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); margin: 0; }
+  .counts div { padding: var(--space-3) var(--space-4); border: 1px solid var(--line); border-radius: 10px; }
+  .counts dt { color: var(--fg-muted); font-size: var(--fs-micro); }
+  .counts dd { margin: 2px 0 0; font-size: var(--fs-2xl); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .counts .warn dd { color: #b3261e; }
+  :global(:root[data-theme='dark']) .counts .warn dd { color: #ff8a80; }
+
+  .row { display: grid; gap: var(--space-2); }
+  .units, .points { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+  .units :global(li), .points :global(li) { margin: 0; max-width: none; }
+  .units :global(.unit) {
+    display: grid; justify-items: center; min-width: 3rem; padding: var(--space-2) var(--space-3) var(--space-1);
+    border: 1px solid var(--accent); border-radius: 8px; background: var(--glow);
+  }
+  .units :global(.glyph) { font-family: var(--font-deva); font-size: 1.6rem; line-height: 1.3; }
+  .units :global(.bytes) { color: var(--fg-muted); font-size: var(--fs-micro); }
+  .units :global(.space) { border-style: dashed; border-color: var(--line); background: transparent; }
+
+  .points :global(.letter) { display: flex; align-items: stretch; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .points :global(.cp) { display: grid; justify-items: center; padding: var(--space-1) var(--space-2); }
+  .points :global(.cp + .cp) { border-left: 2px solid #b3261e; }
+  :global(:root[data-theme='dark']) .points :global(.cp + .cp) { border-left-color: #ff8a80; }
+  .points :global(.cp-glyph) { font-family: var(--font-deva); font-size: 1.15rem; line-height: 1.4; }
+  .points :global(.cp-code) { color: var(--fg-muted); font-family: var(--font-mono); font-size: 10px; }
+
+  .note { margin: 0; color: var(--fg-muted); font-size: var(--fs-small); }
+  .compact .row:last-of-type { display: none; }
+
+  @media (min-width: 720px) {
+    .counts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-playground]')) {
+    const input = root.querySelector<HTMLTextAreaElement>('[data-input]');
+    const units = root.querySelector<HTMLOListElement>('[data-units]');
+    const points = root.querySelector<HTMLOListElement>('[data-points]');
+    const count = (name: string) => root.querySelector<HTMLElement>(`[data-count="${name}"]`);
+    if (!input || !units || !points) continue;
+    if (typeof Intl === 'undefined' || !('Segmenter' in Intl)) {
+      root.querySelector('[data-unsupported]')?.removeAttribute('hidden');
+      continue;
+    }
+    const segmenter = new Intl.Segmenter('ne', { granularity: 'grapheme' });
+    const encoder = new TextEncoder();
+    const isMark = (char: string) => /\p{M}/u.test(char);
+    const hex = (char: string) => `U+${(char.codePointAt(0) ?? 0).toString(16).toUpperCase().padStart(4, '0')}`;
+    let stamped = false;
+
+    const render = () => {
+      const text = input.value;
+      const letters = [...segmenter.segment(text)].map((part) => part.segment);
+      let cuts = 0;
+      units.replaceChildren(
+        ...letters.map((letter) => {
+          const item = document.createElement('li');
+          const box = document.createElement('span');
+          box.className = /^\s+$/.test(letter) ? 'unit space' : 'unit';
+          const glyph = document.createElement('span');
+          glyph.className = 'glyph';
+          glyph.lang = 'ne';
+          glyph.textContent = /^\s+$/.test(letter) ? '␣' : letter;
+          const bytes = document.createElement('span');
+          bytes.className = 'bytes';
+          const size = encoder.encode(letter).length;
+          bytes.textContent = `${size} ${size === 1 ? 'byte' : 'bytes'}`;
+          box.append(glyph, bytes);
+          item.append(box);
+          return item;
+        }),
+      );
+      points.replaceChildren(
+        ...letters
+          .filter((letter) => !/^\s+$/.test(letter))
+          .map((letter) => {
+            const chars = Array.from(letter);
+            cuts += chars.length - 1;
+            const item = document.createElement('li');
+            const group = document.createElement('span');
+            group.className = 'letter';
+            for (const char of chars) {
+              const cp = document.createElement('span');
+              cp.className = 'cp';
+              const glyph = document.createElement('span');
+              glyph.className = 'cp-glyph';
+              glyph.lang = 'ne';
+              glyph.textContent = isMark(char) ? `◌${char}` : char === '‍' ? 'ZWJ' : char === '‌' ? 'ZWNJ' : char;
+              const code = document.createElement('span');
+              code.className = 'cp-code';
+              code.textContent = hex(char);
+              cp.append(glyph, code);
+              group.append(cp);
+            }
+            item.append(group);
+            return item;
+          }),
+      );
+      const set = (name: string, value: number) => {
+        const node = count(name);
+        if (node) node.textContent = value.toLocaleString('en');
+      };
+      set('units', letters.filter((letter) => !/^\s+$/.test(letter)).length);
+      set('points', Array.from(text).length);
+      set('bytes', encoder.encode(text).length);
+      set('cuts', cuts);
+    };
+
+    const touched = () => {
+      if (stamped) return;
+      stamped = true;
+      document.dispatchEvent(new CustomEvent('stamp', { detail: 'akshara' }));
+    };
+    input.addEventListener('input', () => {
+      render();
+      touched();
+    });
+    for (const button of root.querySelectorAll<HTMLButtonElement>('[data-preset]')) {
+      button.addEventListener('click', () => {
+        input.value = button.dataset.preset ?? '';
+        render();
+        touched();
+      });
+    }
+    render();
+  }
+</script>

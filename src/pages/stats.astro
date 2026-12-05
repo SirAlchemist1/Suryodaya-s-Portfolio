@@ -1,0 +1,73 @@
+---
+import { artifacts } from '../content/artifacts';
+import { media } from '../content/media';
+import { statGroups } from '../content/stats';
+import { stamps } from '../content/stamps';
+import { routes } from '../lib/catalog';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// "This site": counted from the source at build time.
+const sources = import.meta.glob('/src/**/*.{astro,ts,css,mdx}', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const lines = Object.values(sources).reduce((sum, text) => sum + text.split('\n').length, 0);
+const site = [
+  { value: String(routes.length), label: 'pages' },
+  { value: String(artifacts.length), label: 'artifacts to look at or play with' },
+  { value: String(media.filter((item) => item.src).length), label: 'pictures, every one from the work itself' },
+  { value: String(stamps.length), label: 'stamps to collect in the passport' },
+  { value: lines.toLocaleString('en'), label: 'lines of code and writing behind this site' },
+];
+const built = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+---
+
+<BaseLayout title="By the numbers" description="The research, products and road so far, in numbers.">
+  <h1>By the numbers</h1>
+  <p class="lede">The research, the products and the road so far. Each number comes from my profile, and most link to the work behind them.</p>
+
+  {
+    statGroups.map((group) => (
+      <section class="block">
+        <h2>{group.title}</h2>
+        <dl class="stats">
+          {group.stats.map((stat) => (
+            <div>
+              <dt>{stat.href ? <a href={stat.href}>{stat.label}</a> : stat.label}</dt>
+              <dd>{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))
+  }
+
+  <section class="block">
+    <h2>This site</h2>
+    <dl class="stats">
+      {site.map((stat) => (
+        <div>
+          <dt>{stat.label}</dt>
+          <dd>{stat.value}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="built">Counted when the site was last built, on {built}.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-3); }
+  .lede { color: var(--fg-muted); margin: 0 0 var(--space-12); }
+  .stats { margin: 0; }
+  .stats div {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-6); align-items: baseline;
+    padding: var(--space-3) 0; border-bottom: 1px solid var(--line);
+  }
+  .stats div:last-child { border-bottom: 0; }
+  .stats dt { margin: 0; color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.5; }
+  .stats dt a { color: inherit; text-decoration-color: var(--line); }
+  .stats dt a:hover { color: var(--accent); text-decoration-color: currentColor; }
+  .stats dd {
+    margin: 0; font-size: var(--fs-2xl); line-height: 1.1; letter-spacing: -0.01em; text-align: right;
+    font-variant-numeric: lining-nums tabular-nums; white-space: nowrap;
+  }
+  .built { margin: var(--space-4) 0 0; color: var(--fg-muted); font-size: var(--fs-micro); font-style: italic; }
+</style>

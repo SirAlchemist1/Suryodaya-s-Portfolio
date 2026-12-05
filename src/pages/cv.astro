@@ -1,30 +1,231 @@
 ---
-import { existsSync } from 'node:fs';
+/**
+ * The CV as a web page, built from profile.ts. It prints cleanly to PDF from any
+ * browser; a hand-made PDF in public/cv/ is linked too, once one exists.
+ */
+import StatusChip from '../components/StatusChip.astro';
+import { awards, education, experience, person, service, talks } from '../content/profile';
+import { papers } from '../lib/catalog';
+import { cvPdf, hasCv } from '../lib/cv';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const pdf = '/cv/Suryodaya_Shahi_CV.pdf';
-const hasPdf = existsSync(`public${pdf}`);
-const dev = import.meta.env.DEV;
+const field = (item: object, key: string): string | undefined =>
+  key in item && typeof (item as Record<string, unknown>)[key] === 'string' ? ((item as Record<string, unknown>)[key] as string) : undefined;
+const dates = (item: object) => {
+  const start = field(item, 'start');
+  const end = field(item, 'end');
+  if (start && end) return `${start} – ${end === 'present' ? 'now' : end}`;
+  return start ? `${start} – now` : (end ?? '');
+};
+
+const founder = person.roles[0];
+const isCurrent = (job: object) => field(job, 'end') === 'present';
+const jobs = [
+  {
+    role: founder.title,
+    org: founder.org,
+    when: 'Feb 2026 – now',
+    notes: [founder.note],
+  },
+  ...[...experience.filter(isCurrent), ...experience.filter((job) => !isCurrent(job))].map((job) => ({
+    role: job.role,
+    org: field(job, 'pi') ? `${job.org}, with ${field(job, 'pi')}` : job.org,
+    when: dates(job),
+    notes: job.bullets,
+  })),
+];
+const sections = [
+  { id: 'experience', label: 'Experience' },
+  { id: 'education', label: 'Education' },
+  { id: 'publications', label: 'Publications' },
+  { id: 'awards', label: 'Awards and service' },
+  { id: 'talks', label: 'Talks' },
+];
+const hostedTalks = talks.filter((talk) => talk.host);
 ---
 
-<BaseLayout title="CV">
-  <h1>CV</h1>
-  {
-    hasPdf ? (
-      <>
-        <p><a href={pdf} download>Download CV (PDF)</a></p>
-        <iframe title="CV" src={pdf}></iframe>
-      </>
-    ) : dev ? (
-      <p class="cv-slot meta">CV: drop file at /public/cv/Suryodaya_Shahi_CV.pdf</p>
-    ) : (
-      <p>The PDF is on its way. Until then, <a href="/about">About</a> lists my experience, education and awards, and <a href="/publications">Publications</a> lists every paper.</p>
-    )
-  }
+<BaseLayout title="CV" description={`CV of ${person.name}: experience, education, publications and awards.`}>
+  <header class="cv-head">
+    <h1>{person.name}</h1>
+    <p class="lede">{person.oneLiner}</p>
+    <p class="contact">
+      <span>{person.location}</span>
+      <a href={person.links.github}>github.com/SirAlchemist1</a>
+      <a href={person.links.linkedin}>LinkedIn</a>
+      <a href={person.links.orcid}>ORCID</a>
+    </p>
+    <div class="cv-actions">
+      <button type="button" class="print" data-print>Print or save as PDF</button>
+      <a href="/resume.json">resume.json</a>
+      {hasCv && <a href={cvPdf}>Designed PDF</a>}
+    </div>
+  </header>
+
+  <nav class="tabs" aria-label="CV sections">
+    {sections.map((section) => <a href={`#${section.id}`}>{section.label}</a>)}
+  </nav>
+
+  <section id="experience" class="cv-section">
+    <h2>Experience</h2>
+    <ol class="timeline">
+      {jobs.map((job) => (
+        <li>
+          <span class="when">{job.when}</span>
+          <div class="what">
+            <p class="title">{job.role}</p>
+            <p class="org">{job.org}</p>
+            <ul class="notes">{job.notes.map((note) => <li>{note}</li>)}</ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="education" class="cv-section">
+    <h2>Education</h2>
+    <ol class="timeline">
+      {education.map((item) => (
+        <li>
+          <span class="when">{dates(item)}</span>
+          <div class="what">
+            <p class="title">{item.degree}</p>
+            <p class="org">{item.school}{field(item, 'gpa') && `, ${field(item, 'gpa')}`}</p>
+            {field(item, 'note') && <p class="org">{field(item, 'note')}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="publications" class="cv-section">
+    <h2>Publications</h2>
+    <ol class="timeline">
+      {papers.map((paper) => (
+        <li>
+          <span class="when">{paper.when ?? paper.year ?? ''}</span>
+          <div class="what">
+            <p class="title"><a href={paper.href}>{paper.title}</a></p>
+            {paper.authors && <p class="org">{paper.authors.join(', ')}</p>}
+            <p class="org status-line">
+              {paper.status && <StatusChip status={paper.status} label={paper.statusLabel} />}
+              {paper.venue && paper.status === 'published' && <span>{paper.venue}</span>}
+              {paper.role?.includes('author') && <span>{paper.role}</span>}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="awards" class="cv-section">
+    <h2>Awards and service</h2>
+    <ol class="timeline">
+      {awards.map((award) => (
+        <li>
+          <span class="when">{award.year ?? ''}</span>
+          <div class="what">
+            <p class="title">{award.title}</p>
+            {award.org && <p class="org">{award.org}</p>}
+          </div>
+        </li>
+      ))}
+      {service.map((item) => (
+        <li>
+          <span class="when">2026</span>
+          <div class="what">
+            <p class="title">{item.title}</p>
+            <p class="org">{item.venue}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section id="talks" class="cv-section">
+    <h2>Talks</h2>
+    <ol class="timeline">
+      {hostedTalks.map((talk) => (
+        <li>
+          <span class="when">{talk.date ?? ''}</span>
+          <div class="what">
+            <p class="title">{talk.title}</p>
+            <p class="org">{talk.host}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
 </BaseLayout>
 
 <style>
-  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-4); }
-  .cv-slot { padding: var(--space-8); border: 1px dashed var(--fg-muted); }
-  iframe { width: 100%; height: 80vh; border: 1px solid var(--line); background: var(--bg-2); }
+  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-3); }
+  .lede { margin: 0 0 var(--space-3); }
+  .contact { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); margin: 0 0 var(--space-6); color: var(--fg-muted); font-size: var(--fs-small); }
+  .cv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); font-size: var(--fs-small); }
+  .print {
+    padding: 6px 16px; border: 1px solid var(--fg); border-radius: 999px; background: var(--fg); color: var(--bg);
+    font: inherit; cursor: pointer;
+  }
+  .print:hover { background: var(--accent); border-color: var(--accent); }
+
+  .tabs {
+    position: sticky; top: 0; z-index: 5; display: flex; gap: var(--space-6); overflow-x: auto;
+    margin: var(--space-12) 0 0; padding: var(--space-3) 0; background: var(--bg); border-bottom: 1px solid var(--line);
+    scrollbar-width: none;
+  }
+  .tabs a { flex: none; color: var(--fg-muted); text-decoration: none; font-size: var(--fs-small); }
+  .tabs a:hover, .tabs a[aria-current='true'] { color: var(--fg); }
+  .tabs a[aria-current='true'] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.35em; }
+
+  .cv-section { padding-top: var(--space-12); scroll-margin-top: var(--space-12); }
+  .cv-section h2 { font-size: var(--fs-xl); margin: 0 0 var(--space-6); }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline > li { display: grid; grid-template-columns: 1fr; gap: var(--space-1); padding: 0 0 var(--space-6); margin: 0; max-width: none; }
+  .when { color: var(--fg-muted); font-size: var(--fs-small); font-style: italic; font-variant-numeric: tabular-nums; }
+  .what { position: relative; }
+  .title { margin: 0; }
+  .title a { color: var(--fg); text-decoration-color: var(--line); }
+  .title a:hover { color: var(--accent); }
+  .org { margin: var(--space-1) 0 0; color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.5; }
+  .status-line { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); align-items: center; font-style: italic; }
+  .notes { margin: var(--space-2) 0 0; padding-left: 1.1em; list-style: disc; font-size: var(--fs-small); color: var(--fg-muted); }
+  .notes li { margin: var(--space-1) 0 0; }
+
+  @media (min-width: 720px) {
+    .timeline > li { grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-8); }
+    .what { padding-left: var(--space-6); border-left: 1px solid var(--line); }
+    .what::before {
+      content: ''; position: absolute; left: -4px; top: 0.55em; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent);
+    }
+  }
+
+  @media print {
+    :global(body) { background: #fff; color: #000; font-size: 10.5pt; }
+    .tabs, .cv-actions { display: none; }
+    h1 { font-size: 20pt; }
+    .cv-section { padding-top: 10pt; break-inside: auto; }
+    .cv-section h2 { font-size: 12pt; margin: 0 0 6pt; border-bottom: 0.5pt solid #999; padding-bottom: 2pt; }
+    .timeline > li { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 12pt; padding-bottom: 6pt; break-inside: avoid; }
+    .what { border-left: 0; padding-left: 0; }
+    .what::before { display: none; }
+    .when, .org, .notes, .contact { color: #333; }
+    a { color: #000; text-decoration: none; }
+  }
 </style>
+
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+  // Underline the tab of the section in view.
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.tabs a')];
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        for (const link of links) link.setAttribute('aria-current', String(link.hash === `#${entry.target.id}`));
+      }
+    },
+    { rootMargin: '-30% 0px -60% 0px' },
+  );
+  document.querySelectorAll('.cv-section').forEach((section) => observer.observe(section));
+</script>

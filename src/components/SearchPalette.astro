@@ -1,0 +1,190 @@
+---
+/**
+ * ⌘K / Ctrl+K search over every page, project, artifact and note.
+ * The index is built at build time and searched in the browser.
+ */
+import Icon from './Icon.astro';
+import { searchIndex } from '../lib/search';
+---
+
+<dialog class="palette" aria-label="Search the site" data-palette>
+  <form method="dialog" class="palette-box">
+    <label class="palette-field">
+      <Icon name="search" size={18} />
+      <span class="visually-hidden">Search</span>
+      <input
+        type="search"
+        placeholder="Search work, papers, artifacts…"
+        autocomplete="off"
+        spellcheck="false"
+        role="combobox"
+        aria-expanded="true"
+        aria-controls="palette-results"
+        aria-autocomplete="list"
+        data-palette-input
+      />
+      <kbd>esc</kbd>
+    </label>
+    <ul id="palette-results" class="palette-results" role="listbox" aria-label="Results" data-palette-results></ul>
+    <p class="palette-empty" data-palette-empty hidden>Nothing matches that. Try a project name, a topic like “wearables”, or “papers”.</p>
+    <p class="palette-help" aria-hidden="true"><kbd>↑</kbd><kbd>↓</kbd> to move, <kbd>↵</kbd> to open</p>
+  </form>
+</dialog>
+<script is:inline type="application/json" id="search-index" set:html={JSON.stringify(searchIndex).replace(/</g, '\\u003c')} />
+
+<style>
+  .palette {
+    width: min(620px, calc(100vw - 32px));
+    max-height: min(560px, calc(100vh - 120px));
+    margin: 12vh auto auto;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--bg);
+    color: var(--fg);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .palette::backdrop { background: rgb(0 0 0 / 0.28); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+  .palette-box { display: flex; flex-direction: column; max-height: inherit; margin: 0; }
+  .palette-field {
+    display: flex; align-items: center; gap: var(--space-3);
+    padding: var(--space-3) var(--space-4); border-bottom: 1px solid var(--line); color: var(--fg-muted);
+  }
+  .palette-field input {
+    flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--fg);
+    font: inherit; font-size: var(--fs-lg); padding: var(--space-2) 0;
+  }
+  .palette-field input::-webkit-search-cancel-button { display: none; }
+  kbd {
+    font: inherit; font-size: var(--fs-micro); color: var(--fg-muted);
+    border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; margin: 0 2px;
+  }
+  .palette-results { list-style: none; margin: 0; padding: var(--space-2); overflow-y: auto; }
+  .palette-results :global(li) { margin: 0; max-width: none; }
+  .palette-results :global(a) {
+    display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4);
+    padding: var(--space-2) var(--space-3); border-radius: 8px; color: var(--fg); text-decoration: none;
+  }
+  .palette-results :global(a[aria-selected='true']) { background: var(--glow); color: var(--accent); }
+  .palette-results :global(.kind) { color: var(--fg-muted); font-size: var(--fs-small); font-style: italic; white-space: nowrap; }
+  .palette-empty { margin: 0; padding: var(--space-6) var(--space-4); color: var(--fg-muted); }
+  .palette-help { margin: 0; padding: var(--space-2) var(--space-4); border-top: 1px solid var(--line); color: var(--fg-muted); font-size: var(--fs-micro); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  @media (max-width: 640px) { .palette-help { display: none; } }
+</style>
+
+<script>
+  interface Entry {
+    title: string;
+    kind: string;
+    href: string;
+    text: string;
+  }
+  const dialog = document.querySelector<HTMLDialogElement>('[data-palette]');
+  const input = document.querySelector<HTMLInputElement>('[data-palette-input]');
+  const list = document.querySelector<HTMLUListElement>('[data-palette-results]');
+  const empty = document.querySelector<HTMLElement>('[data-palette-empty]');
+  const source = document.getElementById('search-index');
+  const entries: Entry[] = source ? JSON.parse(source.textContent ?? '[]') : [];
+  let active = 0;
+  let shown: Entry[] = [];
+
+  const fold = (value: string) => value.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '');
+  const score = (entry: Entry, words: string[]) => {
+    const title = fold(entry.title);
+    const all = `${title} ${fold(entry.kind)} ${fold(entry.text)}`;
+    let total = 0;
+    for (const word of words) {
+      if (!all.includes(word)) return 0;
+      total += title.startsWith(word) ? 6 : title.includes(word) ? 4 : 1;
+    }
+    return total;
+  };
+
+  function render() {
+    if (!list || !input || !empty) return;
+    const words = fold(input.value).split(/\s+/).filter(Boolean);
+    shown = words.length
+      ? entries
+          .map((entry) => ({ entry, value: score(entry, words) }))
+          .filter((hit) => hit.value > 0)
+          .sort((a, b) => b.value - a.value)
+          .slice(0, 12)
+          .map((hit) => hit.entry)
+      : entries.filter((entry) => entry.kind === 'Page').slice(0, 8);
+    active = Math.min(active, Math.max(0, shown.length - 1));
+    list.replaceChildren(
+      ...shown.map((entry, index) => {
+        const item = document.createElement('li');
+        item.setAttribute('role', 'none');
+        const link = document.createElement('a');
+        link.href = entry.href;
+        link.id = `palette-option-${index}`;
+        link.setAttribute('role', 'option');
+        link.setAttribute('aria-selected', String(index === active));
+        const title = document.createElement('span');
+        title.textContent = entry.title;
+        const kind = document.createElement('span');
+        kind.className = 'kind';
+        kind.textContent = entry.kind;
+        link.append(title, kind);
+        link.addEventListener('pointermove', () => select(index));
+        item.append(link);
+        return item;
+      }),
+    );
+    empty.hidden = shown.length > 0;
+    input.setAttribute('aria-activedescendant', shown.length ? `palette-option-${active}` : '');
+  }
+
+  function select(index: number) {
+    if (!list || !input) return;
+    active = index;
+    list.querySelectorAll('a').forEach((link, i) => link.setAttribute('aria-selected', String(i === index)));
+    list.querySelector(`#palette-option-${index}`)?.scrollIntoView({ block: 'nearest' });
+    input.setAttribute('aria-activedescendant', `palette-option-${index}`);
+  }
+
+  function open() {
+    if (!dialog || !input || dialog.open) return;
+    input.value = '';
+    active = 0;
+    render();
+    dialog.showModal();
+    input.focus();
+  }
+
+  document.querySelectorAll('[data-open-search]').forEach((button) => button.addEventListener('click', open));
+  document.addEventListener('keydown', (event) => {
+    const typing = event.target instanceof HTMLElement && event.target.closest('input, textarea, [contenteditable]');
+    if ((event.key === 'k' && (event.metaKey || event.ctrlKey)) || (event.key === '/' && !typing)) {
+      event.preventDefault();
+      open();
+    }
+  });
+  input?.addEventListener('input', () => {
+    active = 0;
+    render();
+  });
+  input?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown' && shown.length) {
+      event.preventDefault();
+      select((active + 1) % shown.length);
+    } else if (event.key === 'ArrowUp' && shown.length) {
+      event.preventDefault();
+      select((active - 1 + shown.length) % shown.length);
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      const target = shown[active];
+      if (target) window.location.href = target.href;
+    } else if (event.key === 'Escape') {
+      // A search field eats the first Escape to clear itself; close in one press instead.
+      event.preventDefault();
+      dialog?.close();
+    }
+  });
+  dialog?.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>

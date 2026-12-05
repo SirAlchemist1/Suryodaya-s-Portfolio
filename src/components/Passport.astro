@@ -1,0 +1,128 @@
+---
+/**
+ * The passport: a small game for visitors who explore. Each part of the site, and
+ * each demo, gives a stamp in Nepali. Progress stays in this browser only.
+ */
+import { stamps } from '../content/stamps';
+---
+
+<div id="passport" popover class="passport" aria-label="Passport">
+  <div class="passport-head">
+    <p class="passport-title">Passport</p>
+    <p class="passport-count" data-stamp-total></p>
+  </div>
+  <p class="passport-note">Each part of the site, and each demo, gives you a stamp in Nepali. They stay in this browser.</p>
+  <ul class="stamp-grid">
+    {
+      stamps.map((stamp) => (
+        <li class="stamp" data-stamp={stamp.id}>
+          <span lang="ne" class="word">{stamp.word}</span>
+          <span class="meaning">{stamp.meaning}</span>
+          <span class="hint">{stamp.hint}</span>
+        </li>
+      ))
+    }
+  </ul>
+  <button type="button" class="reset" data-stamp-reset>Start over</button>
+</div>
+<p class="visually-hidden" aria-live="polite" data-stamp-live></p>
+<script is:inline type="application/json" id="stamp-data" set:html={JSON.stringify(stamps).replace(/</g, '\\u003c')} />
+
+<style>
+  .passport {
+    position: fixed; inset: auto auto 84px 50%; transform: translateX(-50%);
+    width: min(440px, calc(100vw - 24px)); margin: 0; padding: var(--space-6);
+    border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--fg);
+    box-shadow: var(--shadow);
+  }
+  .passport-head { display: flex; justify-content: space-between; align-items: baseline; }
+  .passport-title { margin: 0; font-size: var(--fs-lg); }
+  .passport-count { margin: 0; color: var(--fg-muted); font-size: var(--fs-small); font-style: italic; }
+  .passport-note { margin: var(--space-2) 0 var(--space-4); color: var(--fg-muted); font-size: var(--fs-small); }
+  .stamp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
+  .stamp {
+    display: grid; gap: 2px; justify-items: center; text-align: center; margin: 0;
+    padding: var(--space-3) var(--space-2); border: 1.5px dashed var(--line); border-radius: 10px; color: var(--fg-muted);
+  }
+  .word { font-family: var(--font-deva); font-size: 1.25rem; line-height: 1.3; opacity: 0.35; }
+  .meaning { font-size: var(--fs-micro); font-style: italic; }
+  .hint { font-size: var(--fs-micro); }
+  .stamp[data-got] { border: 1.5px solid currentColor; color: var(--accent); transform: rotate(-3deg); }
+  .stamp[data-got]:nth-child(even) { transform: rotate(2deg); }
+  .stamp[data-got] .word { opacity: 1; }
+  .stamp[data-got] .hint { display: none; }
+  .reset { margin-top: var(--space-4); border: 0; background: none; color: var(--link); font: inherit; font-size: var(--fs-small); cursor: pointer; text-decoration: underline; padding: 0; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+
+<script>
+  interface Stamp {
+    id: string;
+    word: string;
+    meaning: string;
+    path: string;
+  }
+  const data = document.getElementById('stamp-data');
+  const all: Stamp[] = data ? JSON.parse(data.textContent ?? '[]') : [];
+  const key = 'passport';
+  const load = (): string[] => {
+    try {
+      return JSON.parse(localStorage.getItem(key) ?? '[]');
+    } catch {
+      return [];
+    }
+  };
+  let got = new Set(load());
+
+  const paint = (fresh?: Stamp) => {
+    const count = document.querySelector<HTMLElement>('[data-stamp-count]');
+    const total = document.querySelector<HTMLElement>('[data-stamp-total]');
+    const button = document.querySelector<HTMLElement>('[data-stamp-button]');
+    const tip = document.querySelector<HTMLElement>('[data-stamp-tip]');
+    const live = document.querySelector<HTMLElement>('[data-stamp-live]');
+    const summary = `${got.size} of ${all.length} stamps`;
+    if (count) {
+      count.textContent = String(got.size);
+      count.toggleAttribute('data-empty', got.size === 0);
+      if (fresh) {
+        count.classList.remove('pop');
+        void count.offsetWidth;
+        count.classList.add('pop');
+      }
+    }
+    if (total) total.textContent = summary;
+    if (tip) tip.textContent = `Passport: ${summary}`;
+    button?.setAttribute('aria-label', `Passport: ${summary}`);
+    for (const item of document.querySelectorAll<HTMLElement>('[data-stamp]')) {
+      item.toggleAttribute('data-got', got.has(item.dataset.stamp ?? ''));
+    }
+    if (fresh && live) live.textContent = `Stamp collected: ${fresh.meaning}. ${summary}.`;
+  };
+
+  const collect = (id: string) => {
+    const stamp = all.find((item) => item.id === id);
+    if (!stamp || got.has(id)) return;
+    got.add(id);
+    try {
+      localStorage.setItem(key, JSON.stringify([...got]));
+    } catch {
+      /* storage blocked: stamps last for this page only */
+    }
+    paint(stamp);
+  };
+
+  const path = window.location.pathname.replace(/\/$/, '') || '/';
+  const here = all.find((stamp) => stamp.path && (stamp.path === '/' ? path === '/' : path === stamp.path || path.startsWith(`${stamp.path}/`)));
+  paint();
+  if (here) collect(here.id);
+  document.addEventListener('stamp', (event) => collect((event as CustomEvent<string>).detail));
+  document.querySelector('[data-stamp-reset]')?.addEventListener('click', () => {
+    got = new Set();
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      /* nothing stored */
+    }
+    paint();
+  });
+</script>

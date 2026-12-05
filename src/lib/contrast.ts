@@ -1,4 +1,4 @@
-export type Theme = 'light';
+export type Theme = 'light' | 'dark';
 
 export interface Pair {
   fg: string;
@@ -53,10 +53,13 @@ function ratio(a: string, b: string): number {
 }
 
 export function checkTokens(css: string): { theme: Theme; use: string; ratio: number; pass: boolean }[] {
-  // One light theme: every colour lives in :root.
-  const colors = resolve(block(css, ':root'));
-  return pairs.map((pair) => {
-    const value = ratio(colors[pair.fg], colors[pair.bg]);
-    return { theme: 'light' as const, use: pair.use, ratio: Math.round(value * 100) / 100, pass: value >= pair.min };
+  const light = resolve(block(css, ':root'));
+  const dark = resolve({ ...block(css, ':root'), ...block(css, ":root[data-theme='dark']") });
+  return (['light', 'dark'] as const).flatMap((theme) => {
+    const colors = theme === 'light' ? light : dark;
+    return pairs.map((pair) => {
+      const value = ratio(colors[pair.fg], colors[pair.bg]);
+      return { theme, use: pair.use, ratio: Math.round(value * 100) / 100, pass: value >= pair.min };
+    });
   });
 }

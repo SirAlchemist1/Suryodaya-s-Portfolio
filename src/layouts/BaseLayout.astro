@@ -5,10 +5,13 @@ import '@fontsource/noto-serif-devanagari/devanagari-400.css';
 import '@fontsource/noto-serif-devanagari/devanagari-600.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '../styles/global.css';
+import Dock from '../components/Dock.astro';
+import SearchPalette from '../components/SearchPalette.astro';
+import Passport from '../components/Passport.astro';
+import Stamps from '../components/Stamps.astro';
 import { site } from '../data/site';
 import { person } from '../content/profile';
-import { isActive } from '../data/nav';
-import { cvPdf, hasCv } from '../lib/cv';
+import { hasNotes } from '../lib/notes';
 
 interface Props {
   title?: string;
@@ -21,11 +24,12 @@ const { title, description, noindex = false, wide = false } = Astro.props;
 const fullTitle = title ? site.titleTemplate.replace('%s', title) : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
 const path = Astro.url.pathname;
-const links = [
-  { label: 'Work', href: '/research' },
-  { label: 'Ancoda Labs', href: '/ancoda' },
-  { label: 'Publications', href: '/publications' },
-  { label: 'About', href: '/about' },
+const footerLinks = [
+  { label: 'CV', href: '/cv' },
+  { label: 'Stats', href: '/stats' },
+  ...(hasNotes ? [{ label: 'Notes', href: '/notes' }] : []),
+  { label: 'Talks and policy', href: '/talks' },
+  { label: 'Colophon', href: '/colophon' },
 ];
 const elsewhere = [
   { label: 'GitHub', href: person.links.github },
@@ -39,26 +43,37 @@ const elsewhere = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        let pref = 'system';
+        try {
+          pref = localStorage.getItem('theme') || 'system';
+        } catch {
+          /* storage blocked: follow the system */
+        }
+        const dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        root.dataset.themePref = pref;
+        root.dataset.theme = dark ? 'dark' : 'light';
+      })();
+    </script>
     <title>{fullTitle}</title>
     {description && <meta name="description" content={description} />}
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#F6F5F1" />
+    {hasNotes && <link rel="alternate" type="application/rss+xml" title="Notes" href="/notes/rss.xml" />}
+    <meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#151816" media="(prefers-color-scheme: dark)" />
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
     <div class:list={['page', { wide }]}>
       <header class="site-head">
-        {path === '/' ? <span class="home" aria-hidden="true"></span> : <a class="home" href="/">{person.name}</a>}
-        <nav aria-label="Main">
-          <ul>
-            {links.map((link) => (
-              <li><a href={link.href} aria-current={isActive(link.href, path) ? 'page' : undefined}>{link.label}</a></li>
-            ))}
-            {hasCv && <li><a href={cvPdf}>CV</a></li>}
-          </ul>
-        </nav>
+        {path === '/' || path.startsWith('/cv') ? <span></span> : <a class="home" href="/">{person.name}</a>}
+        <button type="button" class="search-hint" data-open-search>
+          Search <kbd>⌘K</kbd>
+        </button>
       </header>
       <main id="main">
         <slot />
@@ -66,12 +81,14 @@ const elsewhere = [
       <footer class="site-foot">
         <p>{person.name}, {person.location}</p>
         <ul>
+          {footerLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
           {elsewhere.map((link) => <li><a href={link.href} rel="me">{link.label}</a></li>)}
-          <li><a href="/talks">Talks and policy</a></li>
-          <li><a href="/colophon">Colophon</a></li>
         </ul>
       </footer>
     </div>
+    <Dock><Stamps /></Dock>
+    <Passport />
+    <SearchPalette />
   </body>
 </html>
 
@@ -80,24 +97,35 @@ const elsewhere = [
   .page.wide { max-width: 1240px; }
 
   .site-head {
-    display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8);
-    justify-content: space-between; align-items: baseline;
+    display: flex; gap: var(--space-4); justify-content: space-between; align-items: baseline;
     padding: var(--space-8) 0 var(--space-6);
   }
   .home { color: var(--fg); text-decoration: none; font-size: var(--fs-lg); font-weight: 500; letter-spacing: -0.01em; }
-  .site-head ul, .site-foot ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0; padding: 0; list-style: none; }
-  .site-head nav a { color: var(--fg-muted); text-decoration: none; font-size: var(--fs-small); }
-  .site-head nav a:hover, .site-head nav a[aria-current='page'] { color: var(--fg); }
-  .site-head nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.35em; }
+  .search-hint {
+    border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--fg-muted);
+    font: inherit; font-size: var(--fs-small); padding: 4px 12px; cursor: pointer;
+    transition: color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease);
+  }
+  .search-hint:hover { color: var(--fg); border-color: var(--fg-muted); }
+  .search-hint kbd { font: inherit; opacity: 0.7; margin-left: 6px; }
 
   main { padding: var(--space-8) 0 var(--space-24); }
 
   .site-foot {
     display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); justify-content: space-between;
-    padding: var(--space-8) 0 var(--space-12); border-top: 1px solid var(--line);
+    padding: var(--space-8) 0 calc(var(--space-24) + var(--space-8)); border-top: 1px solid var(--line);
     font-size: var(--fs-small); color: var(--fg-muted);
   }
   .site-foot p { margin: 0; }
+  .site-foot ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0; padding: 0; list-style: none; }
   .site-foot a { color: var(--fg-muted); }
   .site-foot a:hover { color: var(--fg); }
+
+  @media (max-width: 640px) {
+    .search-hint { display: none; }
+  }
+  @media print {
+    .site-head, .site-foot, .skip-link { display: none; }
+    main { padding: 0; }
+  }
 </style>

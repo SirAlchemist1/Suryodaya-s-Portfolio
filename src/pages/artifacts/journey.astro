@@ -1,0 +1,23 @@
+---
+import JourneyMap from '../../components/JourneyMap.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="From Kathmandu and back" description="The route so far: Kathmandu, Delhi, College Park, Boston, and home to Kathmandu." wide>
+  <div class="intro">
+    <p class="back"><a href="/artifacts">Artifacts</a></p>
+    <h1>From Kathmandu and back</h1>
+    <p class="lede">
+      The route so far. Open a city on the map, or a stop in the list, to see what I did there.
+    </p>
+  </div>
+  <JourneyMap />
+</BaseLayout>
+
+<style>
+  .intro { max-width: var(--content-max); }
+  .back { margin: 0 0 var(--space-4); font-size: var(--fs-small); }
+  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-4); }
+  .lede { margin: 0 0 var(--space-8); color: var(--fg-muted); }
+  :global(.journey .stops) { max-width: var(--content-max); }
+</style>

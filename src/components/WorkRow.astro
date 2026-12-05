@@ -1,6 +1,7 @@
 ---
 import { mediaById } from '../content/media';
 import type { CatalogItem } from '../lib/catalog';
+import { tagSlug } from '../lib/catalog';
 import { statusMeta } from '../lib/status';
 import StatusChip from './StatusChip.astro';
 
@@ -21,7 +22,7 @@ const line =
 const Tag = item.href ? 'a' : 'div';
 ---
 
-<li class="work-row" data-slug={item.slug} data-groups={groups.join(' ')}>
+<li class="work-row" id={item.slug} data-slug={item.slug} data-groups={groups.join(' ')} data-tags={(item.tags ?? []).map(tagSlug).join(' ')}>
   <Tag class:list={['work-main', { 'has-thumb': thumb }]} href={item.href}>
     <span class="work-text">
       <span class="work-title">
@@ -43,10 +44,27 @@ const Tag = item.href ? 'a' : 'div';
       )
     }
   </Tag>
+  {
+    item.tags && item.tags.length > 0 && (
+      <ul class="tags" aria-label="Topics">
+        {item.tags.map((tag) => (
+          <li><a href={`/research?topic=${tagSlug(tag)}`}>{tag}</a></li>
+        ))}
+      </ul>
+    )
+  }
 </li>
 
 <style>
-  .work-row { border-bottom: 1px solid var(--line); }
+  .work-row { border-bottom: 1px solid var(--line); scroll-margin-top: var(--space-6); }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--space-2); list-style: none; margin: calc(-1 * var(--space-3)) 0 0; padding: 0 0 var(--space-6); }
+  .tags li { margin: 0; }
+  .tags a {
+    display: inline-block; padding: 1px 10px; border: 1px solid var(--line); border-radius: 999px;
+    color: var(--fg-muted); font-size: var(--fs-micro); text-decoration: none;
+    transition: color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease);
+  }
+  .tags a:hover { color: var(--accent); border-color: var(--accent); }
   .work-main {
     display: grid;
     gap: var(--space-4);
@@ -70,7 +88,7 @@ const Tag = item.href ? 'a' : 'div';
     border-radius: 3px; overflow: hidden; background: var(--bg-2);
   }
   .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .thumb.kind-figure { background: #fff; border: 1px solid var(--line); }
+  .thumb.kind-figure { background: var(--mat); border: 1px solid var(--line); }
   .thumb.kind-figure img { object-fit: contain; padding: 4px; }
   .thumb.brand { background: #000; }
   .thumb.brand img { object-fit: contain; padding: var(--space-3); }

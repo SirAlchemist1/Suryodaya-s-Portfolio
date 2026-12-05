@@ -1,7 +1,7 @@
 ---
 import WorkRow from '../../components/WorkRow.astro';
 import type { CatalogItem } from '../../lib/catalog';
-import { productRows, researchPages, ventureRows } from '../../lib/catalog';
+import { productRows, researchPages, tagCounts, tagSlug, ventureRows } from '../../lib/catalog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const productOnly = new Set(['danta-med', 'parichaya-ai', 'ancoda-atlas', 'nepali-ocr', 'drones']);
@@ -16,6 +16,8 @@ const rows: { item: CatalogItem; groups: string[] }[] = [
   ...ventureRows.map((item) => ({ item, groups: ['ventures'] })),
 ];
 
+const topics = tagCounts(rows.map((row) => row.item)).filter((topic) => topic.count > 1);
+
 const filters = [
   { id: 'all', href: '/research', label: 'All' },
   { id: 'research', href: '/research?type=research', label: 'Research' },
@@ -28,9 +30,14 @@ const filters = [
 <BaseLayout title="Work" description="Research papers, products from Ancoda Labs, policy work and earlier ventures.">
   <h1>Work</h1>
   <p class="lede">Research papers, products from Ancoda Labs, policy work, and the ventures that came before them.</p>
-  <nav class="filters" aria-label="Filter work" data-filters>
+  <nav class="filters" aria-label="Filter work by type" data-filters>
     {filters.map((filter) => <a href={filter.href} data-filter={filter.id}>{filter.label}</a>)}
   </nav>
+  <nav class="topics" aria-label="Filter work by topic">
+    <span class="topics-label">Topics</span>
+    {topics.map((topic) => <a href={`/research?topic=${tagSlug(topic.tag)}`} data-topic={tagSlug(topic.tag)}>{topic.tag}</a>)}
+  </nav>
+  <p class="showing" data-showing hidden></p>
   <ol class="plain" data-rows>
     {rows.map((row) => <WorkRow item={row.item} groups={row.groups} />)}
   </ol>
@@ -39,15 +46,34 @@ const filters = [
 <script>
   const params = new URLSearchParams(location.search);
   const type = params.get('type');
+  const topic = params.get('topic');
   const active = type && ['research', 'products', 'policy', 'ventures'].includes(type) ? type : 'all';
   document.querySelectorAll<HTMLAnchorElement>('[data-filter]').forEach((link) => {
-    if (link.dataset.filter === active) link.setAttribute('aria-current', 'page');
+    if (link.dataset.filter === active && !topic) link.setAttribute('aria-current', 'page');
   });
-  if (active !== 'all') {
-    document.querySelectorAll<HTMLElement>('[data-groups]').forEach((row) => {
-      const groups = (row.dataset.groups ?? '').split(' ');
-      row.hidden = !groups.includes(active);
-    });
+  let label = '';
+  document.querySelectorAll<HTMLAnchorElement>('[data-topic]').forEach((link) => {
+    if (link.dataset.topic === topic) {
+      link.setAttribute('aria-current', 'page');
+      label = link.textContent ?? '';
+    }
+  });
+  let count = 0;
+  document.querySelectorAll<HTMLElement>('[data-groups]').forEach((row) => {
+    const groups = (row.dataset.groups ?? '').split(' ');
+    const tags = (row.dataset.tags ?? '').split(' ');
+    const show = (active === 'all' || groups.includes(active)) && (!topic || tags.includes(topic));
+    row.hidden = !show;
+    if (show) count += 1;
+  });
+  const showing = document.querySelector<HTMLElement>('[data-showing]');
+  if (topic && showing) {
+    showing.hidden = false;
+    showing.textContent = `${count} ${count === 1 ? 'piece' : 'pieces'} of work about ${label || topic}. `;
+    const clear = document.createElement('a');
+    clear.href = '/research';
+    clear.textContent = 'Show everything';
+    showing.append(clear);
   }
 </script>
 
@@ -58,4 +84,13 @@ const filters = [
   .filters a { color: var(--fg-muted); text-decoration: none; font-size: var(--fs-small); }
   .filters a:hover { color: var(--fg); }
   .filters a[aria-current='page'] { color: var(--fg); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.35em; }
+  .topics { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); padding: var(--space-4) 0; }
+  .topics-label { color: var(--fg-muted); font-size: var(--fs-small); font-style: italic; margin-right: var(--space-2); }
+  .topics a {
+    padding: 1px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--fg-muted);
+    font-size: var(--fs-micro); text-decoration: none;
+  }
+  .topics a:hover { color: var(--accent); border-color: var(--accent); }
+  .topics a[aria-current='page'] { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+  .showing { margin: 0 0 var(--space-2); color: var(--fg-muted); font-size: var(--fs-small); }
 </style>

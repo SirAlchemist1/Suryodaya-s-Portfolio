@@ -1,4 +1,5 @@
 ---
+import JourneyMap from '../components/JourneyMap.astro';
 import { mediaById } from '../content/media';
 import { awards, education, experience, person, service } from '../content/profile';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -46,6 +47,12 @@ const jobs = [...experience.filter(isCurrent), ...experience.filter((job) => !is
       </p>
     </div>
   </header>
+
+  <section class="block">
+    <h2>The route so far</h2>
+    <JourneyMap full={false} />
+    <p class="map-link"><a href="/artifacts/journey">Open the map with every stop</a></p>
+  </section>
 
   <section class="block">
     <h2>Experience</h2>
@@ -129,6 +136,7 @@ const jobs = [...experience.filter(isCurrent), ...experience.filter((job) => !is
   .notes { margin: var(--space-2) 0 0; padding-left: 1.1em; list-style: disc; font-size: var(--fs-small); color: var(--fg-muted); }
   .notes li + li { margin-top: var(--space-1); }
   .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+  .map-link { margin: var(--space-3) 0 0; font-size: var(--fs-small); }
 
   @media (min-width: 720px) {
     .head { grid-template-columns: 180px minmax(0, 1fr); align-items: start; gap: var(--space-10); }

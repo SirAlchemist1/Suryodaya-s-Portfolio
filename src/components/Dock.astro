@@ -1,0 +1,213 @@
+---
+/**
+ * The floating dock: main navigation, profiles, search and theme.
+ * Icons grow toward the pointer on desktop; on phones the less-used items hide.
+ */
+import Icon, { type IconName } from './Icon.astro';
+import { person } from '../content/profile';
+import { isActive } from '../data/nav';
+
+const path = Astro.url.pathname;
+const pages: { label: string; href: string; icon: IconName; phone?: boolean }[] = [
+  { label: 'Home', href: '/', icon: 'home', phone: false },
+  { label: 'Work', href: '/research', icon: 'work' },
+  { label: 'Ancoda Labs', href: '/ancoda', icon: 'ancoda' },
+  { label: 'Artifacts', href: '/artifacts', icon: 'artifacts' },
+  { label: 'Publications', href: '/publications', icon: 'papers' },
+  { label: 'About', href: '/about', icon: 'about' },
+];
+const profiles: { label: string; href: string; icon: IconName }[] = [
+  { label: 'GitHub', href: person.links.github, icon: 'github' },
+  { label: 'LinkedIn', href: person.links.linkedin, icon: 'profile' },
+  { label: 'ORCID', href: person.links.orcid, icon: 'orcid' },
+];
+const current = (href: string) => (href === '/' ? path === '/' : isActive(href, path));
+---
+
+<nav class="dock" aria-label="Main">
+  <ul class="dock-row" data-dock>
+    {
+      pages.map((page) => (
+        <li class:list={['dock-item', { 'hide-phone': page.phone === false }]}>
+          <a href={page.href} aria-label={page.label} aria-current={current(page.href) ? 'page' : undefined}>
+            <Icon name={page.icon} />
+            <span class="tip" aria-hidden="true">{page.label}</span>
+          </a>
+        </li>
+      ))
+    }
+    <li class="dock-sep hide-phone" aria-hidden="true"></li>
+    {
+      profiles.map((profile) => (
+        <li class="dock-item hide-phone">
+          <a href={profile.href} aria-label={profile.label} rel="me">
+            <Icon name={profile.icon} />
+            <span class="tip" aria-hidden="true">{profile.label}</span>
+          </a>
+        </li>
+      ))
+    }
+    <li class="dock-sep" aria-hidden="true"></li>
+    <li class="dock-item">
+      <button type="button" data-open-search aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K">
+        <Icon name="search" />
+        <span class="tip" aria-hidden="true">Search <kbd>⌘K</kbd></span>
+      </button>
+    </li>
+    <li class="dock-item">
+      <button type="button" data-theme-toggle aria-label="Theme: match system">
+        <span class="theme-icon" data-for="system"><Icon name="system" /></span>
+        <span class="theme-icon" data-for="light"><Icon name="sun" /></span>
+        <span class="theme-icon" data-for="dark"><Icon name="moon" /></span>
+        <span class="tip" aria-hidden="true" data-theme-tip>Theme: system</span>
+      </button>
+    </li>
+    <slot />
+  </ul>
+</nav>
+
+<style>
+  .dock {
+    position: fixed;
+    left: 50%;
+    bottom: max(var(--space-4), env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    z-index: 40;
+  }
+  .dock-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    backdrop-filter: blur(12px) saturate(1.2);
+  }
+  .dock :global(.dock-item) { --s: 1; position: relative; }
+  .dock :global(.dock-item a),
+  .dock :global(.dock-item button) {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: calc(40px * var(--s));
+    height: calc(40px * var(--s));
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--fg-muted);
+    font: inherit;
+    cursor: pointer;
+    text-decoration: none;
+    transition: width var(--dur-1) var(--ease), height var(--dur-1) var(--ease), color var(--dur-2) var(--ease), background var(--dur-2) var(--ease);
+  }
+  .dock :global(.dock-item .icon) { width: calc(18px * var(--s)); height: calc(18px * var(--s)); transition: inherit; }
+  .dock :global(.dock-item a:hover),
+  .dock :global(.dock-item button:hover),
+  .dock :global(.dock-item a:focus-visible),
+  .dock :global(.dock-item button:focus-visible) { color: var(--fg); background: var(--glow); }
+  .dock :global(.dock-item a[aria-current='page']) { color: var(--accent); }
+  .dock :global(.dock-item a[aria-current='page']::after) {
+    content: '';
+    position: absolute;
+    bottom: 3px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  .dock-sep { width: 1px; align-self: stretch; margin: 6px 2px; background: var(--line); }
+
+  .dock :global(.tip) {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translate(-50%, 4px);
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--fg);
+    color: var(--bg);
+    font-size: var(--fs-micro);
+    font-style: normal;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur-2) var(--ease), transform var(--dur-2) var(--ease);
+  }
+  .dock :global(.tip kbd) { font: inherit; opacity: 0.7; margin-left: 4px; }
+  .dock :global(a:hover .tip), .dock :global(button:hover .tip), .dock :global(a:focus-visible .tip), .dock :global(button:focus-visible .tip) { opacity: 1; transform: translate(-50%, 0); }
+
+  .theme-icon { display: none; }
+  :global(:root[data-theme-pref='system']) .theme-icon[data-for='system'],
+  :global(:root[data-theme-pref='light']) .theme-icon[data-for='light'],
+  :global(:root[data-theme-pref='dark']) .theme-icon[data-for='dark'],
+  :global(:root:not([data-theme-pref])) .theme-icon[data-for='system'] { display: grid; }
+
+  @media (max-width: 640px) {
+    .dock :global(.hide-phone) { display: none; }
+  }
+  @media print {
+    .dock { display: none; }
+  }
+</style>
+
+<script>
+  // Theme: system -> light -> dark -> system. The head script applies it before paint.
+  const root = document.documentElement;
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+  const labels: Record<string, string> = { system: 'match system', light: 'light', dark: 'dark' };
+  const read = () => {
+    try {
+      return localStorage.getItem('theme') ?? 'system';
+    } catch {
+      return 'system';
+    }
+  };
+  const apply = (pref: string) => {
+    root.dataset.themePref = pref;
+    root.dataset.theme = pref === 'system' ? (media.matches ? 'dark' : 'light') : pref;
+    for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+      button.setAttribute('aria-label', `Theme: ${labels[pref]}. Change theme`);
+      const tip = button.querySelector('[data-theme-tip]');
+      if (tip) tip.textContent = `Theme: ${labels[pref]}`;
+    }
+  };
+  apply(read());
+  media.addEventListener('change', () => {
+    if (read() === 'system') apply('system');
+  });
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]')) {
+    button.addEventListener('click', () => {
+      const order = ['system', 'light', 'dark'];
+      const next = order[(order.indexOf(read()) + 1) % order.length];
+      try {
+        localStorage.setItem('theme', next);
+      } catch {
+        /* private mode: the choice lasts for this page only */
+      }
+      apply(next);
+    });
+  }
+
+  // Magnification: icons near the pointer grow, like a desktop dock.
+  const row = document.querySelector<HTMLElement>('[data-dock]');
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (row && canHover && !still) {
+    const items = [...row.querySelectorAll<HTMLElement>('.dock-item')];
+    row.addEventListener('pointermove', (event) => {
+      for (const item of items) {
+        const box = item.getBoundingClientRect();
+        const distance = Math.abs(event.clientX - (box.left + box.width / 2));
+        item.style.setProperty('--s', String(1 + 0.4 * Math.max(0, 1 - distance / 120)));
+      }
+    });
+    row.addEventListener('pointerleave', () => {
+      for (const item of items) item.style.setProperty('--s', '1');
+    });
+  }
+</script>

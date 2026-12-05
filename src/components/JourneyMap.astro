@@ -1,0 +1,183 @@
+---
+/**
+ * The route so far, on a dotted map of the land between North America and Nepal.
+ * Places and dates come from profile.ts; the dots are Natural Earth land (public domain).
+ */
+import world from '../content/world-dots.json';
+
+interface Props {
+  /** Show the list of stops under the map (the full version on its own page). */
+  full?: boolean;
+  /** Just the drawing: no buttons, no list, nothing to tab to. For cards and thumbnails. */
+  preview?: boolean;
+}
+const { full = true, preview = false } = Astro.props;
+
+const at = (lon: number, lat: number) => ({ x: (lon - world.lonMin) / world.step, y: (world.latMax - lat) / world.step });
+const places = {
+  kathmandu: { name: 'Kathmandu', ...at(85.32, 27.72) },
+  delhi: { name: 'Delhi', ...at(77.21, 28.61) },
+  collegePark: { name: 'College Park', ...at(-76.94, 38.99) },
+  boston: { name: 'Boston', ...at(-71.06, 42.36) },
+};
+
+const stops = [
+  { place: 'kathmandu', when: 'to 2019', title: 'Kathmandu', text: 'Where I grew up. Head boy at Kendriya Vidyalaya, the Embassy of India school.' },
+  { place: 'delhi', when: '2019 – 2023', title: 'Delhi', text: 'B.Tech in Software Engineering at Delhi Technological University on an ICCR scholarship, and my first paper, on vehicle trajectory prediction.' },
+  { place: 'collegePark', when: 'to Dec 2025', title: 'College Park', text: 'MS in Data Science at the University of Maryland, and tools for multisensory data in the Perception and Robotics Group.' },
+  { place: 'boston', when: '2025 – 2026', title: 'Boston', text: 'Research intern at the Harvard Ophthalmology AI & Robotics Lab, recording egocentric data for VISTA.' },
+  { place: 'kathmandu', when: '2026 –', title: 'Kathmandu, again', text: 'Home. I founded Ancoda Labs, now lead its research lab, and work as a visiting AI policy research fellow at the Policy Research Institute.' },
+] as const;
+
+// Each leg bends north (outbound) or south (return) so the route reads as a loop.
+const legs = stops.slice(1).map((stop, index) => {
+  const from = places[stops[index].place];
+  const to = places[stop.place];
+  const span = Math.hypot(to.x - from.x, to.y - from.y);
+  const bend = (index === stops.length - 2 ? 1 : -1) * Math.min(14, 0.18 * span + 1.5);
+  const mx = (from.x + to.x) / 2;
+  const my = (from.y + to.y) / 2 + bend;
+  return `M${from.x.toFixed(2)} ${from.y.toFixed(2)}Q${mx.toFixed(2)} ${my.toFixed(2)} ${to.x.toFixed(2)} ${to.y.toFixed(2)}`;
+});
+const pins = Object.entries(places).map(([key, place]) => ({
+  key,
+  ...place,
+  numbers: stops.flatMap((stop, index) => (stop.place === key ? [index + 1] : [])),
+}));
+const pad = 2;
+const box = `${-pad} ${-pad} ${world.cols + 2 * pad} ${world.rows + 2 * pad}`;
+---
+
+{preview ? (
+  <svg class="journey-preview" viewBox={box} aria-hidden="true" focusable="false">
+    <path class="land" d={world.path}></path>
+    {legs.map((leg) => <path class="leg" d={leg}></path>)}
+    {pins.map((pin) => <circle class="pin" cx={pin.x} cy={pin.y} r="1.1"></circle>)}
+  </svg>
+) : (
+<figure class:list={['journey', { full }]} data-journey>
+  <div class="map" style={`aspect-ratio: ${world.cols + 2 * pad} / ${world.rows + 2 * pad}`}>
+    <svg viewBox={box} role="img" aria-label="Map of the route: Kathmandu, Delhi, College Park, Boston, and back to Kathmandu">
+      <path class="land" d={world.path}></path>
+      {legs.map((leg, index) => <path class="leg" d={leg} pathLength="1" style={`--i:${index}`}></path>)}
+      {pins.map((pin) => <circle class="pin" cx={pin.x} cy={pin.y} r="0.9"></circle>)}
+    </svg>
+    {
+      pins.map((pin) => (
+        <button
+          type="button"
+          class="stop"
+          style={`left:${((pin.x + pad) / (world.cols + 2 * pad)) * 100}%;top:${((pin.y + pad) / (world.rows + 2 * pad)) * 100}%`}
+          data-stop={pin.numbers[0] - 1}
+          aria-label={`${pin.name}: stop ${pin.numbers.join(' and ')}`}
+        >
+          <span class="stop-label">{pin.name}</span>
+        </button>
+      ))
+    }
+  </div>
+  <ol class="stops" data-stops>
+    {
+      stops.map((stop, index) => (
+        <li data-index={index}>
+          <button type="button" class="stop-row" data-stop={index} aria-expanded="false">
+            <span class="num">{index + 1}</span>
+            <span class="where">{stop.title}</span>
+            <span class="when">{stop.when}</span>
+          </button>
+          <p class="what" hidden>{stop.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <figcaption class="credit">Land outlines: Natural Earth, public domain.</figcaption>
+</figure>
+)}
+
+<style>
+  .journey { margin: 0; }
+  .journey-preview { display: block; width: 100%; height: auto; }
+  .map { position: relative; width: 100%; }
+  .map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .land { fill: none; stroke: var(--fg-muted); stroke-opacity: 0.28; stroke-width: 0.5; stroke-linecap: round; }
+  .leg { fill: none; stroke: var(--accent); stroke-width: 0.35; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  .pin { fill: var(--accent); stroke: var(--bg); stroke-width: 0.3; }
+
+  .stop {
+    position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0;
+    border: 0; border-radius: 50%; background: transparent; cursor: pointer;
+  }
+  .stop:hover, .stop:focus-visible { background: var(--glow); }
+  .stop-label {
+    position: absolute; left: 50%; bottom: calc(100% - 2px); transform: translateX(-50%);
+    padding: 0 6px; border-radius: 4px; background: var(--surface);
+    color: var(--fg); font-size: var(--fs-micro); white-space: nowrap; pointer-events: none;
+  }
+  .stop[data-stop='1'] .stop-label,
+  .stop[data-stop='2'] .stop-label { bottom: auto; top: calc(100% - 2px); }
+
+  .stops { list-style: none; margin: var(--space-6) 0 0; padding: 0; border-top: 1px solid var(--line); }
+  .stops li { margin: 0; max-width: none; border-bottom: 1px solid var(--line); }
+  .stop-row {
+    display: grid; grid-template-columns: 2rem minmax(0, 1fr) auto; gap: var(--space-3); align-items: baseline;
+    width: 100%; padding: var(--space-3) 0; border: 0; background: none; color: var(--fg); font: inherit; text-align: left; cursor: pointer;
+  }
+  .stop-row:hover .where { color: var(--accent); }
+  .num { color: var(--fg-muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
+  .when { color: var(--fg-muted); font-size: var(--fs-small); font-style: italic; }
+  .what { margin: 0 0 var(--space-4) calc(2rem + var(--space-3)); color: var(--fg-muted); font-size: var(--fs-small); }
+  .stops li[data-open] .where { color: var(--accent); }
+  .credit { margin-top: var(--space-3); color: var(--fg-muted); font-size: var(--fs-micro); }
+  .journey:not(.full) .stops, .journey:not(.full) .credit { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .journey[data-ready] .leg { stroke-dashoffset: 1; }
+    .journey[data-drawn] .leg {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 900ms var(--ease);
+      transition-delay: calc(var(--i) * 450ms);
+    }
+  }
+  @media (max-width: 640px) {
+    .stop-label { display: none; }
+  }
+</style>
+
+<script>
+  for (const journey of document.querySelectorAll<HTMLElement>('[data-journey]')) {
+    // Draw the route once it scrolls into view.
+    journey.dataset.ready = '';
+    new IntersectionObserver((entries, observer) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        journey.dataset.drawn = '';
+        observer.disconnect();
+      }
+    }, { threshold: 0.4 }).observe(journey);
+
+    // Open a stop from the map or the list; one open at a time.
+    const open = (index: number) => {
+      for (const item of journey.querySelectorAll<HTMLElement>('[data-index]')) {
+        const on = Number(item.dataset.index) === index;
+        item.toggleAttribute('data-open', on);
+        item.querySelector('.what')?.toggleAttribute('hidden', !on);
+        item.querySelector('.stop-row')?.setAttribute('aria-expanded', String(on));
+      }
+      document.dispatchEvent(new CustomEvent('stamp', { detail: 'journey' }));
+    };
+    for (const button of journey.querySelectorAll<HTMLButtonElement>('[data-stop]')) {
+      button.addEventListener('click', () => {
+        const index = Number(button.dataset.stop);
+        const row = journey.querySelector<HTMLElement>(`[data-index="${index}"]`);
+        const already = row?.hasAttribute('data-open') && button.classList.contains('stop-row');
+        if (already) {
+          row?.removeAttribute('data-open');
+          row?.querySelector('.what')?.setAttribute('hidden', '');
+          button.setAttribute('aria-expanded', 'false');
+        } else {
+          open(index);
+          if (button.classList.contains('stop')) row?.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+      });
+    }
+  }
+</script>

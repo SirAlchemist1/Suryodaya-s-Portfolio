@@ -1,5 +1,5 @@
 /*
- * Paper and ink. One light theme: the site is read like a printed page.
+ * Paper and ink. Light is the page by day; dark is the same page at night.
  * Ancoda's emerald is the only colour, used for links and status marks.
  * scripts/contrast.ts parses this file.
  */
@@ -68,5 +68,37 @@
   --glow: var(--emerald-glow);
   --focus: var(--emerald-ink);
   --grid-dot: transparent;
+  --shadow: 0 1px 2px rgb(28 32 30 / 0.06), 0 8px 24px rgb(28 32 30 / 0.08);
+  --surface: rgb(246 245 241 / 0.86);
+  --mat: #ffffff;
   color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  --paper: #151816;
+  --paper-2: #1e2220;
+  --ink: #e8e6e0;
+  --ink-muted: #a6ada8;
+  --rule: #313733;
+  --emerald-ink: #6fcfa6;
+  --emerald: #6fcfa6;
+  --emerald-glow: rgba(111, 207, 166, 0.1);
+
+  --obsidian: #e8e6e0;
+  --obsidian-2: #1e2220;
+  --line-dark: #313733;
+  --line-light: #313733;
+  --fg-dark: #e8e6e0;
+  --fg-dark-muted: #a6ada8;
+
+  --status-under-review: #e5b25c;
+  --status-in-progress: #8dbdf0;
+  --status-coming-soon: #b3ada8;
+  --status-deployed: #6fcfa6;
+  --chip-ink: #151816;
+
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
+  --surface: rgb(30 34 32 / 0.86);
+  --mat: #f4f3ef;
+  color-scheme: dark;
 }

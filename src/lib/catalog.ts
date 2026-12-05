@@ -40,6 +40,42 @@ export interface CatalogItem {
   devanagari?: string;
   parent?: string;
   bibtex?: string;
+  /** Topic tags; set in topicTags below. */
+  tags?: string[];
+}
+
+/**
+ * Topic tags for filtering and search. These describe what each piece of work is
+ * about; they are a classification, not claims, so they live here and not in profile.ts.
+ */
+export const topicTags: Record<string, string[]> = {
+  vista: ['egocentric AI', 'wearables', 'accessibility', 'multisensory'],
+  'devanagari-tokenizer': ['low-resource NLP', 'Devanagari'],
+  tinyace: ['edge AI', 'low-resource NLP', 'agriculture'],
+  'viopose-tools': ['multisensory', 'motion capture', 'music'],
+  'trajectory-survey': ['forecasting', 'autonomous driving'],
+  'ai-public-service-nepal': ['AI policy'],
+  'danta-med': ['healthcare', 'speech', 'edge AI'],
+  'parichaya-ai': ['computer vision', 'identity verification'],
+  'ancoda-atlas': ['disaster response', 'open source'],
+  'nepali-ocr': ['low-resource NLP', 'Devanagari'],
+  drones: ['robotics'],
+  kaushala: ['edtech'],
+  stockdigit: ['business software'],
+  innspyre: ['business software'],
+  zubbla: ['marketplaces'],
+  'kravings-nepal': ['food'],
+};
+
+/** Every tag in use, most used first. */
+export function tagCounts(items: CatalogItem[]): { tag: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const item of items) for (const tag of item.tags ?? []) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  return [...counts].map(([tag, count]) => ({ tag, count })).sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag));
+}
+
+export function tagSlug(tag: string): string {
+  return tag.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
 const founder = person.roles[0];
@@ -375,11 +411,20 @@ export const routes = [
   ...researchPages.map((item) => item.href),
   '/ancoda',
   ...productPages.map((item) => item.href),
+  '/artifacts',
+  '/artifacts/tokenizer',
+  '/artifacts/journey',
   '/publications',
   '/talks',
   '/about',
   // Lens pages ship once src/content/lenses/<slug>.mdx exists.
   '/for/media-lab',
   '/cv',
+  '/stats',
   '/colophon',
 ].filter((href): href is string => Boolean(href));
+
+// Attach topic tags to every catalog item, wherever it is listed.
+for (const item of [...researchPages, ...productPages, ...productRows, ...ventureRows]) {
+  item.tags ??= topicTags[item.slug];
+}

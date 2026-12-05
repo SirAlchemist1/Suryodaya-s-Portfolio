@@ -27,13 +27,25 @@ Personal research-founder portfolio. Astro (static) + TypeScript strict + Tailwi
 
 The site reads like a printed page. Keep it that way unless Suryodaya asks for a change.
 
-- One light theme. Colours live in `src/styles/tokens.css`: paper `#f6f5f1`, ink `#1c201e`, muted `#5c6460`, rules `#dcd9d0`, Ancoda emerald `#0b6b4f` for links and status marks only. No dark theme, no gradients, no shadows.
-- Type: Newsreader (variable, optical sizes) for everything; Noto Serif Devanagari for Nepali; IBM Plex Mono only for BibTeX.
-- Section headings are small italic text over a hairline. No all-caps labels, no monospace labels, no 01/02/03 numbering, no arrows appended to links.
-- Status is a coloured dot plus italic text (`StatusChip`). Work lists use `WorkRow`: text left, a fixed 16:10 thumbnail right.
+- Two themes in `src/styles/tokens.css`: paper by day (`#f6f5f1` paper, `#1c201e` ink) and the same page at night (`:root[data-theme='dark']`). The dock's theme button cycles system, light and dark. Ancoda emerald is the only colour, for links and status marks. Run `pnpm contrast` after any colour change; it checks both themes.
+- Type: Newsreader (variable, optical sizes) for everything; Noto Serif Devanagari for Nepali; IBM Plex Mono only for BibTeX and code points.
+- Section headings are small italic text over a hairline. No all-caps labels, no monospace labels, no 01/02/03 numbering (except real sequences, like the journey's stops), no arrows appended to links.
+- Status is a coloured dot plus italic text (`StatusChip`). Work lists use `WorkRow`: text left, a fixed 16:10 thumbnail right, topic tags below.
 - Pictures are real: photos and figures from the work in `public/media/`. Logos and wordmarks are marked `brand: true` in `src/content/media.ts` and never stand in for a picture of the work.
 - The home page is two columns on wide screens: the text, and a wall of pictures from the work. On phones the wall becomes a swipeable strip under the intro.
-- Content width is 660px; the home page may use up to 1240px.
+- Content width is 660px; the home, Artifacts and journey pages may use up to 1240px.
+- Avoid Tailwind utility names as component class names (`grid`, `flex`, `hidden`, `block`, `table`…): Tailwind generates those utilities and they override scoped styles.
+
+## Site features and where their content lives
+
+- Dock (`Dock.astro`): main navigation, profiles, search and theme. It is the main navigation on every page.
+- Search (`SearchPalette.astro`, ⌘K or /): indexes pages, work, artifacts and notes from `src/lib/search.ts`.
+- Topic tags: `topicTags` in `src/lib/catalog.ts`. `/research?topic=<slug>` filters by tag.
+- Artifacts: `src/content/artifacts.ts`. To add one, put the file in `public/media/`, register it in `media.ts`, then add an entry. Demos live in `src/pages/artifacts/`.
+- Passport stamps: `src/content/stamps.ts`. A page gives its stamp when visited; demos dispatch `new CustomEvent('stamp', { detail: id })`.
+- Stats (`/stats`): `src/content/stats.ts`. Every number must name the exact text in `profile.ts` that states it; the build fails otherwise.
+- CV (`/cv`) and `/resume.json` are built from `profile.ts`. The CV page prints cleanly to PDF.
+- Notes: MDX files in `src/content/notes/` (copy `_template.mdx`). The Notes page, RSS feed and footer link appear only once a note is published.
 
 ## Git
 
