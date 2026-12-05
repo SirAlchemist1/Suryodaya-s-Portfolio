@@ -8,7 +8,7 @@ import { withBase } from '../data/nav';
 import {
   journeyImpacts,
   journeyPlaces,
-  journeyReachCallout,
+  journeyReachLabel,
   journeyRoute,
 } from '../lib/journey-map';
 
@@ -34,15 +34,16 @@ const gridPct = (x: number, y: number) => ({
   top: ((y + pad) / mapH) * 100,
 });
 
+const textAnchor = (anchor: 'start' | 'end' | 'middle') =>
+  anchor === 'end' ? 'end' : anchor === 'middle' ? 'middle' : 'start';
+
 const impacts = journeyImpacts.map((impact) => {
   const point = at(impact.lon, impact.lat);
-  const layout = journeyReachCallout[impact.id];
-  const callout = { x: point.x + layout.dx, y: point.y + layout.dy };
+  const labelPos = journeyReachLabel[impact.id];
   return {
     ...impact,
     ...point,
-    callout,
-    layout,
+    labelPos,
     href: impact.href ? withBase(impact.href) : undefined,
   };
 });
@@ -109,18 +110,6 @@ const mapLabel =
         ) : null,
       )}
       {legs.map((leg, index) => <path class="leg" d={leg} pathLength="1" style={`--i:${index}`}></path>)}
-      {
-        full &&
-          impacts.map((impact) => (
-            <line
-              class="reach-leader"
-              x1={impact.x}
-              y1={impact.y}
-              x2={impact.callout.x}
-              y2={impact.callout.y}
-            ></line>
-          ))
-      }
       {impacts.map((impact) => (
         <circle
           class:list={['reach-pin', { hub: !impact.ring }]}
@@ -130,24 +119,31 @@ const mapLabel =
         ></circle>
       ))}
       {pins.map((pin) => <circle class="pin" cx={pin.x} cy={pin.y} r="0.9"></circle>)}
+      {
+        full &&
+          impacts.map((impact) => {
+            const { x: lx, y: ly, anchor } = impact.labelPos;
+            const ta = textAnchor(anchor);
+            return (
+              <g class="reach-annotation">
+                <line class="reach-leader" x1={impact.x} y1={impact.y} x2={lx} y2={ly}></line>
+                <a class="reach-link" href={impact.href} tabindex="0">
+                  <title>{impact.label}</title>
+                  <text class="reach-impact" x={lx} y={ly} text-anchor={ta} dominant-baseline="middle">
+                    {impact.reach}
+                  </text>
+                  <text class="reach-name" x={lx} y={ly + 1.25} text-anchor={ta}>
+                    {impact.label}
+                  </text>
+                  <text class="reach-note" x={lx} y={ly + 2.35} text-anchor={ta}>
+                    {impact.detail}
+                  </text>
+                </a>
+              </g>
+            );
+          })
+      }
     </svg>
-  {
-    full &&
-      impacts.map((impact) => {
-        const pos = gridPct(impact.callout.x, impact.callout.y);
-        return (
-          <a
-            class:list={['reach-callout', `anchor-${impact.layout.anchor}`]}
-            style={`left:${pos.left}%;top:${pos.top}%`}
-            href={impact.href}
-          >
-            <span class="reach-callout-title">{impact.label}</span>
-            <span class="reach-callout-scale">{impact.reach}</span>
-            <span class="reach-callout-detail">{impact.detail}</span>
-          </a>
-        );
-      })
-  }
     {
       pins.map((pin) => {
         const pos = gridPct(pin.x, pin.y);
@@ -214,37 +210,32 @@ const mapLabel =
   .reach-leader {
     fill: none;
     stroke: var(--accent);
-    stroke-opacity: 0.35;
-    stroke-width: 0.28;
-    stroke-dasharray: 0.35 0.4;
+    stroke-opacity: 0.32;
+    stroke-width: 0.26;
+    stroke-dasharray: 0.35 0.45;
   }
-
-  .reach-callout {
-    position: absolute;
-    z-index: 2;
-    display: grid;
-    gap: 2px;
-    width: min(12.5rem, 30vw);
-    padding: var(--space-2) var(--space-3);
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    background: var(--surface);
-    color: var(--fg);
-    text-decoration: none;
-    line-height: 1.35;
-    transition: border-color var(--dur-2) var(--ease), color var(--dur-2) var(--ease);
+  .reach-link { cursor: pointer; text-decoration: none; }
+  .reach-impact {
+    fill: var(--accent);
+    font-size: 1.35px;
+    font-style: italic;
+    font-weight: 500;
+    font-family: var(--font-sans);
   }
-  .reach-callout:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+  .reach-name {
+    fill: var(--fg);
+    font-size: 0.95px;
+    font-family: var(--font-sans);
   }
-  .reach-callout:hover .reach-callout-detail { color: var(--fg-muted); }
-  .reach-callout.anchor-start { transform: translate(0, -0.35rem); }
-  .reach-callout.anchor-end { transform: translate(-100%, -0.35rem); }
-  .reach-callout.anchor-middle { transform: translate(-50%, -50%); }
-  .reach-callout-title { font-size: var(--fs-micro); font-weight: 500; color: inherit; }
-  .reach-callout-scale { font-size: var(--fs-micro); font-style: italic; color: var(--accent); }
-  .reach-callout-detail { font-size: 0.68rem; color: var(--fg-muted); }
+  .reach-note {
+    fill: var(--fg-muted);
+    font-size: 0.78px;
+    font-family: var(--font-sans);
+  }
+  .reach-link:hover .reach-name,
+  .reach-link:hover .reach-impact { fill: var(--accent); }
+  .reach-link:focus-visible { outline: none; }
+  .reach-link:focus-visible .reach-impact { fill: var(--accent); }
 
   .stop {
     position: absolute; z-index: 3; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0;
@@ -275,8 +266,9 @@ const mapLabel =
   .journey:not(.full) .stops, .journey:not(.full) .reach-heading, .journey:not(.full) .credit { display: none; }
 
   @media (max-width: 720px) {
-    .reach-callout-detail { display: none; }
-    .reach-callout { width: min(9.5rem, 42vw); padding: var(--space-1) var(--space-2); }
+    .reach-note { display: none; }
+    .reach-impact { font-size: 1.15px; }
+    .reach-name { font-size: 0.85px; }
   }
 
   @media (prefers-reduced-motion: no-preference) {

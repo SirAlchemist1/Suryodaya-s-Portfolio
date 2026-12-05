@@ -25,16 +25,16 @@ export interface JourneyRouteStop {
   text: string;
 }
 
-/** Callout offset from each impact anchor on the map grid (cols × rows). */
-export const journeyReachCallout: Record<
+/** Label placement on the map grid; Nepal stacks on the east margin to avoid overlap. */
+export const journeyReachLabel: Record<
   (typeof journeyImpacts)[number]['id'],
-  { dx: number; dy: number; anchor: 'start' | 'end' | 'middle' }
+  { x: number; y: number; anchor: 'start' | 'end' | 'middle' }
 > = {
-  devanagari: { dx: -13, dy: 11, anchor: 'end' },
-  'nepal-hospitals': { dx: 5.5, dy: -7.5, anchor: 'start' },
-  'nepal-fintech': { dx: -11, dy: 4, anchor: 'end' },
-  'nepal-disaster': { dx: 6, dy: 5.5, anchor: 'start' },
-  vista: { dx: 5, dy: -8, anchor: 'start' },
+  devanagari: { x: 84, y: 36.5, anchor: 'end' },
+  'nepal-hospitals': { x: 136, y: 10.5, anchor: 'end' },
+  'nepal-fintech': { x: 136, y: 20.5, anchor: 'end' },
+  'nepal-disaster': { x: 136, y: 30.5, anchor: 'end' },
+  vista: { x: 21, y: 7, anchor: 'start' },
 };
 
 export const journeyRoute: JourneyRouteStop[] = [
