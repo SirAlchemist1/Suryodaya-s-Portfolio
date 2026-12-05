@@ -1,5 +1,5 @@
 /**
- * Capture DantaPPT slides 08–10 (LIVE DEMO through TEAM; host hash #9–#11) with ICT hidden.
+ * Capture DantaPPT slides 08–10 (LIVE DEMO through TEAM; host hash #9–#11).
  * One-off asset build; run: node scripts/capture-danta-deck-slides.mjs
  */
 import { mkdirSync } from 'node:fs';
@@ -15,7 +15,6 @@ mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
 await page.goto(`${URL}#9`, { waitUntil: 'domcontentloaded', timeout: 120_000 });
-await page.addStyleTag({ content: '.ict{display:none!important}' });
 await page.waitForSelector('.slide.on', { timeout: 120_000 });
 await page.waitForTimeout(2000);
 
