@@ -1,130 +1,99 @@
 import type { JourneyImpact } from '../content/profile';
 
-/** Deterministic 0–1 from index (stable dot layouts at build time). */
-function unit(i: number, salt: number) {
-  const v = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453;
-  return v - Math.floor(v);
-}
+export type ImpactId = JourneyImpact['id'];
 
-export function logDotCount(scale: number, max = 44): number {
+export const impactVizMeta: Record<
+  ImpactId,
+  { chartName: string; unit: string; secondaryUnit?: string }
+> = {
+  devanagari: { chartName: 'Devanagari tokenizer', unit: 'speakers' },
+  'nepal-hospitals': { chartName: 'Danta Med', unit: 'doctors', secondaryUnit: 'hospitals' },
+  'nepal-fintech': { chartName: 'Parichaya AI', unit: 'payment providers' },
+  'nepal-disaster': { chartName: 'Ancoda Atlas (Bhotekoshi)', unit: 'people reached' },
+  vista: { chartName: 'VISTA benchmark', unit: 'recorded sessions' },
+};
+
+const LOG_MIN = Math.log10(2);
+const LOG_MAX = Math.log10(600_000_000);
+
+export function logNorm(scale: number): number {
   const log = Math.log10(Math.max(scale, 2));
-  return Math.min(max, Math.max(3, Math.round(log * 5.2)));
+  return (log - LOG_MIN) / (LOG_MAX - LOG_MIN);
 }
 
-export function reachRingRadius(scale: number): number {
-  const log = Math.log10(Math.max(scale, 2));
-  return 1.8 + (log / 8.85) * 8.2;
+/** Proportional symbol radius (area ∝ value → r ∝ sqrt norm). */
+export function bubbleRadius(scale: number, rMin: number, rMax: number): number {
+  const t = Math.sqrt(logNorm(scale));
+  return rMin + t * (rMax - rMin);
 }
 
-export function dotsInEllipse(cx: number, cy: number, rx: number, ry: number, count: number, salt: number) {
-  const out: { x: number; y: number }[] = [];
-  for (let i = 0; i < count; i++) {
-    const angle = unit(i, salt) * Math.PI * 2;
-    const r = Math.sqrt(unit(i, salt + 1));
-    out.push({ x: cx + rx * r * Math.cos(angle), y: cy + ry * r * Math.sin(angle) });
+export function formatImpactValue(value: number): string {
+  if (value >= 1_000_000) {
+    const m = value / 1_000_000;
+    return m >= 100 ? `${Math.round(m)}M` : `${m.toFixed(m >= 10 ? 0 : 1)}M`;
   }
-  return out;
+  if (value >= 10_000) return `${Math.round(value / 1000)}k`;
+  if (value >= 1000) return `${(value / 1000).toFixed(1).replace(/\.0$/, '')}k`;
+  return String(value);
 }
 
-export function dotsAlongRiver(cx: number, cy: number, count: number, salt: number) {
-  const out: { x: number; y: number }[] = [];
-  for (let i = 0; i < count; i++) {
-    const t = unit(i, salt);
-    const spread = (unit(i, salt + 2) - 0.5) * 2.2;
-    out.push({
-      x: cx - 2.5 + t * 5.5 + spread * 0.35,
-      y: cy - 1.2 + t * 2.4 + spread,
-    });
-  }
-  return out;
+export interface ReachChartRow {
+  id: ImpactId;
+  name: string;
+  unit: string;
+  primary: number;
+  primaryLabel: string;
+  secondary?: number;
+  secondaryLabel?: string;
+  secondaryUnit?: string;
+  barWidth: number;
+  secondaryBarWidth?: number;
+  href?: string;
 }
 
-export function vistaTicks(cx: number, cy: number, radius: number, count: number) {
-  const out: { x1: number; y1: number; x2: number; y2: number }[] = [];
-  for (let i = 0; i < count; i++) {
-    const angle = (i / count) * Math.PI * 2 - Math.PI / 2;
-    const c = Math.cos(angle);
-    const s = Math.sin(angle);
-    out.push({
-      x1: cx + radius * c,
-      y1: cy + radius * 0.62 * s,
-      x2: cx + (radius + 0.55) * c,
-      y2: cy + (radius + 0.55) * 0.62 * s,
-    });
-  }
-  return out;
-}
-
-export type ImpactGlyph =
-  | { kind: 'language'; cx: number; cy: number; rx: number; ry: number; dots: { x: number; y: number }[] }
-  | {
-      kind: 'clinical';
-      cx: number;
-      cy: number;
-      sites: { x: number; y: number }[];
-      dots: { x: number; y: number }[];
-    }
-  | { kind: 'identity'; cx: number; cy: number; nodes: { x: number; y: number }[] }
-  | { kind: 'flood'; cx: number; cy: number; dots: { x: number; y: number }[] }
-  | {
-      kind: 'assistive';
-      cx: number;
-      cy: number;
-      rx: number;
-      ry: number;
-      ticks: { x1: number; y1: number; x2: number; y2: number }[];
-    };
-
-export function impactGlyph(impact: JourneyImpact, x: number, y: number, preview = false): ImpactGlyph {
-  const maxDots = preview ? 14 : undefined;
-  const scale = impact.impactScale;
-  const salt = impact.id.length * 3.17;
-
-  switch (impact.id) {
-    case 'devanagari': {
-      const rx = reachRingRadius(scale);
-      const ry = rx * 0.62;
-      const n = logDotCount(scale, maxDots ?? 48);
-      return { kind: 'language', cx: x, cy: y, rx, ry, dots: dotsInEllipse(x, y, rx * 0.92, ry * 0.92, n, salt) };
-    }
-    case 'nepal-hospitals': {
-      const sites = impact.impactSites ?? 2;
-      const sitePos = Array.from({ length: sites }, (_, i) => ({
-        x: x + (i - (sites - 1) / 2) * 1.6,
-        y: y + (i % 2 === 0 ? -0.7 : 0.6),
-      }));
-      const n = Math.min(maxDots ?? scale, scale);
+export function reachChartRows(impacts: JourneyImpact[], barMaxWidth: number): ReachChartRow[] {
+  return [...impacts]
+    .sort((a, b) => b.impactScale - a.impactScale)
+    .map((impact) => {
+      const meta = impactVizMeta[impact.id];
+      const primary = impact.impactScale;
+      const secondary =
+        impact.impactSites != null && impact.impactSites !== primary && meta.secondaryUnit
+          ? impact.impactSites
+          : undefined;
       return {
-        kind: 'clinical',
-        cx: x,
-        cy: y,
-        sites: sitePos,
-        dots: dotsInEllipse(x, y, 2.1, 1.5, n, salt + 1),
+        id: impact.id,
+        name: meta.chartName,
+        unit: meta.unit,
+        primary,
+        primaryLabel: formatImpactValue(primary),
+        secondary,
+        secondaryLabel: secondary ? formatImpactValue(secondary) : undefined,
+        secondaryUnit: meta.secondaryUnit,
+        barWidth: logNorm(primary) * barMaxWidth,
+        secondaryBarWidth: secondary ? logNorm(secondary) * barMaxWidth : undefined,
       };
-    }
-    case 'nepal-fintech': {
-      const n = impact.impactSites ?? scale;
-      return {
-        kind: 'identity',
-        cx: x,
-        cy: y,
-        nodes: Array.from({ length: n }, (_, i) => ({
-          x: x + (i - (n - 1) / 2) * 2.2,
-          y: y + (i === 0 ? -0.5 : 0.55),
-        })),
-      };
-    }
-    case 'nepal-disaster': {
-      const n = logDotCount(scale, maxDots ?? 38);
-      return { kind: 'flood', cx: x, cy: y, dots: dotsAlongRiver(x, y, n, salt) };
-    }
-    case 'vista': {
-      const rx = reachRingRadius(scale);
-      const ry = rx * 0.62;
-      const tickN = Math.min(maxDots ?? 36, Math.max(12, Math.round(scale / 40)));
-      return { kind: 'assistive', cx: x, cy: y, rx, ry, ticks: vistaTicks(x, y, rx, tickN) };
-    }
-    default:
-      return { kind: 'flood', cx: x, cy: y, dots: [{ x, y }] };
-  }
+    });
+}
+
+export const legendSamples = [
+  { value: 2, label: '2' },
+  { value: 17_000, label: '17k' },
+  { value: 600_000_000, label: '600M' },
+] as const;
+
+export interface MapBubble {
+  cx: number;
+  cy: number;
+  r: number;
+  id: ImpactId;
+}
+
+export function mapBubble(impact: JourneyImpact, x: number, y: number, rMin: number, rMax: number): MapBubble {
+  return {
+    cx: x,
+    cy: y,
+    r: bubbleRadius(impact.impactScale, rMin, rMax),
+    id: impact.id,
+  };
 }

@@ -1,0 +1,137 @@
+---
+import type { ReachChartRow } from '../lib/journey-impact-viz';
+import { formatImpactValue, legendSamples, logNorm } from '../lib/journey-impact-viz';
+
+interface Props {
+  rows: (ReachChartRow & { href?: string })[];
+}
+const { rows } = Astro.props;
+
+const width = 420;
+const height = 46 + rows.length * 24;
+const margin = { top: 20, right: 8, left: 118 };
+const innerW = width - margin.left - margin.right;
+const rowH = 24;
+const barH = 11;
+const ticks = [2, 100, 10_000, 1_000_000, 100_000_000] as const;
+---
+
+<figure class="reach-chart" aria-labelledby="reach-chart-title">
+  <p id="reach-chart-title" class="chart-title">Reach compared (logarithmic scale)</p>
+  <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Horizontal bar chart of work reach on a logarithmic scale">
+    <g transform={`translate(${margin.left}, ${margin.top - 6})`}>
+      {
+        ticks.map((tick) => {
+          const x = logNorm(tick) * innerW;
+          return (
+            <g transform={`translate(${x}, 0)`}>
+              <line class="tick-mark" y1={0} y2={rows.length * rowH + 6}></line>
+              <text class="tick-label" y={-4} text-anchor="middle">
+                {formatImpactValue(tick)}
+              </text>
+            </g>
+          );
+        })
+      }
+    </g>
+    {
+      rows.map((row, index) => {
+        const y = margin.top + index * rowH;
+        const labelY = row.secondaryBarWidth != null ? barH + 4 : barH + 2;
+        return (
+          <g class="row">
+            {
+              row.href ? (
+                <a href={row.href}>
+                  <text class="row-label" x={margin.left - 6} y={y + labelY} text-anchor="end">
+                    {row.name}
+                  </text>
+                </a>
+              ) : (
+                <text class="row-label" x={margin.left - 6} y={y + labelY} text-anchor="end">
+                  {row.name}
+                </text>
+              )
+            }
+            {row.secondaryBarWidth != null && row.secondary != null && (
+              <rect
+                class="bar secondary"
+                x={margin.left}
+                y={y + 1}
+                width={row.secondaryBarWidth}
+                height={(barH - 2) / 2}
+                rx="0.5"
+              ></rect>
+            )}
+            <rect
+              class="bar primary"
+              x={margin.left}
+              y={y + (row.secondaryBarWidth != null ? barH / 2 : 1)}
+              width={row.barWidth}
+              height={row.secondaryBarWidth != null ? (barH - 2) / 2 : barH - 2}
+              rx="0.5"
+            ></rect>
+            <text
+              class="value"
+              x={margin.left + innerW + 4}
+              y={y + labelY}
+              text-anchor="start"
+            >
+              {row.secondary != null && row.secondaryUnit
+                ? `${row.primaryLabel} ${row.unit} · ${row.secondaryLabel} ${row.secondaryUnit}`
+                : `${row.primaryLabel} ${row.unit}`}
+            </text>
+          </g>
+        );
+      })
+    }
+  </svg>
+  <div class="bubble-legend" aria-hidden="true">
+    <span class="legend-caption">Map circle size uses the same scale</span>
+    <ul>
+      {
+        legendSamples.map((sample) => (
+          <li>
+            <span class="sample" style={`--r:${4 + Math.sqrt(logNorm(sample.value)) * 10}px`}></span>
+            {sample.label}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</figure>
+
+<style>
+  .reach-chart { margin: var(--space-6) 0 0; max-width: var(--content-max); }
+  .chart-title {
+    margin: 0 0 var(--space-2);
+    font-size: var(--fs-micro);
+    font-style: italic;
+    color: var(--fg-muted);
+  }
+  .reach-chart svg { display: block; width: 100%; max-width: 30rem; height: auto; }
+  :global(.tick-mark) { stroke: var(--line); stroke-width: 0.5; }
+  :global(.tick-label) { fill: var(--fg-muted); font-size: 6px; font-family: var(--font-sans); }
+  :global(.row-label) { fill: var(--fg); font-size: 7px; font-family: var(--font-sans); }
+  :global(.reach-chart a) { cursor: pointer; }
+  :global(.reach-chart a:hover .row-label) { fill: var(--accent); }
+  :global(.bar.primary) { fill: var(--accent); fill-opacity: 0.72; }
+  :global(.bar.secondary) { fill: var(--accent); fill-opacity: 0.35; }
+  :global(.value) { fill: var(--fg-muted); font-size: 5.5px; font-family: var(--font-sans); }
+
+  .bubble-legend {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6);
+    margin-top: var(--space-3); font-size: var(--fs-micro); color: var(--fg-muted);
+  }
+  .legend-caption { font-style: italic; }
+  .bubble-legend ul { display: flex; gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
+  .bubble-legend li { display: flex; align-items: center; gap: var(--space-2); }
+  .sample {
+    display: inline-block;
+    width: calc(var(--r) * 2);
+    height: calc(var(--r) * 2);
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+  }
+</style>

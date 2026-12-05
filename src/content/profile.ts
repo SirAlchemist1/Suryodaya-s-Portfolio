@@ -183,7 +183,7 @@ export type JourneyImpact = {
   detail: string;
   lon: number;
   lat: number;
-  /** Primary count for map glyphs (speakers, doctors, people, sessions, etc.). */
+  /** Primary count for reach viz (speakers, doctors, people, sessions, etc.). */
   impactScale: number;
   /** Secondary count when the map draws sites (hospitals, providers). */
   impactSites?: number;

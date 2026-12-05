@@ -1,0 +1,28 @@
+---
+import type { MapBubble } from '../lib/journey-impact-viz';
+
+interface Props {
+  bubble: MapBubble;
+  label: string;
+  reach: string;
+  href?: string;
+  link?: boolean;
+}
+const { bubble, label, reach, href, link = false } = Astro.props;
+const title = `${label}. ${reach}`;
+---
+
+{
+  link && href ? (
+    <a class="reach-bubble" href={href} tabindex="0" data-impact={bubble.id}>
+      <title>{title}</title>
+      <circle class="reach-fill" cx={bubble.cx} cy={bubble.cy} r={bubble.r}></circle>
+      <circle class="reach-edge" cx={bubble.cx} cy={bubble.cy} r={bubble.r}></circle>
+    </a>
+  ) : (
+    <g class="reach-bubble" aria-hidden="true" data-impact={bubble.id}>
+      <circle class="reach-fill" cx={bubble.cx} cy={bubble.cy} r={bubble.r}></circle>
+      <circle class="reach-edge" cx={bubble.cx} cy={bubble.cy} r={bubble.r}></circle>
+    </g>
+  )
+}

@@ -5,9 +5,12 @@
  */
 import world from '../content/world-dots.json';
 import { withBase } from '../data/nav';
-import { impactGlyph } from '../lib/journey-impact-viz';
+import { mapBubble, reachChartRows } from '../lib/journey-impact-viz';
 import { journeyImpacts, journeyPlaces, journeyRoute } from '../lib/journey-map';
-import JourneyImpactGlyph from './JourneyImpactGlyph.astro';
+import JourneyImpactBubble from './JourneyImpactBubble.astro';
+import JourneyReachChart from './JourneyReachChart.astro';
+
+const CHART_BAR_MAX = 290;
 
 interface Props {
   /** Show route stops, impact list, and credits (the full journey page). */
@@ -33,16 +36,19 @@ const gridPct = (x: number, y: number) => ({
 
 const impacts = journeyImpacts.map((impact) => {
   const point = at(impact.lon, impact.lat);
-  const glyphPreview = impactGlyph(impact, point.x, point.y, true);
-  const glyphFull = impactGlyph(impact, point.x, point.y, false);
   return {
     ...impact,
     ...point,
-    glyphPreview,
-    glyphFull,
+    bubblePreview: mapBubble(impact, point.x, point.y, 0.4, 2.6),
+    bubbleFull: mapBubble(impact, point.x, point.y, 0.55, 6.2),
     href: impact.href ? withBase(impact.href) : undefined,
   };
 });
+
+const reachChart = reachChartRows(journeyImpacts, CHART_BAR_MAX).map((row) => ({
+  ...row,
+  href: impacts.find((impact) => impact.id === row.id)?.href,
+}));
 
 // Each leg bends north (outbound) or south (return) so the route reads as a loop.
 const legs = stops.slice(1).map((stop, index) => {
@@ -61,18 +67,14 @@ const pins = Object.entries(places).map(([key, place]) => ({
 }));
 const box = `${-pad} ${-pad} ${world.cols + 2 * pad} ${world.rows + 2 * pad}`;
 const mapLabel =
-  'Map of places lived and worked. Dashed halos, dot fields, and markers show how far each line of work reaches; open a region for details.';
+  'Map of places lived and worked. Circle size shows reach on a logarithmic scale; compare magnitudes in the chart below.';
 ---
 
 {preview ? (
   <svg class="journey-preview" viewBox={box} aria-hidden="true" focusable="false">
     <path class="land" d={world.path}></path>
     {impacts.map((impact) => (
-      <JourneyImpactGlyph
-        glyph={impact.glyphPreview}
-        label={impact.label}
-        reach={impact.reach}
-      />
+      <JourneyImpactBubble bubble={impact.bubblePreview} label={impact.label} reach={impact.reach} />
     ))}
     {legs.map((leg) => <path class="leg" d={leg}></path>)}
     {pins.map((pin) => <circle class="pin" cx={pin.x} cy={pin.y} r="1.1"></circle>)}
@@ -90,8 +92,8 @@ const mapLabel =
       {
         full &&
           impacts.map((impact) => (
-            <JourneyImpactGlyph
-              glyph={impact.glyphFull}
+            <JourneyImpactBubble
+              bubble={impact.bubbleFull}
               label={impact.label}
               reach={impact.reach}
               href={impact.href}
@@ -119,6 +121,7 @@ const mapLabel =
       })
     }
   </div>
+  {full && <JourneyReachChart rows={reachChart} />}
   <ol class="stops" data-stops>
     {
       stops.map((stop, index) => (
@@ -134,8 +137,8 @@ const mapLabel =
     }
   </ol>
   <figcaption class="credit">
-    Solid line: where I have lived and worked. Wider halos, denser dots, paired markers, and river scatter show
-    reach at a glance—each region links to the work behind it. Land outlines: Natural Earth, public domain.
+    Solid line: where I have lived and worked. Circle area is log-scaled to people, speakers, sessions, or sites
+    served; the bar chart uses the same scale. Land outlines: Natural Earth, public domain.
   </figcaption>
 </figure>
 )}
@@ -156,35 +159,11 @@ const mapLabel =
   .land { fill: none; stroke: var(--fg-muted); stroke-opacity: 0.28; stroke-width: 0.5; stroke-linecap: round; }
   .leg { fill: none; stroke: var(--accent); stroke-width: 0.35; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
   .pin { fill: var(--accent); stroke: var(--bg); stroke-width: 0.3; }
-  .reach-ring {
-    fill: none;
-    stroke: var(--accent);
-    stroke-opacity: 0.2;
-    stroke-width: 0.35;
-    stroke-dasharray: 0.55 0.45;
-  }
-  :global(.reach-glyph) { cursor: pointer; text-decoration: none; }
-  :global(.reach-glyph:focus-visible) { outline: none; }
-  :global(.reach-glyph:hover .reach-ring) { stroke-opacity: 0.42; }
-  :global(.reach-glyph:hover .reach-dot),
-  :global(.reach-glyph:hover .reach-person) { fill-opacity: 0.95; }
-  :global(.reach-dot) { fill: var(--accent); fill-opacity: 0.55; }
-  :global(.reach-dot.soft) { fill-opacity: 0.45; }
-  :global(.reach-person) { fill: var(--accent); fill-opacity: 0.7; }
-  :global(.reach-site) { fill: none; stroke: var(--accent); stroke-width: 0.32; stroke-opacity: 0.75; }
-  :global(.reach-node) { fill: var(--bg); stroke: var(--accent); stroke-width: 0.35; }
-  :global(.reach-link-line) {
-    stroke: var(--accent);
-    stroke-opacity: 0.45;
-    stroke-width: 0.28;
-    stroke-dasharray: 0.4 0.35;
-  }
-  :global(.reach-tick) {
-    stroke: var(--accent);
-    stroke-opacity: 0.55;
-    stroke-width: 0.28;
-    stroke-linecap: round;
-  }
+  :global(.reach-bubble) { cursor: pointer; text-decoration: none; }
+  :global(.reach-fill) { fill: var(--accent); fill-opacity: 0.2; }
+  :global(.reach-edge) { fill: none; stroke: var(--accent); stroke-opacity: 0.55; stroke-width: 0.3; }
+  :global(.reach-bubble:hover .reach-fill) { fill-opacity: 0.32; }
+  :global(.reach-bubble:hover .reach-edge) { stroke-opacity: 0.85; }
 
   .stop {
     position: absolute; z-index: 3; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0;
@@ -212,7 +191,10 @@ const mapLabel =
   .stops li[data-open] .where { color: var(--accent); }
 
   .credit { margin-top: var(--space-3); color: var(--fg-muted); font-size: var(--fs-micro); line-height: 1.45; max-width: 62ch; }
-  .journey:not(.full) .stops, .journey:not(.full) .reach-heading, .journey:not(.full) .credit { display: none; }
+  .journey:not(.full) .stops,
+  .journey:not(.full) .reach-heading,
+  .journey:not(.full) .credit,
+  .journey:not(.full) :global(.reach-chart) { display: none; }
 
   @media (prefers-reduced-motion: no-preference) {
     .journey[data-ready] .leg { stroke-dashoffset: 1; }
