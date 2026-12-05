@@ -166,7 +166,7 @@ const tokenizer: CatalogItem = {
     { label: 'Code', href: text(tokenPub.code, 'tokenizer code') },
     { label: 'Hugging Face', href: text(tokenPub.huggingface, 'tokenizer model') },
   ],
-  frames: [{ id: 'tokenizer-fig' }, { id: 'tokenizer-card' }],
+  frames: [{ id: 'tokenizer-teaser' }, { id: 'tokenizer-fig' }, { id: 'tokenizer-card' }],
   bibtex: toBibtex(tokenPub),
 };
 

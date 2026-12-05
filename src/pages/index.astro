@@ -25,6 +25,7 @@ const work = [
 const wall = [
   { id: 'headshot', href: '/about', label: 'About me' },
   { id: 'vista-teaser', href: '/research/vista', label: 'VISTA: task categories montage' },
+  { id: 'tokenizer-teaser', href: '/research/devanagari-tokenizer', label: 'Ancoda Devanagari tokenizer' },
   { id: 'vista-aria', href: '/research/vista', label: 'VISTA: what the glasses record' },
   { id: 'danta-promo', href: '/ancoda/danta-med', label: 'Danta Med' },
   { id: 'viopose-rig', href: '/research/viopose-tools', label: 'VioPose sync tools' },
@@ -77,8 +78,19 @@ const wall = [
                   {item.status && <StatusChip status={item.status} label={item.statusLabel} />}
                 </div>
                 {thumb && (
-                  <a class:list={['work-thumb', `kind-${thumb.kind}`]} href={item.href} tabindex="-1" aria-hidden="true">
-                    <img src={thumb.src} alt="" loading="lazy" decoding="async" style={thumb.position ? `object-position:${thumb.position}` : undefined} />
+                  <a class:list={['work-thumb', `kind-${thumb.kind}`, { video: thumb.videoSrc }]} href={item.href} tabindex="-1" aria-hidden="true">
+                    {
+                      thumb.videoSrc ? (
+                        <>
+                          <video class="thumb-motion" muted loop playsinline autoplay preload="metadata" poster={thumb.src} aria-hidden="true">
+                            <source src={thumb.videoSrc} type="video/mp4" />
+                          </video>
+                          <img class="thumb-still" src={thumb.src} alt="" aria-hidden="true" />
+                        </>
+                      ) : (
+                        <img src={thumb.src} alt="" loading="lazy" decoding="async" style={thumb.position ? `object-position:${thumb.position}` : undefined} />
+                      )
+                    }
                   </a>
                 )}
               </li>
@@ -199,7 +211,12 @@ const wall = [
     display: block; align-self: start; margin-top: 0.3em; aspect-ratio: 16 / 10;
     border-radius: 3px; overflow: hidden; background: var(--bg-2);
   }
-  .work-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .work-thumb :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .work-thumb.video .thumb-still { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .work-thumb.video .thumb-motion { display: none; }
+    .work-thumb.video .thumb-still { display: block; object-fit: cover; }
+  }
   .work-thumb.kind-figure { background: var(--mat); border: 1px solid var(--line); }
   .work-thumb.kind-figure img { object-fit: contain; padding: 2px; }
   .work-thumb.brand { background: #000; }

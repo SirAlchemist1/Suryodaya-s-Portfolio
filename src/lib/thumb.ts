@@ -5,10 +5,26 @@ export interface WorkThumb {
   src: string;
   kind: MediaKind;
   position?: string;
+  videoSrc?: string;
 }
 
-/** Linked-page preview first, then the first real (non-brand) picture registered for the work. */
+const previewVideoSlots: Record<string, string> = {
+  'devanagari-tokenizer': 'tokenizer-teaser',
+};
+
+/** Linked-page preview first; looped video when the product page publishes one; else the first real figure. */
 export function thumbForItem(item: Pick<CatalogItem, 'slug' | 'frames'>): WorkThumb | undefined {
+  const videoId = previewVideoSlots[item.slug];
+  if (videoId) {
+    const clip = mediaById(videoId);
+    if (clip.src) {
+      return {
+        src: clip.poster ?? clip.src,
+        kind: 'video',
+        videoSrc: clip.src,
+      };
+    }
+  }
   const preview = previewFor(item.slug);
   if (preview) return { src: preview.src, kind: preview.kind };
   for (const frame of item.frames) {

@@ -38,8 +38,19 @@ const Tag = item.href ? 'a' : 'div';
     </span>
     {
       thumb && (
-        <span class:list={['thumb', `kind-${thumb.kind}`]}>
-          <img src={thumb.src} alt="" loading="lazy" decoding="async" style={thumb.position ? `object-position:${thumb.position}` : undefined} />
+        <span class:list={['thumb', `kind-${thumb.kind}`, { video: thumb.videoSrc }]}>
+          {
+            thumb.videoSrc ? (
+              <>
+                <video class="thumb-motion" muted loop playsinline autoplay preload="metadata" poster={thumb.src} aria-hidden="true">
+                  <source src={thumb.videoSrc} type="video/mp4" />
+                </video>
+                <img class="thumb-still" src={thumb.src} alt="" aria-hidden="true" />
+              </>
+            ) : (
+              <img src={thumb.src} alt="" loading="lazy" decoding="async" style={thumb.position ? `object-position:${thumb.position}` : undefined} />
+            )
+          }
         </span>
       )
     }
@@ -88,7 +99,12 @@ const Tag = item.href ? 'a' : 'div';
     display: block; width: 100%; aspect-ratio: 16 / 10; margin-top: 0.2em;
     border-radius: 3px; overflow: hidden; background: var(--bg-2);
   }
-  .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .thumb :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .thumb.video .thumb-still { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .thumb.video .thumb-motion { display: none; }
+    .thumb.video .thumb-still { display: block; object-fit: cover; }
+  }
   .thumb.kind-figure { background: var(--mat); border: 1px solid var(--line); }
   .thumb.kind-figure img { object-fit: contain; padding: 4px; }
   .thumb.brand { background: #000; }

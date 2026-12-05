@@ -14,7 +14,9 @@ export const person = {
     github: "https://github.com/SirAlchemist1",
     orcid: "https://orcid.org/0009-0000-2961-440X",
     ancodaGithub: "https://github.com/ancoda-labs",
-    email: null as string | null, // EMAIL_TBD — never invent
+    email: "shahisuryodaya@gmail.com",
+    phone: "(+977) 9808109687",
+    ancoda: "https://ancodalabs.com",
   },
   roles: [
     { title: "Founder & Executive Chairman", org: "Ancoda Labs", note: "Leads the research arm, A4 Research Lab. Stepped down as CEO in Sep 2026.", start: "2026-02" },
@@ -148,14 +150,27 @@ export const talkPosts = [
 ];
 
 export const awards = [
-  { title: "ICCR Scholarship", org: "Government of India", year: "2019" },
+  { title: "Nominee, Best Product — ICT Award 2026, Nepal", org: "Danta Med", year: "2026" },
+  { title: "National nominee (Nepal), World Summit Awards 2026, Health & Well-Being", org: "Danta Med", year: "2026" },
+  { title: "Perplexity AI Campus Partner", org: "University of Maryland", year: "2025" },
+  { title: "ICCR Scholar", org: "Government of India", year: "2019",
+    note: "One of about 600 ICCR scholarships awarded worldwide each year, all disciplines and degree levels combined." },
   { title: "Rank 1, Science Olympiad (Gold Medalist)", org: "TechFest, IIT Bombay", year: "2018" },
   { title: "Karate silver medal for Nepal", org: "SKIF India–Nepal", year: "2015" },
   { title: "Shotokan Karate Sho-Dan (black belt)", org: null, year: null },
 ];
 
 export const service = [
-  { title: "Reviewer", venue: "MM4SG Workshop, ACM TheWebConf 2026 (OpenReview)" }, // CONFIRM_WITH_SURYODAYA before deploy
+  { title: "Reviewer", venue: "CVPR 2027" },
+  { title: "Reviewer", venue: "MM4SG Workshop, ACM TheWebConf 2026 (OpenReview)" },
+];
+
+/** From the CV; kept in profile.ts as the only source of facts. */
+export const skills = [
+  { label: "Programming", items: ["Python", "SQL", "Rust"] },
+  { label: "Machine learning", items: ["PyTorch", "Hugging Face Transformers", "Vision-language models", "LoRA", "Efficient language models"] },
+  { label: "Research", items: ["Multimodal learning", "Computer vision", "Egocentric vision", "3D pose estimation", "Tokenization", "NLP evaluation", "Spatiotemporal modeling"] },
+  { label: "Tools and infrastructure", items: ["Git", "Docker", "AWS", "OpenCV", "Meta Project Aria", "Label Studio", "lm-evaluation-harness"] },
 ];
 
 export const personal = {

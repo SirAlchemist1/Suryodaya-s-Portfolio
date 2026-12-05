@@ -4,7 +4,8 @@
  * browser; a hand-made PDF in public/cv/ is linked too, once one exists.
  */
 import StatusChip from '../components/StatusChip.astro';
-import { awards, education, experience, person, service, talks } from '../content/profile';
+import { orgLogos } from '../data/logos';
+import { awards, education, experience, person, personal, service, skills, talks } from '../content/profile';
 import { papers } from '../lib/catalog';
 import { cvPdf, hasCv } from '../lib/cv';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -34,14 +35,27 @@ const jobs = [
     notes: job.bullets,
   })),
 ];
+
 const sections = [
   { id: 'experience', label: 'Experience' },
   { id: 'education', label: 'Education' },
   { id: 'publications', label: 'Publications' },
-  { id: 'awards', label: 'Awards and service' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'awards', label: 'Honors and service' },
+  { id: 'extracurricular', label: 'Outside work' },
   { id: 'talks', label: 'Talks' },
 ];
+
 const hostedTalks = talks.filter((talk) => talk.host);
+const extracurricular = [
+  personal.school,
+  personal.childhood,
+  personal.music,
+  personal.running,
+  personal.esports,
+  personal.ritual,
+  ...personal.interests,
+];
 ---
 
 <BaseLayout title="CV" description={`CV of ${person.name}: experience, education, publications and awards.`}>
@@ -50,9 +64,12 @@ const hostedTalks = talks.filter((talk) => talk.host);
     <p class="lede">{person.oneLiner}</p>
     <p class="contact">
       <span>{person.location}</span>
-      <a href={person.links.github}>github.com/SirAlchemist1</a>
+      {person.links.email && <a href={`mailto:${person.links.email}`}>{person.links.email}</a>}
+      {'phone' in person.links && person.links.phone && <a href={`tel:${person.links.phone.replace(/\D/g, '')}`}>{person.links.phone}</a>}
+      <a href={person.links.github}>GitHub</a>
       <a href={person.links.linkedin}>LinkedIn</a>
       <a href={person.links.orcid}>ORCID</a>
+      {'ancoda' in person.links && <a href={person.links.ancoda}>Ancoda Labs</a>}
     </p>
     <div class="cv-actions">
       <button type="button" class="print" data-print>Print or save as PDF</button>
@@ -73,7 +90,10 @@ const hostedTalks = talks.filter((talk) => talk.host);
           <span class="when">{job.when}</span>
           <div class="what">
             <p class="title">{job.role}</p>
-            <p class="org">{job.org}</p>
+            <p class:list={['org', { 'has-logo': orgLogos[job.org] }]}>
+              {orgLogos[job.org] && <img class="org-logo" src={orgLogos[job.org]} alt="" width="72" height="20" />}
+              <span>{job.org}</span>
+            </p>
             <ul class="notes">{job.notes.map((note) => <li>{note}</li>)}</ul>
           </div>
         </li>
@@ -99,26 +119,46 @@ const hostedTalks = talks.filter((talk) => talk.host);
 
   <section id="publications" class="cv-section">
     <h2>Publications</h2>
-    <ol class="timeline">
+    <ol class="timeline pubs">
       {papers.map((paper) => (
         <li>
           <span class="when">{paper.when ?? paper.year ?? ''}</span>
           <div class="what">
             <p class="title"><a href={paper.href}>{paper.title}</a></p>
             {paper.authors && <p class="org">{paper.authors.join(', ')}</p>}
+            {paper.summary && <p class="summary">{paper.summary}</p>}
             <p class="org status-line">
               {paper.status && <StatusChip status={paper.status} label={paper.statusLabel} />}
               {paper.venue && paper.status === 'published' && <span>{paper.venue}</span>}
               {paper.role?.includes('author') && <span>{paper.role}</span>}
             </p>
+            {paper.links.length > 0 && (
+              <p class="links">
+                {paper.links.map((link) => (
+                  <a href={link.href}>{link.label}</a>
+                ))}
+              </p>
+            )}
           </div>
         </li>
       ))}
     </ol>
   </section>
 
+  <section id="skills" class="cv-section">
+    <h2>Technical skills</h2>
+    <dl class="skills">
+      {skills.map((group) => (
+        <p>
+          <dt>{group.label}</dt>
+          <dd>{group.items.join(', ')}</dd>
+        </p>
+      ))}
+    </dl>
+  </section>
+
   <section id="awards" class="cv-section">
-    <h2>Awards and service</h2>
+    <h2>Honors and service</h2>
     <ol class="timeline">
       {awards.map((award) => (
         <li>
@@ -126,6 +166,7 @@ const hostedTalks = talks.filter((talk) => talk.host);
           <div class="what">
             <p class="title">{award.title}</p>
             {award.org && <p class="org">{award.org}</p>}
+            {'note' in award && award.note && <p class="org">{award.note}</p>}
           </div>
         </li>
       ))}
@@ -141,8 +182,15 @@ const hostedTalks = talks.filter((talk) => talk.host);
     </ol>
   </section>
 
+  <section id="extracurricular" class="cv-section">
+    <h2>Outside work</h2>
+    <ul class="plain-list">
+      {extracurricular.map((line) => <li>{line}</li>)}
+    </ul>
+  </section>
+
   <section id="talks" class="cv-section">
-    <h2>Talks</h2>
+    <h2>Invited talks</h2>
     <ol class="timeline">
       {hostedTalks.map((talk) => (
         <li>
@@ -150,6 +198,11 @@ const hostedTalks = talks.filter((talk) => talk.host);
           <div class="what">
             <p class="title">{talk.title}</p>
             <p class="org">{talk.host}</p>
+            {'url' in talk && talk.url && (
+              <p class="links">
+                <a href={talk.url}>Read</a>
+              </p>
+            )}
           </div>
         </li>
       ))}
@@ -159,8 +212,8 @@ const hostedTalks = talks.filter((talk) => talk.host);
 
 <style>
   h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-3); }
-  .lede { margin: 0 0 var(--space-3); }
-  .contact { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); margin: 0 0 var(--space-6); color: var(--fg-muted); font-size: var(--fs-small); }
+  .lede { margin: 0 0 var(--space-3); max-width: 60ch; line-height: 1.5; }
+  .contact { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin: 0 0 var(--space-6); color: var(--fg-muted); font-size: var(--fs-small); }
   .cv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); font-size: var(--fs-small); }
   .print {
     padding: 6px 16px; border: 1px solid var(--fg); border-radius: 999px; background: var(--fg); color: var(--bg);
@@ -169,27 +222,42 @@ const hostedTalks = talks.filter((talk) => talk.host);
   .print:hover { background: var(--accent); border-color: var(--accent); }
 
   .tabs {
-    position: sticky; top: 0; z-index: 5; display: flex; gap: var(--space-6); overflow-x: auto;
+    position: sticky; top: 0; z-index: 5; display: flex; gap: var(--space-5); overflow-x: auto;
     margin: var(--space-12) 0 0; padding: var(--space-3) 0; background: var(--bg); border-bottom: 1px solid var(--line);
     scrollbar-width: none;
   }
-  .tabs a { flex: none; color: var(--fg-muted); text-decoration: none; font-size: var(--fs-small); }
+  .tabs a { flex: none; color: var(--fg-muted); text-decoration: none; font-size: var(--fs-small); font-style: italic; }
   .tabs a:hover, .tabs a[aria-current='true'] { color: var(--fg); }
   .tabs a[aria-current='true'] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.35em; }
 
   .cv-section { padding-top: var(--space-12); scroll-margin-top: var(--space-12); }
-  .cv-section h2 { font-size: var(--fs-xl); margin: 0 0 var(--space-6); }
+  .cv-section h2 {
+    font-size: var(--fs-small); font-style: italic; font-weight: 400; color: var(--fg-muted);
+    margin: 0 0 var(--space-6); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line);
+  }
   .timeline { list-style: none; margin: 0; padding: 0; }
   .timeline > li { display: grid; grid-template-columns: 1fr; gap: var(--space-1); padding: 0 0 var(--space-6); margin: 0; max-width: none; }
   .when { color: var(--fg-muted); font-size: var(--fs-small); font-style: italic; font-variant-numeric: tabular-nums; }
   .what { position: relative; }
-  .title { margin: 0; }
+  .title { margin: 0; font-size: var(--fs-lg); line-height: 1.35; }
   .title a { color: var(--fg); text-decoration-color: var(--line); }
   .title a:hover { color: var(--accent); }
   .org { margin: var(--space-1) 0 0; color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.5; }
+  .org.has-logo { display: flex; align-items: center; gap: var(--space-2); }
+  .org-logo { display: block; width: auto; height: 18px; max-width: 5.5rem; object-fit: contain; object-position: left center; flex: none; }
+  .summary { margin: var(--space-2) 0 0; font-size: var(--fs-small); line-height: 1.55; max-width: 62ch; }
   .status-line { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); align-items: center; font-style: italic; }
-  .notes { margin: var(--space-2) 0 0; padding-left: 1.1em; list-style: disc; font-size: var(--fs-small); color: var(--fg-muted); }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-2) 0 0; font-size: var(--fs-small); }
+  .notes { margin: var(--space-2) 0 0; padding-left: 1.1em; list-style: disc; font-size: var(--fs-small); color: var(--fg-muted); max-width: 62ch; line-height: 1.55; }
   .notes li { margin: var(--space-1) 0 0; }
+
+  .skills { margin: 0; }
+  .skills p { display: grid; gap: var(--space-1); margin: 0 0 var(--space-4); max-width: 62ch; }
+  .skills dt { margin: 0; font-size: var(--fs-small); font-style: italic; color: var(--fg-muted); }
+  .skills dd { margin: 0; font-size: var(--fs-small); line-height: 1.55; }
+
+  .plain-list { margin: 0; padding-left: 1.1em; max-width: 62ch; font-size: var(--fs-small); line-height: 1.55; color: var(--fg-muted); }
+  .plain-list li + li { margin-top: var(--space-2); }
 
   @media (min-width: 720px) {
     .timeline > li { grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-8); }
@@ -209,14 +277,14 @@ const hostedTalks = talks.filter((talk) => talk.host);
     .timeline > li { grid-template-columns: 7.5rem minmax(0, 1fr); gap: 12pt; padding-bottom: 6pt; break-inside: avoid; }
     .what { border-left: 0; padding-left: 0; }
     .what::before { display: none; }
-    .when, .org, .notes, .contact { color: #333; }
+    .when, .org, .notes, .contact, .summary, .plain-list { color: #333; }
     a { color: #000; text-decoration: none; }
+    .org-logo { filter: grayscale(1); }
   }
 </style>
 
 <script>
   document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
-  // Underline the tab of the section in view.
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.tabs a')];
   const observer = new IntersectionObserver(
     (entries) => {
