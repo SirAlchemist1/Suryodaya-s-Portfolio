@@ -9,6 +9,7 @@ import Dock from '../components/Dock.astro';
 import SearchPalette from '../components/SearchPalette.astro';
 import Passport from '../components/Passport.astro';
 import Stamps from '../components/Stamps.astro';
+import { stripBase } from '../data/nav';
 import { site } from '../data/site';
 import { person } from '../content/profile';
 import { hasNotes } from '../lib/notes';
@@ -23,7 +24,7 @@ interface Props {
 const { title, description, noindex = false, wide = false } = Astro.props;
 const fullTitle = title ? site.titleTemplate.replace('%s', title) : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
-const path = Astro.url.pathname;
+const path = stripBase(Astro.url.pathname);
 const footerLinks = [
   { label: 'CV', href: '/cv' },
   { label: 'Stats', href: '/stats' },

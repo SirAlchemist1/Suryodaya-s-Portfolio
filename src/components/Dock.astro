@@ -5,9 +5,9 @@
  */
 import Icon, { type IconName } from './Icon.astro';
 import { person } from '../content/profile';
-import { isActive } from '../data/nav';
+import { isActive, stripBase } from '../data/nav';
 
-const path = Astro.url.pathname;
+const path = stripBase(Astro.url.pathname);
 const pages: { label: string; href: string; icon: IconName; phone?: boolean }[] = [
   { label: 'Home', href: '/', icon: 'home', phone: false },
   { label: 'Work', href: '/research', icon: 'work' },
@@ -21,7 +21,7 @@ const profiles: { label: string; href: string; icon: IconName }[] = [
   { label: 'LinkedIn', href: person.links.linkedin, icon: 'profile' },
   { label: 'ORCID', href: person.links.orcid, icon: 'orcid' },
 ];
-const current = (href: string) => (href === '/' ? path === '/' : isActive(href, path));
+const current = (href: string) => isActive(href, path);
 ---
 
 <nav class="dock" aria-label="Main">

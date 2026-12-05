@@ -75,6 +75,8 @@ import { searchIndex } from '../lib/search';
 </style>
 
 <script>
+  import { withBase } from '../data/nav';
+
   interface Entry {
     title: string;
     kind: string;
@@ -119,7 +121,7 @@ import { searchIndex } from '../lib/search';
         const item = document.createElement('li');
         item.setAttribute('role', 'none');
         const link = document.createElement('a');
-        link.href = entry.href;
+        link.href = withBase(entry.href);
         link.id = `palette-option-${index}`;
         link.setAttribute('role', 'option');
         link.setAttribute('aria-selected', String(index === active));
@@ -177,7 +179,7 @@ import { searchIndex } from '../lib/search';
     } else if (event.key === 'Enter') {
       event.preventDefault();
       const target = shown[active];
-      if (target) window.location.href = target.href;
+      if (target) window.location.href = withBase(target.href);
     } else if (event.key === 'Escape') {
       // A search field eats the first Escape to clear itself; close in one press instead.
       event.preventDefault();

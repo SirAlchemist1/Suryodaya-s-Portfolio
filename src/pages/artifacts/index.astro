@@ -157,6 +157,8 @@ const zoomable = cards.filter((card) => card.picture?.src);
 </style>
 
 <script>
+  import { withBase } from '../../data/nav';
+
   // Filter by kind.
   const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-kind]')];
   for (const button of buttons) {
@@ -189,11 +191,11 @@ const zoomable = cards.filter((card) => card.picture?.src);
     if (!box || !img || !title || !caption || !link || !shots.length) return;
     at = (index + shots.length) % shots.length;
     const shot = shots[at];
-    img.src = shot.src;
+    img.src = shot.src ? withBase(shot.src) : '';
     img.alt = shot.alt;
     title.textContent = shot.title;
     caption.textContent = shot.caption;
-    link.href = shot.href;
+    link.href = shot.href ? withBase(shot.href) : '';
     link.textContent = shot.action;
     if (!box.open) box.showModal();
   };

@@ -11,7 +11,8 @@ const escape = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export const GET: APIRoute = ({ site: base }) => {
-  const root = (base ?? new URL(site.url)).toString().replace(/\/$/, '');
+  const origin = (base ?? new URL(site.url)).toString().replace(/\/$/, '');
+  const root = `${origin}${import.meta.env.BASE_URL.replace(/\/$/, '')}`;
   const items = notes
     .map(
       (note) => `    <item>
