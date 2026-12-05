@@ -1,7 +1,7 @@
 ---
 import LogoSlot from '../../components/LogoSlot.astro';
 import WorkRow from '../../components/WorkRow.astro';
-import { mediaById } from '../../content/media';
+import { mediaById, shareImageFor } from '../../content/media';
 import { ancoda, person } from '../../content/profile';
 import { productRows } from '../../lib/catalog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -11,7 +11,7 @@ const role = person.roles[0];
 const card = mediaById('ancoda-card');
 ---
 
-<BaseLayout title="Ancoda Labs" description={ancoda.descriptor}>
+<BaseLayout title="Ancoda Labs" description={ancoda.descriptor} {...shareImageFor('ancoda')}>
   <header class="head">
     <h1>Ancoda Labs</h1>
     <p class="lede">

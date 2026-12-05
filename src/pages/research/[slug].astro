@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
 import EntryLayout from '../../components/EntryLayout.astro';
+import { shareImageFor } from '../../content/media';
 import { findPage, neighbors, researchPages } from '../../lib/catalog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
@@ -17,7 +18,7 @@ const Content = hasNarrative && entry ? (await render(entry)).Content : undefine
 const adjacent = neighbors(researchPages, slug);
 ---
 
-<BaseLayout title={item.title} description={item.summary ?? item.oneLine}>
+<BaseLayout title={item.title} description={item.summary ?? item.oneLine} {...shareImageFor(slug)}>
   <EntryLayout item={item} prev={adjacent.prev} next={adjacent.next} showNarrative={hasNarrative}>
     {Content && <Content slot="narrative" />}
   </EntryLayout>

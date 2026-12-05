@@ -1,7 +1,7 @@
 ---
 import JourneyMap from '../components/JourneyMap.astro';
 import { mediaById } from '../content/media';
-import { awards, education, experience, person, service } from '../content/profile';
+import { ancoda, awards, education, experience, person, service } from '../content/profile';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const portrait = mediaById('headshot');
@@ -18,7 +18,17 @@ const piOf = (item: object) => ('pi' in item && typeof item.pi === 'string' ? it
 
 // Current roles first, then the rest in the order the profile lists them (newest first).
 const isCurrent = (job: object) => 'end' in job && job.end === 'present';
-const jobs = [...experience.filter(isCurrent), ...experience.filter((job) => !isCurrent(job))];
+const founder = person.roles[0];
+const founderJob = {
+  role: founder.title,
+  org: founder.org,
+  start: ancoda.started,
+  end: 'present',
+  bullets: [founder.note],
+};
+const jobs = [founderJob, ...experience.filter(isCurrent), ...experience.filter((job) => !isCurrent(job))];
+/** Official files only. Universities, Mass Eye and Ear, PRI and Nepal's public bodies stay as text. */
+const logos: Record<string, string> = { 'Ancoda Labs': '/logos/ancoda-icon.png' };
 ---
 
 <BaseLayout title="About" description={person.oneLiner}>
@@ -62,7 +72,10 @@ const jobs = [...experience.filter(isCurrent), ...experience.filter((job) => !is
           <span class="when">{datesOf(job)}</span>
           <div>
             <p class="what">{job.role}</p>
-            <p class="where">{job.org}{piOf(job) && `, with ${piOf(job)}`}</p>
+            <p class:list={['where', { 'has-logo': logos[job.org] }]}>
+              {logos[job.org] && <img class="org-logo" src={logos[job.org]} alt="" width="20" height="20" />}
+              <span>{job.org}{piOf(job) && `, with ${piOf(job)}`}</span>
+            </p>
             <ul class="notes">{job.bullets.map((bullet) => <li>{bullet}</li>)}</ul>
           </div>
         </li>
@@ -133,6 +146,8 @@ const jobs = [...experience.filter(isCurrent), ...experience.filter((job) => !is
   .when { color: var(--fg-muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
   .what { margin: 0; }
   .where { margin: var(--space-1) 0 0; color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.5; }
+  .where.has-logo { display: flex; align-items: center; gap: var(--space-2); }
+  .org-logo { flex: none; width: 20px; height: 20px; object-fit: contain; }
   .notes { margin: var(--space-2) 0 0; padding-left: 1.1em; list-style: disc; font-size: var(--fs-small); color: var(--fg-muted); }
   .notes li + li { margin-top: var(--space-1); }
   .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }

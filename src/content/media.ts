@@ -48,6 +48,22 @@ export const media: MediaDef[] = [
   { id: 'talk-nrb', kind: 'image', aspect: '3/2', label: 'NRB workshop', alt: 'Nepal Rastra Bank workshop', path: '/public/media/talks/nrb-workshop.jpg' },
 ];
 
+/** Link-preview crops in public/media/share/, made from the pictures above. Pages without one use the headshot. */
+const shareImages: Record<string, { src: string; alt: string }> = {
+  vista: { src: '/media/share/vista.jpg', alt: 'A hand holding Meta Project Aria research glasses over a laptop' },
+  'danta-med': { src: '/media/share/danta-med.jpg', alt: 'Danta Med app on a phone next to an illustrated doctor' },
+  'parichaya-ai': { src: '/media/share/parichaya-ai.jpg', alt: 'A green voxel portrait, the visual identity of Parichaya AI' },
+  'ancoda-atlas': { src: '/media/share/ancoda-atlas.jpg', alt: 'Ancoda Atlas wordmark on black' },
+  'trajectory-survey': { src: '/media/share/trajectory-survey.jpg', alt: 'Street scene with predicted paths for vehicles and pedestrians' },
+  'viopose-tools': { src: '/media/share/viopose-tools.jpg', alt: 'Pose-estimation results compared around a violinist' },
+  ancoda: { src: '/media/share/ancoda.jpg', alt: 'Ancoda Labs wordmark with the line The future, encoded' },
+};
+
+export function shareImageFor(slug: string): { image?: string; imageAlt?: string } {
+  const found = shareImages[slug];
+  return found ? { image: found.src, imageAlt: found.alt } : {};
+}
+
 export function mediaById(id: string): MediaDef {
   const found = media.find((slot) => slot.id === id);
   if (!found) throw new Error(`Unknown media slot: ${id}`);

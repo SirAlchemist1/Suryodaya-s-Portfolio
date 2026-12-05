@@ -83,8 +83,9 @@ const Tag = item.href ? 'a' : 'div';
   a.work-main .work-title { transition: color var(--dur-2) var(--ease); }
   a.work-main:hover .work-title { color: var(--accent); }
 
+  .work-main.has-thumb { grid-template-columns: minmax(0, 1fr) 104px; align-items: start; }
   .thumb {
-    display: block; width: 100%; max-width: 320px; aspect-ratio: 16 / 10;
+    display: block; width: 100%; aspect-ratio: 16 / 10; margin-top: 0.2em;
     border-radius: 3px; overflow: hidden; background: var(--bg-2);
   }
   .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -94,7 +95,6 @@ const Tag = item.href ? 'a' : 'div';
   .thumb.brand img { object-fit: contain; padding: var(--space-3); }
 
   @media (min-width: 720px) {
-    .work-main.has-thumb { grid-template-columns: minmax(0, 1fr) 176px; gap: var(--space-8); align-items: start; }
-    .thumb { max-width: none; }
+    .work-main.has-thumb { grid-template-columns: minmax(0, 1fr) 176px; gap: var(--space-8); }
   }
 </style>
