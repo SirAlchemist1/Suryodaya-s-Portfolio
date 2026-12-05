@@ -1,52 +1,75 @@
 ---
 import LogoSlot from '../../components/LogoSlot.astro';
 import WorkRow from '../../components/WorkRow.astro';
+import { mediaById } from '../../content/media';
 import { ancoda, person } from '../../content/profile';
 import { productRows } from '../../lib/catalog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const origin = ancoda.nameOrigin.split('आँकडा');
 const role = person.roles[0];
+const card = mediaById('ancoda-card');
 ---
 
 <BaseLayout title="Ancoda Labs" description={ancoda.descriptor}>
-  <p class="meta">{ancoda.descriptor}</p>
-  <h1>{ancoda.legalName}</h1>
-  <p class="tagline">{ancoda.tagline}</p>
-  <p>{origin[0]}<span lang="ne">आँकडा</span>{origin[1]}</p>
-  <blockquote>{ancoda.mission}</blockquote>
-  <p>{ancoda.founderLine}</p>
+  <header class="head">
+    <h1>Ancoda Labs</h1>
+    <p class="lede">
+      {ancoda.descriptor}, based in Kathmandu. {origin[0]}<span lang="ne">आँकडा</span>{origin[1]}
+    </p>
+    {card.src && <img class="card" src={card.src} alt={card.alt} width="1200" height="630" />}
+  </header>
+
+  <blockquote class="mission">
+    <p>{ancoda.mission}</p>
+  </blockquote>
+  <p class="founder-line">{ancoda.founderLine}</p>
 
   <section class="block">
-    <h2>Role</h2>
+    <h2>My role</h2>
     <p>{role.title}. {role.note}</p>
-    <p>{ancoda.researchArm}</p>
+  </section>
+
+  <section class="block">
+    <h2>What we've built</h2>
+    <ol class="plain">
+      {productRows.map((item) => <WorkRow item={item} />)}
+    </ol>
   </section>
 
   <section class="block">
     <h2>Team</h2>
-    <ul class="plain">
-      {ancoda.team.map((member) => <li>{member.name} — {member.role}</li>)}
+    <dl class="team">
+      {ancoda.team.map((member) => (
+        <div><dt>{member.name}</dt><dd>{member.role}</dd></div>
+      ))}
+    </dl>
+  </section>
+
+  <section class="block">
+    <h2>Programs and partners</h2>
+    <ul class="plain facts">
+      <li><LogoSlot org={ancoda.programs[0]} /></li>
+      <li>{ancoda.partners[0]}</li>
+      <li>{ancoda.legalName}, incorporated {ancoda.incorporated}</li>
+      <li><a href={ancoda.url}>{ancoda.url.replace('https://', '')}</a></li>
     </ul>
-  </section>
-
-  <section class="block">
-    <h2>Program</h2>
-    <p><LogoSlot org={ancoda.programs[0]} /></p>
-    <p>{ancoda.partners[0]}</p>
-    <p><a href={ancoda.url}>{ancoda.url.replace('https://', '')}</a></p>
-  </section>
-
-  <section class="block">
-    <h2>Products</h2>
-    <ol class="plain">
-      {productRows.map((item) => <WorkRow item={item} />)}
-    </ol>
   </section>
 </BaseLayout>
 
 <style>
   h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-3); }
-  .tagline { font-family: var(--font-display); font-size: var(--fs-xl); }
-  blockquote { margin: var(--space-6) 0; padding-left: var(--space-4); border-left: 1px solid var(--line); }
+  .lede { font-size: var(--fs-lg); line-height: 1.45; color: var(--fg-muted); margin: 0 0 var(--space-8); }
+  .card { display: block; width: 100%; height: auto; border-radius: 3px; }
+  .mission { margin: var(--space-12) 0 var(--space-4); padding: 0; border: 0; }
+  .mission p {
+    font-size: clamp(1.35rem, 3vw, 1.7rem); line-height: 1.4; letter-spacing: -0.01em;
+    margin: 0; text-wrap: pretty;
+  }
+  .founder-line { color: var(--fg-muted); font-style: italic; margin: 0 0 var(--space-12); }
+  .team { display: grid; gap: var(--space-2); margin: 0; }
+  .team div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--line); }
+  .team dt { margin: 0; }
+  .team dd { margin: 0; color: var(--fg-muted); }
+  .facts li + li { margin-top: var(--space-2); }
 </style>

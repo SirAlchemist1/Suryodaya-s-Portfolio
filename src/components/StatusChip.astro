@@ -18,23 +18,27 @@ const meta = statusMeta[status];
   .status-chip {
     display: inline-flex;
     align-items: center;
+    gap: 0.45em;
     justify-self: start;
     width: fit-content;
-    padding: 1px var(--space-2);
-    border-radius: 2px;
-    font-family: var(--font-mono);
-    font-size: var(--fs-micro);
-    line-height: 1.5;
+    font-style: italic;
+    font-size: var(--fs-small);
+    line-height: 1.4;
     white-space: nowrap;
-    color: var(--chip-ink);
+    color: var(--tone, var(--fg-muted));
   }
-  .tone-deployed { background: var(--status-deployed); }
-  .tone-under-review { background: var(--status-under-review); }
-  .tone-in-progress { background: var(--status-in-progress); }
-  .tone-coming-soon { background: var(--status-coming-soon); }
-  .tone-neutral {
-    background: transparent;
-    color: var(--fg-muted);
-    box-shadow: inset 0 0 0 1px var(--line);
+  .status-chip::before {
+    content: '';
+    width: 0.5em;
+    height: 0.5em;
+    border-radius: 50%;
+    background: currentColor;
+    flex: none;
   }
+  .tone-deployed { --tone: var(--status-deployed); }
+  .tone-under-review { --tone: var(--status-under-review); }
+  .tone-in-progress { --tone: var(--status-in-progress); }
+  .tone-coming-soon { --tone: var(--status-coming-soon); }
+  .tone-neutral { --tone: var(--fg-muted); }
+  .tone-neutral::before { background: transparent; box-shadow: inset 0 0 0 1px currentColor; }
 </style>

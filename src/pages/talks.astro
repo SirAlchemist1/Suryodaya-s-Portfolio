@@ -11,28 +11,29 @@ const dev = import.meta.env.DEV;
 const listed = talks.filter((talk) => talk.host || dev);
 ---
 
-<BaseLayout title="Talks and policy">
+<BaseLayout title="Talks and policy" description="Talks, workshops and AI policy work in Nepal.">
   <h1>Talks and policy</h1>
   {
     fellowship && (
       <section class="block">
-        <h2>{fellowship.role}</h2>
-        <p>{fellowship.org}</p>
-        {'start' in fellowship && fellowship.start && <p class="meta">{fellowship.start} – {fellowship.end}</p>}
-        <ul>{fellowship.bullets.map((bullet) => <li>{bullet}</li>)}</ul>
+        <h2>Policy</h2>
+        <p class="what">{fellowship.role}</p>
+        <p class="where">
+          {fellowship.org}
+          {'start' in fellowship && fellowship.start && `, ${fellowship.start} – ${fellowship.end}`}
+        </p>
+        <ul class="notes">{fellowship.bullets.map((bullet) => <li>{bullet}</li>)}</ul>
       </section>
     )
   }
   <section class="block">
     <h2>Talks</h2>
-    <ol class="plain talks">
+    <ol class="talks">
       {
         listed.map((talk) => (
           <li>
-            <p class="title">{talk.title}</p>
-            {(talk.host || talk.date) && (
-              <p class="meta">{[talk.host, talk.date].filter(Boolean).join(' · ')}</p>
-            )}
+            <p class="what">{talk.title}</p>
+            {(talk.host || talk.date) && <p class="where">{[talk.host, talk.date].filter(Boolean).join(', ')}</p>}
             {!talk.host && <TodoChip note="talk host" />}
           </li>
         ))
@@ -43,9 +44,13 @@ const listed = talks.filter((talk) => talk.host || dev);
 </BaseLayout>
 
 <style>
-  h1 { font-size: var(--fs-3xl); margin: 0; }
-  .talks { display: grid; }
+  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-8); }
+  .what { margin: 0; font-size: var(--fs-lg); }
+  .where { margin: var(--space-1) 0 0; color: var(--fg-muted); font-size: var(--fs-small); }
+  .notes { margin: var(--space-3) 0 0; padding-left: 1.1em; list-style: disc; }
+  .notes li + li { margin-top: var(--space-1); }
+  .talks { list-style: none; margin: 0; padding: 0; }
   .talks li { padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
-  .title { margin: 0; font-size: var(--fs-lg); }
-  .talks .meta { margin: var(--space-1) 0 0; }
+  .talks li:first-child { padding-top: 0; }
+  .talks li:last-child { border-bottom: 0; }
 </style>

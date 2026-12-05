@@ -17,7 +17,9 @@ const dev = import.meta.env.DEV;
       </>
     ) : dev ? (
       <p class="cv-slot meta">CV: drop file at /public/cv/Suryodaya_Shahi_CV.pdf</p>
-    ) : null
+    ) : (
+      <p>The PDF is on its way. Until then, <a href="/about">About</a> lists my experience, education and awards, and <a href="/publications">Publications</a> lists every paper.</p>
+    )
   }
 </BaseLayout>
 

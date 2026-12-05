@@ -23,6 +23,18 @@ Personal research-founder portfolio. Astro (static) + TypeScript strict + Tailwi
 - Missing facts use `TodoChip` (dev only). Missing media uses `MediaSlot` with no invented image.
 - Do not draw, trace, or generate logos. Institutions stay as text.
 
+## Design (paper and ink)
+
+The site reads like a printed page. Keep it that way unless Suryodaya asks for a change.
+
+- One light theme. Colours live in `src/styles/tokens.css`: paper `#f6f5f1`, ink `#1c201e`, muted `#5c6460`, rules `#dcd9d0`, Ancoda emerald `#0b6b4f` for links and status marks only. No dark theme, no gradients, no shadows.
+- Type: Newsreader (variable, optical sizes) for everything; Noto Serif Devanagari for Nepali; IBM Plex Mono only for BibTeX.
+- Section headings are small italic text over a hairline. No all-caps labels, no monospace labels, no 01/02/03 numbering, no arrows appended to links.
+- Status is a coloured dot plus italic text (`StatusChip`). Work lists use `WorkRow`: text left, a fixed 16:10 thumbnail right.
+- Pictures are real: photos and figures from the work in `public/media/`. Logos and wordmarks are marked `brand: true` in `src/content/media.ts` and never stand in for a picture of the work.
+- The home page is two columns on wide screens: the text, and a wall of pictures from the work. On phones the wall becomes a swipeable strip under the intro.
+- Content width is 660px; the home page may use up to 1240px.
+
 ## Git
 
 Commits are authored by SirAlchemist1. No "Co-authored-by" or "Generated with" trailers.

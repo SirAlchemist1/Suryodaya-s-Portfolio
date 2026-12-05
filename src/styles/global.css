@@ -9,11 +9,11 @@
   --color-fg-muted: var(--fg-muted);
   --color-accent: var(--accent);
   --color-link: var(--link);
-  --font-display: 'Instrument Serif', 'Noto Serif Devanagari', Georgia, serif;
-  --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Devanagari', system-ui, sans-serif;
+  --font-display: 'Newsreader Variable', 'Noto Serif Devanagari', Georgia, serif;
+  --font-sans: 'Newsreader Variable', 'Noto Serif Devanagari', Georgia, serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
-  --font-deva: 'IBM Plex Sans Devanagari', 'IBM Plex Sans', sans-serif;
-  --font-deva-display: 'Noto Serif Devanagari', 'Instrument Serif', serif;
+  --font-deva: 'Noto Serif Devanagari', 'Newsreader Variable', serif;
+  --font-deva-display: 'Noto Serif Devanagari', 'Newsreader Variable', serif;
 }
 
 @layer base {
@@ -22,7 +22,9 @@
     color: var(--fg);
     font-family: var(--font-sans);
     font-size: 100%;
+    font-optical-sizing: auto;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   body {
@@ -36,7 +38,8 @@
     font-family: var(--font-display);
     font-weight: 400;
     line-height: var(--lh-display);
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
   }
 
   p,
@@ -44,10 +47,25 @@
     max-width: var(--measure);
   }
 
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Default rhythm for running text; zero specificity so any component rule wins. */
+  main :where(p, ul, ol, blockquote) {
+    margin-top: 0;
+    margin-bottom: var(--space-4);
+  }
+
   a {
     color: var(--link);
-    text-underline-offset: 0.2em;
+    text-underline-offset: 0.18em;
     text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, var(--link) 40%, transparent);
+    transition: text-decoration-color var(--dur-2) var(--ease);
+  }
+  a:hover {
+    text-decoration-color: currentColor;
   }
 
   :lang(ne) {
@@ -98,8 +116,9 @@
   }
 
   .meta {
-    font-family: var(--font-mono);
-    font-size: var(--fs-micro);
+    font-family: var(--font-sans);
+    font-style: italic;
+    font-size: var(--fs-small);
     color: var(--fg-muted);
   }
 
@@ -110,8 +129,20 @@
   }
 
   .block h2 {
-    font-size: var(--fs-xl);
+    font-size: var(--fs-small);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--fg-muted);
     margin: 0 0 var(--space-4);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .block + .block {
+    border-top: 0;
+    padding-top: 0;
+    margin-top: var(--space-12);
   }
 
   .plain {

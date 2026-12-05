@@ -1,7 +1,7 @@
 ---
 import { mediaById } from '../content/media';
 import type { CatalogItem } from '../lib/catalog';
-import MediaSlot from './MediaSlot.astro';
+import { statusMeta } from '../lib/status';
 import StatusChip from './StatusChip.astro';
 
 interface Props {
@@ -10,64 +10,73 @@ interface Props {
 }
 const { item, groups = [item.group] } = Astro.props;
 const slot = item.frames[0] ? mediaById(item.frames[0].id) : undefined;
-const preview = slot && slot.src ? { ...slot, caption: undefined } : undefined;
+const thumb = slot?.src ? slot : undefined;
 const role = item.rowRole ?? item.role;
+// "Coming soon." under a "Coming soon" label says the same thing twice.
+const shownLabel = item.statusLabel ?? (item.status ? statusMeta[item.status].label : undefined);
+const line =
+  item.oneLine && shownLabel && item.oneLine.replace(/\.$/, '').toLowerCase() === shownLabel.toLowerCase()
+    ? undefined
+    : item.oneLine;
+const Tag = item.href ? 'a' : 'div';
 ---
 
-<li class:list={["work-row", { "has-preview": preview }]} data-slug={item.slug} data-groups={groups.join(' ')}>
-  {
-    item.href ? (
-      <a class="work-main" href={item.href}>
-        <span class="work-title">{item.title}</span>
-        {item.devanagari && <span lang="ne">{item.devanagari}</span>}
-        {item.oneLine && <span class="work-line">{item.oneLine}</span>}
-        <span class="work-meta">
-          {role && <span class="work-role">{role}</span>}
-          {item.status && <StatusChip status={item.status} label={item.statusLabel} />}
-          {item.year && <span class="meta">{item.year}</span>}
+<li class="work-row" data-slug={item.slug} data-groups={groups.join(' ')}>
+  <Tag class:list={['work-main', { 'has-thumb': thumb }]} href={item.href}>
+    <span class="work-text">
+      <span class="work-title">
+        {item.title}
+        {item.devanagari && <span lang="ne" class="deva">{item.devanagari}</span>}
+      </span>
+      {line && <span class="work-line">{line}</span>}
+      <span class="work-meta">
+        {item.status && <StatusChip status={item.status} label={item.statusLabel} />}
+        {role && <span>{role}</span>}
+        {item.year && <span>{item.year}</span>}
+      </span>
+    </span>
+    {
+      thumb && (
+        <span class:list={['thumb', `kind-${thumb.kind}`, { brand: thumb.brand }]}>
+          <img src={thumb.src} alt="" loading="lazy" decoding="async" style={thumb.position ? `object-position:${thumb.position}` : undefined} />
         </span>
-      </a>
-    ) : (
-      <div class="work-main">
-        <span class="work-title">{item.title}</span>
-        {item.oneLine && <span class="work-line">{item.oneLine}</span>}
-        <span class="work-meta">
-          {role && <span class="work-role">{role}</span>}
-          {item.status && <StatusChip status={item.status} label={item.statusLabel} />}
-          {item.year && <span class="meta">{item.year}</span>}
-        </span>
-      </div>
-    )
-  }
-  {
-    preview && (
-      <div class="work-preview">
-        <MediaSlot {...preview} />
-      </div>
-    )
-  }
+      )
+    }
+  </Tag>
 </li>
 
 <style>
   .work-row { border-bottom: 1px solid var(--line); }
   .work-main {
     display: grid;
-    gap: var(--space-1) var(--space-4);
-    padding: var(--space-4) 0;
+    gap: var(--space-4);
+    padding: var(--space-6) 0;
     color: var(--fg);
     text-decoration: none;
   }
-  .work-title { font-size: var(--fs-lg); }
-  .work-line, .work-role { color: var(--fg-muted); font-size: var(--fs-small); }
-  .work-meta { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
-  .work-row { transition: background 160ms cubic-bezier(.2,.8,.2,1); }
-  .work-row:hover { background: var(--glow); }
-  .work-main { padding-inline: var(--space-2); }
-  .work-title { transition: color 160ms cubic-bezier(.2,.8,.2,1); }
+  .work-text { display: grid; gap: var(--space-1); align-content: start; }
+  .work-title { font-size: var(--fs-lg); line-height: 1.3; text-wrap: balance; }
+  .deva { margin-left: 0.35em; color: var(--fg-muted); font-size: 0.9em; }
+  .work-line { color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.5; max-width: 52ch; }
+  .work-meta {
+    display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); align-items: center;
+    margin-top: var(--space-1); font-size: var(--fs-small); font-style: italic; color: var(--fg-muted);
+  }
+  a.work-main .work-title { transition: color var(--dur-2) var(--ease); }
   a.work-main:hover .work-title { color: var(--accent); }
-  .work-preview { padding: 0 var(--space-2) var(--space-4); max-width: 420px; }
-  @media (min-width: 800px) {
-    .work-row.has-preview { display: grid; grid-template-columns: 1fr 200px; gap: var(--space-4); align-items: center; }
-    .work-preview { padding: var(--space-4) var(--space-2); }
+
+  .thumb {
+    display: block; width: 100%; max-width: 320px; aspect-ratio: 16 / 10;
+    border-radius: 3px; overflow: hidden; background: var(--bg-2);
+  }
+  .thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .thumb.kind-figure { background: #fff; border: 1px solid var(--line); }
+  .thumb.kind-figure img { object-fit: contain; padding: 4px; }
+  .thumb.brand { background: #000; }
+  .thumb.brand img { object-fit: contain; padding: var(--space-3); }
+
+  @media (min-width: 720px) {
+    .work-main.has-thumb { grid-template-columns: minmax(0, 1fr) 176px; gap: var(--space-8); align-items: start; }
+    .thumb { max-width: none; }
   }
 </style>

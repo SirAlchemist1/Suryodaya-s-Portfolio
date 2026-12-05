@@ -1,34 +1,41 @@
 ---
-import '@fontsource/ibm-plex-sans/latin-400.css';
-import '@fontsource/ibm-plex-sans/latin-500.css';
-import '@fontsource/ibm-plex-sans/latin-600.css';
-import '@fontsource/ibm-plex-sans/latin-ext-400.css';
-import '@fontsource/ibm-plex-sans-devanagari/devanagari-400.css';
-import '@fontsource/ibm-plex-sans-devanagari/devanagari-500.css';
-import '@fontsource/ibm-plex-sans-devanagari/devanagari-600.css';
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource/noto-serif-devanagari/devanagari-400.css';
 import '@fontsource/noto-serif-devanagari/devanagari-600.css';
-import '@fontsource/instrument-serif/latin-400.css';
-import '@fontsource/instrument-serif/latin-400-italic.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/ibm-plex-mono/latin-500.css';
 import '../styles/global.css';
 import { site } from '../data/site';
-import MobileBar from '../components/shell/MobileBar.astro';
-import Rail from '../components/shell/Rail.astro';
+import { person } from '../content/profile';
+import { isActive } from '../data/nav';
+import { cvPdf, hasCv } from '../lib/cv';
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  /** Wide pages (the home page) manage their own columns. */
+  wide?: boolean;
 }
-const { title, description, noindex = false } = Astro.props;
+const { title, description, noindex = false, wide = false } = Astro.props;
 const fullTitle = title ? site.titleTemplate.replace('%s', title) : site.title;
 const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
+const path = Astro.url.pathname;
+const links = [
+  { label: 'Work', href: '/research' },
+  { label: 'Ancoda Labs', href: '/ancoda' },
+  { label: 'Publications', href: '/publications' },
+  { label: 'About', href: '/about' },
+];
+const elsewhere = [
+  { label: 'GitHub', href: person.links.github },
+  { label: 'LinkedIn', href: person.links.linkedin },
+  { label: 'ORCID', href: person.links.orcid },
+];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -37,44 +44,60 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url);
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0B0F0E" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)" />
-    <script is:inline>
-      (() => {
-        const stored = localStorage.getItem('theme');
-        const pref = stored === 'light' || stored === 'dark' ? stored : null;
-        const light = window.matchMedia('(prefers-color-scheme: light)').matches;
-        document.documentElement.dataset.theme = pref ?? (light ? 'light' : 'dark');
-      })();
-    </script>
+    <meta name="theme-color" content="#F6F5F1" />
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>
-    <div class="notebook">
-      <div class="notebook-rail"><Rail /></div>
-      <div class="notebook-bar"><MobileBar /></div>
-      <main id="main" class="notebook-main">
+    <div class:list={['page', { wide }]}>
+      <header class="site-head">
+        {path === '/' ? <span class="home" aria-hidden="true"></span> : <a class="home" href="/">{person.name}</a>}
+        <nav aria-label="Main">
+          <ul>
+            {links.map((link) => (
+              <li><a href={link.href} aria-current={isActive(link.href, path) ? 'page' : undefined}>{link.label}</a></li>
+            ))}
+            {hasCv && <li><a href={cvPdf}>CV</a></li>}
+          </ul>
+        </nav>
+      </header>
+      <main id="main">
         <slot />
-        <footer class="colophon-link meta"><a href="/colophon">Colophon</a></footer>
       </main>
+      <footer class="site-foot">
+        <p>{person.name}, {person.location}</p>
+        <ul>
+          {elsewhere.map((link) => <li><a href={link.href} rel="me">{link.label}</a></li>)}
+          <li><a href="/talks">Talks and policy</a></li>
+          <li><a href="/colophon">Colophon</a></li>
+        </ul>
+      </footer>
     </div>
   </body>
 </html>
 
 <style>
-  .notebook { max-width: 1120px; margin: 0 auto; padding: 0 var(--space-6); }
-  .notebook-rail { display: none; }
-  .notebook-main { max-width: var(--content-max); padding: var(--space-12) 0 var(--space-24); }
-  .colophon-link { margin-top: var(--space-16); }
-  @media (min-width: 1024px) {
-    .notebook {
-      display: grid;
-      grid-template-columns: 280px minmax(0, var(--content-max));
-      gap: var(--space-16);
-      padding: 0 var(--space-12);
-    }
-    .notebook-rail { display: block; border-right: 1px solid var(--line); }
-    .notebook-bar { display: none; }
-    .notebook-main { padding-top: var(--space-16); }
+  .page { max-width: calc(var(--content-max) + 2 * var(--space-6)); margin: 0 auto; padding: 0 var(--space-6); }
+  .page.wide { max-width: 1240px; }
+
+  .site-head {
+    display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8);
+    justify-content: space-between; align-items: baseline;
+    padding: var(--space-8) 0 var(--space-6);
   }
+  .home { color: var(--fg); text-decoration: none; font-size: var(--fs-lg); font-weight: 500; letter-spacing: -0.01em; }
+  .site-head ul, .site-foot ul { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: 0; padding: 0; list-style: none; }
+  .site-head nav a { color: var(--fg-muted); text-decoration: none; font-size: var(--fs-small); }
+  .site-head nav a:hover, .site-head nav a[aria-current='page'] { color: var(--fg); }
+  .site-head nav a[aria-current='page'] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.35em; }
+
+  main { padding: var(--space-8) 0 var(--space-24); }
+
+  .site-foot {
+    display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-8); justify-content: space-between;
+    padding: var(--space-8) 0 var(--space-12); border-top: 1px solid var(--line);
+    font-size: var(--fs-small); color: var(--fg-muted);
+  }
+  .site-foot p { margin: 0; }
+  .site-foot a { color: var(--fg-muted); }
+  .site-foot a:hover { color: var(--fg); }
 </style>

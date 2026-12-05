@@ -109,7 +109,7 @@ const vista: CatalogItem = {
     { label: 'arXiv', href: text(vistaPub.arxivUrl, 'VISTA arXiv') },
     { label: 'Lab project page', href: text(vistaPub.projectPage, 'VISTA project') },
   ],
-  frames: [{ id: 'vista-aria' }, { id: 'vista-overview' }, { id: 'vista-teaser' }],
+  frames: [{ id: 'vista-hands' }, { id: 'vista-aria' }, { id: 'vista-overview' }, { id: 'vista-teaser' }],
   bibtex: toBibtex(vistaPub),
 };
 
@@ -182,7 +182,7 @@ const trajectory: CatalogItem = {
   facts: [],
   authors: surveyPub.authors,
   links: [],
-  frames: [],
+  frames: [{ id: 'trajectory-fig' }],
   bibtex: toBibtex(surveyPub),
 };
 
@@ -234,16 +234,19 @@ function ancodaProduct(id: string, frames: FrameSlot[]): CatalogItem {
 }
 
 const danta = ancodaProduct('danta-med', [
+  { id: 'danta-promo' },
   { id: 'danta-phone', device: 'phone' },
   { id: 'danta-laptop', device: 'laptop' },
   { id: 'danta-demo' },
 ]);
 const parichaya = ancodaProduct('parichaya-ai', [
+  { id: 'parichaya-art' },
   { id: 'parichaya-laptop', device: 'laptop' },
   { id: 'parichaya-phone', device: 'phone' },
 ]);
 const atlasUrl = product('ancoda-atlas');
 const atlas = ancodaProduct('ancoda-atlas', [
+  { id: 'atlas-cover' },
   { id: 'atlas-browser', device: 'browser', url: 'url' in atlasUrl ? atlasUrl.url : undefined },
   { id: 'atlas-phone', device: 'phone' },
 ]);
@@ -375,8 +378,8 @@ export const routes = [
   '/publications',
   '/talks',
   '/about',
-  '/playground',
-  ...lenses.map((lens) => `/for/${lens.slug}`),
+  // Lens pages ship once src/content/lenses/<slug>.mdx exists.
+  '/for/media-lab',
   '/cv',
   '/colophon',
 ].filter((href): href is string => Boolean(href));

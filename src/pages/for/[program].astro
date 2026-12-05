@@ -1,5 +1,5 @@
 ---
-import { getEntry, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import MediaSlot from '../../components/MediaSlot.astro';
 import StatusChip from '../../components/StatusChip.astro';
 import TodoChip from '../../components/TodoChip.astro';
@@ -8,9 +8,11 @@ import { person } from '../../content/profile';
 import { lenses, productPages, researchPages } from '../../lib/catalog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  // A lens page ships only once its written content exists; dev shows every lens.
+  const written = new Set((await getCollection('lenses')).map((entry) => entry.data.program));
   return lenses
-    .filter((lens) => lens.slug !== 'media-lab')
+    .filter((lens) => import.meta.env.DEV || written.has(lens.slug))
     .map((lens) => ({ params: { program: lens.slug } }));
 }
 
@@ -21,11 +23,11 @@ if (!lens) throw new Error('Unknown program');
 const entry = await getEntry('lenses', lens.slug);
 const Body = entry ? (await render(entry)).Content : undefined;
 const all = [...researchPages, ...productPages];
-const projects = (entry?.data.projects ?? []).map((project, index) => {
+const projects = (entry?.data.projects ?? []).map((project) => {
   const item = all.find((page) => page.slug === project.slug);
   if (!item) throw new Error(`Lens ${lens.slug}: unknown project ${project.slug}`);
-  const figure = item.frames.map((frame) => mediaById(frame.id)).find((slot) => slot.src && slot.kind !== 'video');
-  return { ...project, item, figure, number: String(index + 1).padStart(2, '0') };
+  const figure = item.frames.map((frame) => mediaById(frame.id)).find((slot) => slot.src && slot.kind !== 'video' && !slot.brand);
+  return { ...project, item, figure };
 });
 const contact = [
   { label: 'GitHub', href: person.links.github },
@@ -38,33 +40,33 @@ const contact = [
   {
     entry ? (
       <article class="lens">
-        <header class="lens-head dot-grid">
-          <p class="meta kicker">{lens.label} · {person.name}</p>
+        <header class="lens-head">
           <h1>{entry.data.heading}</h1>
-          <blockquote class="statement">{entry.data.statement}</blockquote>
+          <p class="statement">{entry.data.statement}</p>
           <p class="intro">{entry.data.intro}</p>
-          <ol class="plain toc">
-            {projects.map((project) => (
-              <li><a href={`#${project.slug}`}><span class="meta">{project.number}</span> {project.item.title.split(':')[0]}</a></li>
-            ))}
-          </ol>
+          <nav aria-label="Projects on this page">
+            <ul class="toc">
+              {projects.map((project) => (
+                <li><a href={`#${project.slug}`}>{project.item.title.split(':')[0]}</a></li>
+              ))}
+            </ul>
+          </nav>
         </header>
 
         {projects.map((project) => (
           <section class="project" id={project.slug}>
-            <p class="meta">{project.number}</p>
             <h2><a href={project.item.href}>{project.item.title}</a></h2>
-            <div class="chips">
+            <p class="status-line">
               {project.item.status && <StatusChip status={project.item.status} label={project.item.statusLabel} />}
-              {project.item.role && project.item.authors && <span class="meta">{project.item.role}</span>}
-            </div>
-            <p class="role"><span class="meta">My role</span> {project.role}</p>
+              {project.item.role?.includes('author') && <span>{project.item.role}</span>}
+            </p>
+            <p class="role"><em>My role.</em> {project.role}</p>
             <p>{project.text}</p>
             {project.figure && <MediaSlot {...project.figure} />}
-            <ul class="plain project-links">
-              {project.item.href && <li><a href={project.item.href}>Project page →</a></li>}
-              {project.item.links.map((link) => <li><a href={link.href}>{link.label} ↗</a></li>)}
-            </ul>
+            <p class="project-links">
+              {project.item.href && <a href={project.item.href}>Project page</a>}
+              {project.item.links.map((link) => <a href={link.href}>{link.label}</a>)}
+            </p>
           </section>
         ))}
 
@@ -76,10 +78,10 @@ const contact = [
         )}
 
         <footer class="lens-foot">
-          <p class="meta">Everything else: <a href="/">full site</a> · <a href="/publications">publications</a></p>
-          <ul class="plain links">
-            {contact.map((link) => <li><a href={link.href}>{link.label} ↗</a></li>)}
-          </ul>
+          <p>The rest of my work, including every paper and product, is on the <a href="/">main site</a>.</p>
+          <p class="project-links">
+            {contact.map((link) => <a href={link.href}>{link.label}</a>)}
+          </p>
         </footer>
       </article>
     ) : (
@@ -95,37 +97,29 @@ const contact = [
 </BaseLayout>
 
 <style>
-  h1 { font-size: clamp(2.25rem, 6vw, var(--fs-3xl)); margin: 0 0 var(--space-6); letter-spacing: -0.02em; }
-  .kicker { margin: 0 0 var(--space-3); letter-spacing: 0.06em; text-transform: uppercase; }
-  .lens-head { padding: var(--space-4) 0 var(--space-12); border-bottom: 1px solid var(--line); }
+  h1 { font-size: clamp(2.25rem, 6vw, var(--fs-3xl)); margin: 0 0 var(--space-8); }
+  .lens-head { padding-bottom: var(--space-12); border-bottom: 1px solid var(--line); }
   .statement {
-    margin: 0 0 var(--space-6); padding-left: var(--space-4); border-left: 2px solid var(--accent);
-    font-family: var(--font-display); font-size: clamp(1.375rem, 3vw, 1.75rem); line-height: 1.3; max-width: 32ch;
+    font-size: clamp(1.4rem, 3.2vw, 1.85rem); line-height: 1.35; letter-spacing: -0.012em;
+    margin: 0 0 var(--space-6); text-wrap: pretty;
   }
-  .intro { color: var(--fg-muted); }
-  .toc { display: grid; gap: var(--space-1); margin-top: var(--space-6); }
-  .toc li + li { margin-top: 0; }
-  .toc a { color: var(--fg); text-decoration: none; }
-  .toc a:hover { color: var(--accent); }
-  .toc .meta { margin-right: var(--space-2); }
+  .intro { color: var(--fg-muted); margin: 0 0 var(--space-8); }
+  .toc { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); font-size: var(--fs-small); }
 
-  .project { padding: var(--space-12) 0; border-bottom: 1px solid var(--line); scroll-margin-top: var(--space-8); }
-  .project > .meta { margin: 0 0 var(--space-2); color: var(--accent); }
-  .project h2 { font-size: var(--fs-2xl); margin: 0 0 var(--space-3); max-width: 28ch; }
+  .project { padding: var(--space-12) 0; border-bottom: 1px solid var(--line); scroll-margin-top: var(--space-6); }
+  .project h2 { font-size: var(--fs-2xl); line-height: 1.15; margin: 0 0 var(--space-3); max-width: 30ch; }
   .project h2 a { color: var(--fg); text-decoration: none; }
   .project h2 a:hover { color: var(--accent); }
-  .chips { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; margin-bottom: var(--space-4); }
-  .role { padding: var(--space-3) var(--space-4); background: var(--bg-2); border-left: 2px solid var(--accent); }
-  .role .meta { display: block; margin-bottom: var(--space-1); text-transform: uppercase; letter-spacing: 0.06em; }
-  .project :global(.media-slot) { margin: var(--space-6) 0; max-width: 720px; }
-  .project-links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
-  .project-links li + li { margin-top: 0; }
+  .status-line { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); align-items: center; margin: 0 0 var(--space-6); font-size: var(--fs-small); font-style: italic; color: var(--fg-muted); }
+  .role { margin: 0 0 var(--space-4); }
+  .role em { color: var(--fg-muted); }
+  .project :global(.media-slot) { margin: var(--space-8) 0 var(--space-6); }
+  .project-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: var(--space-4) 0 0; font-size: var(--fs-small); }
 
   .groups { padding: var(--space-12) 0; }
-  .groups h2 { font-size: var(--fs-2xl); margin: 0 0 var(--space-6); }
-  .prose :global(h3) { font-size: var(--fs-xl); margin: var(--space-8) 0 var(--space-2); }
+  .groups h2 { font-size: var(--fs-2xl); margin: 0 0 var(--space-8); }
+  .prose :global(h3) { font-size: var(--fs-xl); margin: var(--space-10) 0 var(--space-3); }
   .prose :global(h3:first-child) { margin-top: 0; }
   .lens-foot { padding-top: var(--space-8); border-top: 1px solid var(--line); }
-  .links { display: flex; flex-wrap: wrap; gap: var(--space-4); }
-  .links li + li { margin-top: 0; }
+  .lens-foot p { margin: 0 0 var(--space-3); }
 </style>

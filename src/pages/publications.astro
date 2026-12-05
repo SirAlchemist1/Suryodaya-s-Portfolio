@@ -5,19 +5,15 @@ import { papers } from '../lib/catalog';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Publications">
+<BaseLayout title="Publications" description="Papers and reports by Suryodaya Bikram Shahi, with BibTeX.">
   <h1>Publications</h1>
   <ol class="plain pubs">
     {
       papers.map((paper) => (
         <li>
           <h2><a href={paper.href}>{paper.title}</a></h2>
-          {paper.status && <p><StatusChip status={paper.status} label={paper.statusLabel} /></p>}
-          {paper.role && <p>{paper.role}</p>}
-          {paper.venue && paper.status === 'published' && <p>{paper.venue}</p>}
-          {paper.when && <p class="meta">{paper.when}</p>}
           {paper.authors && (
-            <p>
+            <p class="authors">
               {paper.authors.map((name, index) => (
                 <>
                   {index > 0 && ', '}
@@ -26,10 +22,23 @@ import BaseLayout from '../layouts/BaseLayout.astro';
               ))}
             </p>
           )}
-          <ul class="plain">
-            {paper.links.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
-          </ul>
-          {paper.bibtex && <Bibtex value={paper.bibtex} />}
+          <p class="meta-line">
+            {paper.status && <StatusChip status={paper.status} label={paper.statusLabel} />}
+            {paper.venue && paper.status === 'published' && <span>{paper.venue}</span>}
+            {paper.when && <span>{paper.when}</span>}
+            {paper.role?.includes('author') && <span>{paper.role}</span>}
+          </p>
+          {(paper.links.length > 0 || paper.bibtex) && (
+            <div class="actions">
+              {paper.links.map((link) => <a href={link.href}>{link.label}</a>)}
+              {paper.bibtex && (
+                <details>
+                  <summary>BibTeX</summary>
+                  <Bibtex value={paper.bibtex} />
+                </details>
+              )}
+            </div>
+          )}
         </li>
       ))
     }
@@ -38,7 +47,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 <style>
   h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-8); }
-  .pubs { display: grid; gap: var(--space-12); }
-  .pubs h2 { font-size: var(--fs-xl); margin: 0 0 var(--space-3); }
-  .pubs > li { padding-top: var(--space-6); border-top: 1px solid var(--line); }
+  .pubs > li { padding: var(--space-8) 0; border-top: 1px solid var(--line); }
+  .pubs h2 { font-size: var(--fs-xl); line-height: 1.25; margin: 0 0 var(--space-3); text-wrap: balance; }
+  .pubs h2 a { color: var(--fg); text-decoration: none; }
+  .pubs h2 a:hover { color: var(--accent); }
+  .authors { margin: 0 0 var(--space-2); font-size: var(--fs-small); line-height: 1.55; }
+  .authors strong { font-weight: 600; }
+  .meta-line {
+    display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); align-items: center;
+    margin: 0 0 var(--space-4); font-size: var(--fs-small); font-style: italic; color: var(--fg-muted);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); align-items: baseline; font-size: var(--fs-small); }
+  details { flex-basis: 100%; }
+  details:not([open]) { flex-basis: auto; }
+  summary { cursor: pointer; color: var(--link); list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: ' +'; }
+  details[open] summary::after { content: ' −'; }
+  details[open] summary { margin-bottom: var(--space-3); }
 </style>

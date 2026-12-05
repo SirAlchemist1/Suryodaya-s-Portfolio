@@ -28,7 +28,19 @@ const frames = item.frames.filter((frame) => dev || mediaById(frame.id).src);
     {item.status && <p><StatusChip status={item.status} label={item.statusLabel} /></p>}
     {item.summary && <p class="lede">{item.summary}</p>}
     {!item.summary && <TodoChip note="one-sentence summary" />}
+    {item.links.length > 0 && (
+      <p class="head-links">
+        {item.links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </p>
+    )}
   </header>
+
+  {(showNarrative || import.meta.env.DEV) && (
+    <section class="block narrative">
+      <h2 class="visually-hidden">Why this matters to my research</h2>
+      {showNarrative ? <slot name="narrative" /> : <TodoChip note="why this matters to my research" />}
+    </section>
+  )}
 
   {(item.role || item.roleNotes || item.collaborators || import.meta.env.DEV) && (
     <section class="block">
@@ -55,7 +67,7 @@ const frames = item.frames.filter((frame) => dev || mediaById(frame.id).src);
   {
     frames.length > 0 && (
       <section class="block">
-        <h2>Figures and process</h2>
+        <h2>{item.group === 'products' ? 'Pictures' : 'Figures'}</h2>
         <div class="frames">
           {frames.map((frame) => {
             const slot = mediaById(frame.id);
@@ -88,12 +100,16 @@ const frames = item.frames.filter((frame) => dev || mediaById(frame.id).src);
         <ul>{item.features.map((feature) => <li>{feature}</li>)}</ul>
       )
     }
-    {
-      item.recognition && (
-        <ul>{item.recognition.map((line) => <li>{line}</li>)}</ul>
-      )
-    }
   </section>
+
+  {
+    item.recognition && (
+      <section class="block">
+        <h2>Recognition</h2>
+        <ul>{item.recognition.map((line) => <li>{line}</li>)}</ul>
+      </section>
+    )
+  }
 
   {
     item.authors && (
@@ -111,30 +127,13 @@ const frames = item.frames.filter((frame) => dev || mediaById(frame.id).src);
     )
   }
 
-  {
-    item.links.length > 0 && (
-      <section class="block">
-        <h2>Links</h2>
-        <ul class="plain">
-          {item.links.map((link) => (
-            <li><a href={link.href}>{link.label}</a></li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
-
-  {(showNarrative || import.meta.env.DEV) && (
-    <section class="block">
-      <h2>Why this matters to my research</h2>
-      {showNarrative ? <slot name="narrative" /> : <TodoChip note="why this matters to my research" />}
-    </section>
-  )}
-
   {item.bibtex && (
     <section class="block">
-      <h2>BibTeX</h2>
-      <Bibtex value={item.bibtex} />
+      <h2>Cite</h2>
+      <details class="cite">
+        <summary>BibTeX</summary>
+        <Bibtex value={item.bibtex} />
+      </details>
     </section>
   )}
 
@@ -147,12 +146,26 @@ const frames = item.frames.filter((frame) => dev || mediaById(frame.id).src);
 <style>
   h1 { font-size: clamp(var(--fs-2xl), 5vw, var(--fs-3xl)); margin: 0 0 var(--space-4); }
   .entry-head p { margin: 0 0 var(--space-3); }
+  .entry-head { margin-bottom: var(--space-12); }
+  .head-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-top: var(--space-4); }
   .lede { font-size: var(--fs-lg); line-height: 1.45; color: var(--fg); }
   .entry-head { padding-bottom: var(--space-4); }
-  .frames { display: grid; gap: var(--space-6); }
+  .frames { display: grid; gap: var(--space-8); }
+  .narrative :global(p) { font-size: var(--fs-body); }
+  .narrative :global(p:first-of-type)::first-line { font-variant-caps: normal; }
+  article :global(ul:not(.plain)) { padding-left: 1.1em; margin: var(--space-2) 0; list-style: disc; }
+  article :global(ul:not(.plain) li) { margin: var(--space-1) 0; padding-left: 0.2em; }
+  article :global(ul:not(.plain) li::marker) { color: var(--fg-muted); }
+  .block h2 { font-size: var(--fs-small); font-style: italic; color: var(--fg-muted); letter-spacing: 0; padding-bottom: var(--space-2); border-bottom: 1px solid var(--line); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .entry-nav {
     display: flex; justify-content: space-between; gap: var(--space-4);
     margin-top: var(--space-12); padding-top: var(--space-4); border-top: 1px solid var(--line);
   }
-  .entry-nav a { max-width: 46%; }
+  .entry-nav a { max-width: 46%; font-size: var(--fs-small); }
+  .cite summary { cursor: pointer; color: var(--link); list-style: none; font-size: var(--fs-small); }
+  .cite summary::-webkit-details-marker { display: none; }
+  .cite summary::after { content: ' +'; }
+  .cite[open] summary::after { content: ' −'; }
+  .cite[open] summary { margin-bottom: var(--space-3); }
 </style>

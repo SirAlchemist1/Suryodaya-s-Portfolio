@@ -12,10 +12,11 @@ interface Props {
   poster?: string;
   caption?: string;
   fill?: boolean;
+  brand?: boolean;
 }
 
-const { id, kind, aspect, label, alt, path, src, poster, caption, fill = false } = Astro.props;
-const recommended: Record<Aspect, string> = {
+const { id, kind, aspect, label, alt, path, src, poster, caption, fill = false, brand = false } = Astro.props;
+const recommended: Partial<Record<Aspect, string>> = {
   '16/9': '1920×1080',
   '4/3': '1600×1200',
   '3/4': '1200×1600',
@@ -33,7 +34,7 @@ const dev = import.meta.env.DEV;
 if (!src && !dev) return;
 ---
 
-<figure class:list={['media-slot', `kind-${kind}`, { 'is-fill': fill }]} data-media-id={id} data-filled={src ? 'true' : 'false'}>
+<figure class:list={['media-slot', `kind-${kind}`, { 'is-fill': fill, 'is-brand': brand }]} data-media-id={id} data-filled={src ? 'true' : 'false'}>
   <div class="media-box" style={fill ? undefined : `aspect-ratio: ${aspect}`}>
     {
       !src ? (
@@ -56,7 +57,7 @@ if (!src && !dev) return;
 <style>
   .media-slot { margin: 0; }
   .media-slot.is-fill, .is-fill .media-box { height: 100%; }
-  .media-box { position: relative; width: 100%; overflow: hidden; background: var(--bg-2); }
+  .media-box { position: relative; width: 100%; overflow: hidden; background: var(--bg-2); border-radius: 3px; }
   .media-box :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .media-empty {
     position: absolute;
@@ -73,4 +74,5 @@ if (!src && !dev) return;
   .kind-figure .media-box { background: #fff; border: 1px solid var(--line); }
   .kind-figure .media-box img { object-fit: contain; }
   figcaption { margin-top: var(--space-2); max-width: var(--measure); line-height: 1.5; }
+  .is-brand { max-width: 360px; }
 </style>

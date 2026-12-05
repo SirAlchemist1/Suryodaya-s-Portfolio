@@ -10,7 +10,6 @@ export const nav: NavItem[] = [
   { label: 'Publications', href: '/publications' },
   { label: 'Talks & policy', href: '/talks' },
   { label: 'About', href: '/about' },
-  { label: 'Playground', href: '/playground' },
 ];
 
 export const cvHref = '/cv';

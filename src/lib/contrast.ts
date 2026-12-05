@@ -1,4 +1,4 @@
-export type Theme = 'dark' | 'light';
+export type Theme = 'light';
 
 export interface Pair {
   fg: string;
@@ -11,10 +11,12 @@ const pairs: Pair[] = [
   { fg: 'fg', bg: 'bg', min: 4.5, use: 'body text' },
   { fg: 'fg-muted', bg: 'bg', min: 4.5, use: 'muted text' },
   { fg: 'link', bg: 'bg', min: 4.5, use: 'links' },
-  { fg: 'chip-ink', bg: 'status-deployed', min: 4.5, use: 'chip: deployed' },
-  { fg: 'chip-ink', bg: 'status-under-review', min: 4.5, use: 'chip: under review' },
-  { fg: 'chip-ink', bg: 'status-in-progress', min: 4.5, use: 'chip: in progress' },
-  { fg: 'chip-ink', bg: 'status-coming-soon', min: 4.5, use: 'chip: coming soon' },
+  { fg: 'fg-muted', bg: 'bg-2', min: 4.5, use: 'muted text on panels' },
+  // Status labels are small italic text in the status colour, on paper.
+  { fg: 'status-deployed', bg: 'bg', min: 4.5, use: 'status: deployed' },
+  { fg: 'status-under-review', bg: 'bg', min: 4.5, use: 'status: under review' },
+  { fg: 'status-in-progress', bg: 'bg', min: 4.5, use: 'status: in progress' },
+  { fg: 'status-coming-soon', bg: 'bg', min: 4.5, use: 'status: coming soon' },
 ];
 
 function block(css: string, selector: string): Record<string, string> {
@@ -51,13 +53,10 @@ function ratio(a: string, b: string): number {
 }
 
 export function checkTokens(css: string): { theme: Theme; use: string; ratio: number; pass: boolean }[] {
-  const dark = resolve(block(css, ':root'));
-  const light = resolve({ ...block(css, ':root'), ...block(css, ":root[data-theme='light']") });
-  return (['dark', 'light'] as const).flatMap((theme) => {
-    const colors = theme === 'dark' ? dark : light;
-    return pairs.map((pair) => {
-      const value = ratio(colors[pair.fg], colors[pair.bg]);
-      return { theme, use: pair.use, ratio: Math.round(value * 100) / 100, pass: value >= pair.min };
-    });
+  // One light theme: every colour lives in :root.
+  const colors = resolve(block(css, ':root'));
+  return pairs.map((pair) => {
+    const value = ratio(colors[pair.fg], colors[pair.bg]);
+    return { theme: 'light' as const, use: pair.use, ratio: Math.round(value * 100) / 100, pass: value >= pair.min };
   });
 }

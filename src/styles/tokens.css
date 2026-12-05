@@ -1,29 +1,32 @@
 /*
- * Field Notebook (आँकडा) design tokens.
- * Palette is the brief's proposal. Replace these values if public/brand/ancoda/colors.json arrives.
+ * Paper and ink. One light theme: the site is read like a printed page.
+ * Ancoda's emerald is the only colour, used for links and status marks.
  * scripts/contrast.ts parses this file.
  */
 
 :root {
-  --obsidian: #0b0f0e;
-  --obsidian-2: #121816;
-  --line-dark: #1f2a26;
   --paper: #f6f5f1;
-  --paper-2: #eceae3;
-  --line-light: #d9d6cc;
-  --emerald: #10b981;
-  --emerald-ink: #047857;
-  --emerald-glow: rgba(16, 185, 129, 0.14);
-  --ink: #0b0f0e;
-  --ink-muted: #4b5550;
-  --fg-dark: #f2f4f3;
-  --fg-dark-muted: #9aa6a0;
+  --paper-2: #ecebe5;
+  --ink: #1c201e;
+  --ink-muted: #5c6460;
+  --rule: #dcd9d0;
+  --emerald-ink: #0b6b4f;
+  --emerald: #0b6b4f;
+  --emerald-glow: rgba(11, 107, 79, 0.07);
 
-  --status-under-review: #f5b83d;
-  --status-in-progress: #7cc4fa;
-  --status-coming-soon: #a8a29e;
-  --status-deployed: #10b981;
-  --chip-ink: #0b0f0e;
+  /* kept for components that still name them */
+  --obsidian: #1c201e;
+  --obsidian-2: #ecebe5;
+  --line-dark: #dcd9d0;
+  --line-light: #dcd9d0;
+  --fg-dark: #1c201e;
+  --fg-dark-muted: #5c6460;
+
+  --status-under-review: #9a6400;
+  --status-in-progress: #1f5f99;
+  --status-coming-soon: #6f6a66;
+  --status-deployed: #0b6b4f;
+  --chip-ink: #1c201e;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -31,6 +34,7 @@
   --space-4: 16px;
   --space-6: 24px;
   --space-8: 32px;
+  --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
   --space-24: 96px;
@@ -38,61 +42,31 @@
 
   --fs-micro: 0.8125rem;
   --fs-small: 0.9375rem;
-  --fs-body: 1.0625rem;
-  --fs-lg: 1.25rem;
+  --fs-body: 1.1875rem;
+  --fs-lg: 1.3125rem;
   --fs-xl: 1.625rem;
-  --fs-2xl: 2.25rem;
-  --fs-3xl: 3.25rem;
-  --fs-hero: 4.5rem;
-  --lh-body: 1.55;
-  --lh-display: 1.1;
-  --measure: 66ch;
-  --content-max: 720px;
+  --fs-2xl: 2.125rem;
+  --fs-3xl: 2.875rem;
+  --fs-hero: 3.75rem;
+  --lh-body: 1.6;
+  --lh-display: 1.08;
+  --measure: 64ch;
+  --content-max: 660px;
 
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur-1: 120ms;
   --dur-2: 200ms;
   --dur-3: 280ms;
 
-  --bg: var(--obsidian);
-  --bg-2: var(--obsidian-2);
-  --line: var(--line-dark);
-  --fg: var(--fg-dark);
-  --fg-muted: var(--fg-dark-muted);
-  --accent: var(--emerald);
-  --link: var(--emerald);
-  --glow: var(--emerald-glow);
-  --focus: var(--emerald);
-  --grid-dot: rgba(242, 244, 243, 0.04);
-  color-scheme: dark;
-}
-
-:root[data-theme='light'] {
   --bg: var(--paper);
   --bg-2: var(--paper-2);
-  --line: var(--line-light);
+  --line: var(--rule);
   --fg: var(--ink);
   --fg-muted: var(--ink-muted);
   --accent: var(--emerald-ink);
   --link: var(--emerald-ink);
-  --glow: rgba(4, 120, 87, 0.08);
+  --glow: var(--emerald-glow);
   --focus: var(--emerald-ink);
-  --grid-dot: rgba(11, 15, 14, 0.04);
+  --grid-dot: transparent;
   color-scheme: light;
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme]) {
-    --bg: var(--paper);
-    --bg-2: var(--paper-2);
-    --line: var(--line-light);
-    --fg: var(--ink);
-    --fg-muted: var(--ink-muted);
-    --accent: var(--emerald-ink);
-    --link: var(--emerald-ink);
-    --glow: rgba(4, 120, 87, 0.08);
-    --focus: var(--emerald-ink);
-    --grid-dot: rgba(11, 15, 14, 0.04);
-    color-scheme: light;
-  }
 }
