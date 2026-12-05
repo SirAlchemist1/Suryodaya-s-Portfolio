@@ -44,6 +44,8 @@ const filters = [
 </BaseLayout>
 
 <script>
+  import { withBase } from '../../data/nav';
+
   const params = new URLSearchParams(location.search);
   const type = params.get('type');
   const topic = params.get('topic');
@@ -71,7 +73,7 @@ const filters = [
     showing.hidden = false;
     showing.textContent = `${count} ${count === 1 ? 'piece' : 'pieces'} of work about ${label || topic}. `;
     const clear = document.createElement('a');
-    clear.href = '/research';
+    clear.href = withBase('/research');
     clear.textContent = 'Show everything';
     showing.append(clear);
   }

@@ -122,8 +122,6 @@ export const products = [
 
 export const ventures = [
   { name: "Kaushala", year: "2022", role: "Co-founder & CTO", summary: "Edtech for financial literacy, classes 6–9; bootstrapped to 6 schools and 1,000+ students." },
-  { name: "StockDigit", summary: "Multi-tenant inventory system for Nepali businesses." },
-  { name: "Innspyre", summary: "Multi-tenant hotel management system that auto-generated booking websites." },
   { name: "Zubbla", summary: "Marketplace for daily-wage workers." },
   { name: "Kravings Nepal", summary: "Weekly meal plans." },
 ];

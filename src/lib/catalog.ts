@@ -61,8 +61,6 @@ export const topicTags: Record<string, string[]> = {
   'nepali-ocr': ['low-resource NLP', 'Devanagari'],
   drones: ['robotics'],
   kaushala: ['edtech'],
-  stockdigit: ['business software'],
-  innspyre: ['business software'],
   zubbla: ['marketplaces'],
   'kravings-nepal': ['food'],
 };
