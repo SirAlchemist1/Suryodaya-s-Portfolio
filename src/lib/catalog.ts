@@ -101,9 +101,9 @@ function product(id: string) {
   return found;
 }
 
-/** DantaPPT: `location.hash` N runs `go(N − 1)` → on-deck slide N. */
-function dantaPptHref(deckUrl: string, slideOnDeck: number) {
-  return `${deckUrl}#${slideOnDeck + 1}`;
+/** DantaPPT: hash N is the deck slide index (e.g. #8 → LIVE DEMO labeled 08). */
+function dantaPptHref(deckUrl: string, slideIndex: number) {
+  return `${deckUrl}#${slideIndex}`;
 }
 
 function text(value: string | null | undefined, label: string): string {

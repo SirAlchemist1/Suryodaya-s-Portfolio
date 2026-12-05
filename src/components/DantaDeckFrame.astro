@@ -11,23 +11,13 @@ const { src, title = 'Danta Med product deck', compact = false } = Astro.props;
 <div class:list={['deck-wrap', { compact }]}>
   <iframe
     class="deck"
+    src={src}
     title={title}
     loading="eager"
     allow="fullscreen"
     referrerpolicy="no-referrer-when-downgrade"
-    data-deck-src={src}
   ></iframe>
 </div>
-
-<script is:inline>
-  document.querySelectorAll('iframe.deck[data-deck-src]').forEach((frame) => {
-    const url = frame.getAttribute('data-deck-src');
-    if (url) {
-      frame.src = url;
-      frame.removeAttribute('data-deck-src');
-    }
-  });
-</script>
 
 <style>
   .deck-wrap {
