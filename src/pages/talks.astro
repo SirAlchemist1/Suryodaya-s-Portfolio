@@ -44,7 +44,8 @@ const postImage = (title: string) => (title === 'Three rooms. One realization.' 
             <PreviewRow
               href={'url' in talk && talk.url ? talk.url : undefined}
               title={talk.title}
-              meta={[talk.host, talk.date].filter(Boolean).join(', ') || undefined}
+              meta={talk.host}
+              when={talk.date ?? undefined}
               image={shot?.src}
               imageAlt={shot?.alt}
             >

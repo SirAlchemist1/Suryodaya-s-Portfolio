@@ -15,7 +15,8 @@ export interface SearchEntry {
 const pages: SearchEntry[] = [
   { title: 'Home', kind: 'Page', href: '/', text: person.oneLiner },
   { title: 'Work', kind: 'Page', href: '/research', text: 'research products policy ventures projects' },
-  { title: 'Ancoda Labs', kind: 'Page', href: '/ancoda', text: 'company founder team mission products' },
+  { title: 'Ancoda Labs', kind: 'Page', href: '/ancoda', text: 'company founder team mission products coverage press techpana fortune nepal conclave' },
+  { title: 'Coverage', kind: 'Page', href: '/ancoda#coverage', text: 'media coverage press techpana fortune nepal digital conclave' },
   { title: 'Artifacts', kind: 'Page', href: '/artifacts', text: 'demos photos figures gallery playground' },
   { title: 'Publications', kind: 'Page', href: '/publications', text: 'papers bibtex arxiv springer' },
   { title: 'Education', kind: 'Page', href: '/education', text: 'university maryland dtu harvard degree ms btech scholarship' },

@@ -7,19 +7,19 @@ export interface OrgMark {
   /** Substring of the school, organization, or note. */
   match: string;
   src: string;
-  /** Cap on the rendered height, in px. */
-  height: number;
+  /** Round plate for a seal or icon. Wide plate for a horizontal wordmark, shown whole. */
+  frame: 'round' | 'wide';
 }
 
 export const orgMarks: OrgMark[] = [
-  { match: 'Ancoda Labs', src: '/logos/ancoda-wordmark.svg', height: 16 },
-  { match: 'University of Maryland', src: '/logos/umd.png', height: 22 },
-  { match: 'UMD Perception', src: '/logos/umd.png', height: 22 },
-  { match: 'Delhi Technological', src: '/logos/dtu.png', height: 34 },
-  { match: 'Harvard', src: '/logos/harvard.png', height: 36 },
-  { match: 'ICCR', src: '/logos/iccr.png', height: 32 },
-  { match: 'Policy Research Institute', src: '/logos/pri.png', height: 34 },
-  { match: 'Nepal Electricity Authority', src: '/logos/nea.png', height: 22 },
+  { match: 'Ancoda Labs', src: '/logos/ancoda-icon.png', frame: 'round' },
+  { match: 'University of Maryland', src: '/logos/umd.png', frame: 'wide' },
+  { match: 'UMD Perception', src: '/logos/umd.png', frame: 'wide' },
+  { match: 'Delhi Technological', src: '/logos/dtu.png', frame: 'round' },
+  { match: 'Harvard', src: '/logos/harvard.png', frame: 'round' },
+  { match: 'ICCR', src: '/logos/iccr.png', frame: 'wide' },
+  { match: 'Policy Research Institute', src: '/logos/pri.png', frame: 'round' },
+  { match: 'Nepal Electricity Authority', src: '/logos/nea.png', frame: 'wide' },
 ];
 
 /** Kept so older call sites can resolve Ancoda's wordmark by exact name. */

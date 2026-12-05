@@ -8,32 +8,55 @@ const marks = marksFor(Astro.props.name);
 ---
 
 {
-  marks.length > 0 && (
-    <span class="org-marks">
-      {marks.map((mark) => (
-        <img src={mark.src} alt="" style={`--mark-h:${mark.height}px`} />
-      ))}
+  marks.map((mark) => (
+    <span class:list={['org-mark', mark.frame]}>
+      <img src={mark.src} alt="" />
     </span>
-  )
+  ))
 }
 
 <style>
-  .org-marks {
+  .org-mark {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
     flex: none;
-    padding: 3px 6px;
+    box-sizing: border-box;
+    height: 40px;
     background: var(--mat);
     border: 1px solid var(--line);
-    border-radius: 3px;
+    overflow: hidden;
   }
-  .org-marks img {
-    display: block;
-    height: var(--mark-h, 28px);
+  .org-mark.round {
+    width: 40px;
+    padding: 4px;
+    border-radius: 999px;
+  }
+  .org-mark.wide {
     width: auto;
-    max-width: 9rem;
+    max-width: 9.5rem;
+    padding: 6px 8px;
+    border-radius: 8px;
+  }
+  .org-mark img {
+    display: block;
     object-fit: contain;
-    object-position: left center;
+  }
+  .org-mark.round img {
+    width: 100%;
+    height: 100%;
+  }
+  .org-mark.wide img {
+    width: auto;
+    height: auto;
+    max-height: 28px;
+    max-width: 8.25rem;
+  }
+
+  @media print {
+    .org-mark { height: 28px; }
+    .org-mark.round { width: 28px; padding: 2px; }
+    .org-mark.wide { padding: 3px 6px; }
+    .org-mark.wide img { max-height: 18px; }
   }
 </style>

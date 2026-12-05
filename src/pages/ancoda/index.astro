@@ -41,7 +41,7 @@ const coverageArt: Record<string, string> = {
     </ol>
   </section>
 
-  <section class="block">
+  <section class="block" id="coverage">
     <h2>Coverage</h2>
     <ol class="coverage">
       {
@@ -51,7 +51,8 @@ const coverageArt: Record<string, string> = {
             <PreviewRow
               href={item.url}
               title={item.title}
-              meta={[item.outlet, item.date, 'place' in item ? item.place : null].filter(Boolean).join(', ')}
+              meta={['place' in item && item.place ? `${item.outlet}, ${item.place}` : item.outlet]}
+              when={item.date ?? undefined}
               image={art?.src}
               imageAlt={art?.alt}
             />

@@ -8,21 +8,21 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<ol class="cv">
+<ol class="records">
   {
     items.map((item) => (
       <li>
-        <span class="when">{item.when}</span>
-        <div>
-          <p class="what">{item.title}</p>
-          <p class="where">
-            <OrgMarks name={item.org} />
-            <span class="org-name">{item.org}</span>
-          </p>
+        <OrgMarks name={item.org} />
+        <div class="record">
+          <div class="lead">
+            <p class="org-name">{item.org}</p>
+            {item.when && <span class="when">{item.when}</span>}
+          </div>
+          <p class="role">{item.title}</p>
           {item.detail && (
-            <p class="where">
+            <p class="detail">
               <OrgMarks name={item.detail} />
-              <span class="org-name">{item.detail}</span>
+              <span>{item.detail}</span>
             </p>
           )}
           {item.notes.length > 0 && (
@@ -39,28 +39,47 @@ const { items } = Astro.props;
 </ol>
 
 <style>
-  .cv { list-style: none; margin: 0; padding: 0; }
-  .cv > li {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--space-1);
+  .records { list-style: none; margin: 0; padding: 0; }
+  .records > li {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
     padding: var(--space-4) 0;
     border-bottom: 1px solid var(--line);
   }
-  .cv > li:last-child { border-bottom: 0; }
-  .when { color: var(--fg-muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
-  .what { margin: 0; }
-  .where {
+  .records > li:first-child { padding-top: 0; }
+  .records > li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .record { flex: 1; min-width: 0; }
+  .lead {
     display: flex;
-    flex-wrap: nowrap;
-    align-items: center;
-    gap: var(--space-2);
-    margin: var(--space-2) 0 0;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+  .org-name { margin: 0; line-height: 1.35; }
+  .when {
+    flex: none;
     color: var(--fg-muted);
     font-size: var(--fs-small);
-    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    white-space: nowrap;
   }
-  .org-name { flex: 1; min-width: 0; }
+  .role {
+    margin: 2px 0 0;
+    color: var(--fg-muted);
+    font-size: var(--fs-small);
+    line-height: 1.45;
+  }
+  .detail {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin: var(--space-3) 0 0;
+    color: var(--fg-muted);
+    font-size: var(--fs-small);
+    line-height: 1.45;
+  }
   .notes {
     margin: var(--space-2) 0 0;
     padding-left: 1.1em;
@@ -70,7 +89,8 @@ const { items } = Astro.props;
   }
   .notes li + li { margin-top: var(--space-1); }
 
-  @media (min-width: 720px) {
-    .cv > li { grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-6); }
+  @media (max-width: 640px) {
+    .lead { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .when { text-align: left; }
   }
 </style>
