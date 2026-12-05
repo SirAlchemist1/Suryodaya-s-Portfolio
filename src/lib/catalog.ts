@@ -282,7 +282,7 @@ const parichaya = ancodaProduct('parichaya-ai', [
 ]);
 const atlasUrl = product('ancoda-atlas');
 const atlas = ancodaProduct('ancoda-atlas', [
-  { id: 'atlas-cover' },
+  { id: 'atlas-desk' },
   { id: 'atlas-browser', device: 'browser', url: 'floodUrl' in atlasUrl ? atlasUrl.floodUrl : undefined },
   { id: 'atlas-phone', device: 'phone' },
 ]);

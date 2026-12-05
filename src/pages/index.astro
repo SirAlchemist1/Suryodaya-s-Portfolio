@@ -1,7 +1,7 @@
 ---
 import JourneyMap from '../components/JourneyMap.astro';
 import StatusChip from '../components/StatusChip.astro';
-import { mediaById } from '../content/media';
+import { mediaById, previewFor } from '../content/media';
 import { person } from '../content/profile';
 import { findPage, papers, productPages, researchPages, type CatalogItem } from '../lib/catalog';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -9,8 +9,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const all = [...researchPages, ...productPages];
 const page = (slug: string) => findPage(slug, all);
 const thumbOf = (item: CatalogItem) => {
+  const preview = previewFor(item.slug);
+  if (preview) return { src: preview.src, kind: preview.kind, position: undefined as string | undefined };
   const slot = item.frames[0] ? mediaById(item.frames[0].id) : undefined;
-  return slot?.src ? slot : undefined;
+  if (!slot?.src || slot.brand) return undefined;
+  return { src: slot.src, kind: slot.kind, position: slot.position };
 };
 
 /** The work list, newest first. Short names here; full titles live on each page. */
@@ -34,9 +37,9 @@ const wall = [
   { id: 'viopose-rig', href: '/research/viopose-tools', label: 'VioPose sync tools' },
   { id: 'parichaya-art', href: '/ancoda/parichaya-ai', label: 'Parichaya AI' },
   { id: 'vista-overview', href: '/research/vista', label: 'VISTA: multisensory baseline' },
-  { id: 'atlas-cover', href: '/ancoda/ancoda-atlas', label: 'Ancoda Atlas' },
+  { id: 'atlas-desk', href: '/ancoda/ancoda-atlas', label: 'Ancoda Atlas' },
   { id: 'trajectory-fig', href: '/research/trajectory-survey', label: 'Trajectory prediction' },
-  { id: 'ancoda-card', href: '/ancoda', label: 'Ancoda Labs' },
+  { id: 'coverage-techpana', href: 'https://techpana.com/2026/158062/building-nepals-ai-future-the-vision-behind-ancoda-labs-and-its-mission-to-put-nepali-innovation-on-the-global-map', label: 'TechPana profile' },
 ]
   .map((tile) => ({ ...tile, media: mediaById(tile.id) }))
   .filter((tile) => tile.media.src);
@@ -79,7 +82,7 @@ const wall = [
                 {item.status && <StatusChip status={item.status} label={item.statusLabel} />}
               </div>
               {thumbOf(item) && (
-                <a class:list={['work-thumb', `kind-${thumbOf(item)?.kind}`, { brand: thumbOf(item)?.brand }]} href={item.href} tabindex="-1" aria-hidden="true">
+                <a class:list={['work-thumb', `kind-${thumbOf(item)?.kind}`]} href={item.href} tabindex="-1" aria-hidden="true">
                   <img src={thumbOf(item)?.src} alt="" loading="lazy" decoding="async" style={thumbOf(item)?.position ? `object-position:${thumbOf(item)?.position}` : undefined} />
                 </a>
               )}
@@ -266,8 +269,7 @@ const wall = [
     }
     .tile { height: auto; margin-bottom: var(--space-3); break-inside: avoid; }
     .tile img { width: 100%; height: auto; max-width: none; }
-    .work li { grid-template-columns: 3.25rem minmax(0, 1fr); }
-    .work-thumb { display: none; }
+    .work li { grid-template-columns: 3.25rem minmax(0, 1fr) 120px; }
     .tile-label { opacity: 0; transform: translateY(4px); transition: opacity var(--dur-2) var(--ease), transform var(--dur-2) var(--ease); }
     .tile:hover .tile-label, .tile:focus-visible .tile-label { opacity: 1; transform: none; }
     .tile img { transition: transform var(--dur-3) var(--ease); }

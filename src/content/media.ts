@@ -25,43 +25,54 @@ export interface MediaDef {
 export const media: MediaDef[] = [
   { id: 'vista-hands', kind: 'image', aspect: '3/2', label: 'Aria glasses', alt: 'A hand holding a pair of Meta Project Aria research glasses over a laptop keyboard', path: '/public/media/wall/aria-in-hand.webp', src: '/media/wall/aria-in-hand.webp', caption: 'The Project Aria glasses I recorded the VISTA sessions with.' },
   { id: 'trajectory-fig', kind: 'figure', aspect: '5/3', label: 'trajectory figure', alt: 'A street scene with detected vehicles and pedestrians, and diagrams of their possible future paths', path: '/public/media/wall/trajectory-figure.webp', src: '/media/wall/trajectory-figure.webp', caption: 'Trajectory prediction: from a street scene to the paths each road user might take next.' },
-  { id: 'danta-promo', kind: 'image', aspect: '19/10', label: 'Danta Med', alt: 'Danta Med app on a phone next to an illustrated doctor, on a green background', path: '/public/media/wall/danta.webp', src: '/media/wall/danta.webp' },
-  { id: 'parichaya-art', kind: 'image', aspect: '2/3', label: 'Parichaya AI', alt: 'A green voxel portrait, the visual identity of Parichaya AI', path: '/public/media/wall/parichaya.webp', src: '/media/wall/parichaya.webp', position: 'center 20%' },
+  { id: 'danta-promo', kind: 'image', aspect: '19/10', label: 'Danta Med', alt: 'The Danta Med preview published on danta-med.ancodalabs.com: the app on a phone beside an illustrated doctor', path: '/public/media/previews/danta.jpg', src: '/media/previews/danta.jpg' },
+  { id: 'parichaya-art', kind: 'image', aspect: '2/3', label: 'Parichaya AI', alt: 'The green voxel portrait published on parichaya-ai.ancodalabs.com', path: '/public/media/previews/parichaya.webp', src: '/media/previews/parichaya.webp' },
   { id: 'atlas-cover', kind: 'image', aspect: '45/16', label: 'Ancoda Atlas', alt: 'Ancoda Atlas wordmark on black', path: '/public/media/wall/atlas.webp', src: '/media/wall/atlas.webp', brand: true },
   { id: 'ancoda-card', kind: 'image', aspect: '19/10', label: 'Ancoda Labs', alt: 'Ancoda Labs wordmark with the line The future, encoded', path: '/public/media/wall/ancoda.webp', src: '/media/wall/ancoda.webp', brand: true },
   { id: 'headshot', kind: 'headshot', aspect: '3/4', label: 'headshot', alt: 'Portrait of Suryodaya Bikram Shahi', path: '/public/media/headshot/headshot.jpg', src: '/media/wall/headshot.webp' },
   { id: 'vista-teaser', kind: 'video', aspect: '16/9', label: 'VISTA teaser', alt: 'VISTA teaser', path: '/public/media/vista/teaser.mp4' },
   { id: 'vista-aria', kind: 'figure', aspect: '4/3', label: 'Aria sensor streams', alt: 'The Project Aria glasses streams used in VISTA: RGB video, left and right SLAM cameras, left and right eye tracking, audio, IMU, temperature, pressure and magnetic field', path: '/public/media/vista/fig-sensors.webp', src: '/media/vista/fig-sensors.webp', caption: 'What the glasses record. Figure from the VISTA paper.' },
-  { id: 'vista-overview', kind: 'figure', aspect: '2/1', label: 'VISTA overview', alt: 'VISTA baseline: RGB frames go to a frozen vision encoder, sensor streams go through a sensor-fusion module, and both feed a vision-language model with LoRA that answers the question', path: '/public/media/vista/fig-overview.webp', src: '/media/vista/fig-overview.webp', caption: 'The multisensory baseline, from the VISTA paper. My part was the dataset: recording, consent, face blurring and annotation tooling.' },
-  { id: 'tokenizer-fig', kind: 'figure', aspect: '16/9', label: 'segmentation figure', alt: 'Devanagari segmentation figure', path: '/public/media/tokenizer/fig-segmentation.png' },
+  { id: 'vista-overview', kind: 'figure', aspect: '2/1', label: 'VISTA overview', alt: 'The VISTA pipeline figure from the project page: RGB frames and sensor streams feed a vision-language model that answers a question', path: '/public/media/previews/vista.jpg', src: '/media/previews/vista.jpg', caption: 'The multisensory baseline, from the VISTA project page. My part was the dataset: recording, consent, face blurring and annotation tooling.' },
+  { id: 'tokenizer-fig', kind: 'figure', aspect: '45/16', label: 'protected units', alt: 'Figure from the Ancoda tokenizer essay: स्कूल splits into the protected units स्, कू, and ल', path: '/public/media/previews/tokenizer.svg', src: '/media/previews/tokenizer.svg', caption: 'A protected unit is one Devanagari letter plus its marks. Figure from the Ancoda tokenizer essay.' },
   { id: 'tokenizer-card', kind: 'figure', aspect: '16/9', label: 'Hugging Face card', alt: 'Tokenizer model card', path: '/public/media/tokenizer/hf-card.png' },
   { id: 'danta-phone', kind: 'image', aspect: '9/19.5', label: 'Danta Med on a phone', alt: 'Danta Med phone screen', path: '/public/media/danta-med/app-phone.png' },
   { id: 'danta-laptop', kind: 'image', aspect: '16/10', label: 'Danta Med notes', alt: 'Danta Med notes on a laptop', path: '/public/media/danta-med/notes-laptop.png' },
   { id: 'danta-demo', kind: 'video', aspect: '16/9', label: 'Danta Med demo', alt: 'De-identified Danta Med demo', path: '/public/media/danta-med/demo.mp4' },
   { id: 'parichaya-laptop', kind: 'image', aspect: '16/10', label: 'Parichaya flow', alt: 'Parichaya AI verification flow', path: '/public/media/parichaya/flow-laptop.png' },
   { id: 'parichaya-phone', kind: 'image', aspect: '9/19.5', label: 'liveness check', alt: 'Parichaya liveness check on a phone', path: '/public/media/parichaya/liveness-phone.png' },
+  { id: 'atlas-desk', kind: 'image', aspect: '16/10', label: 'Bhotekoshi flood desk', alt: 'The Bhotekoshi flood desk on Ancoda Atlas: a map of affected districts with photographs pinned along the river', path: '/public/media/previews/atlas.jpg', src: '/media/previews/atlas.jpg', caption: 'The live flood desk at atlas.ancodalabs.com/bhotekoshi-flood.' },
   { id: 'atlas-browser', kind: 'image', aspect: '16/9', label: 'Atlas map', alt: 'Ancoda Atlas map', path: '/public/media/atlas/map-browser.png' },
   { id: 'atlas-phone', kind: 'image', aspect: '9/19.5', label: 'Atlas alerts', alt: 'Ancoda Atlas alerts on a phone', path: '/public/media/atlas/alerts-phone.png' },
   { id: 'tinyace-diagram', kind: 'figure', aspect: '16/9', label: 'TinyACE diagram', alt: 'TinyACE diagram', path: '/public/media/tinyace/diagram.png' },
   { id: 'viopose-rig', kind: 'figure', aspect: '5/3', label: 'VioPose sync rig', alt: 'A violinist with pose-estimation results from several methods compared around the instrument', path: '/public/media/viopose/sync-rig.jpg', src: '/media/wall/viopose-figure.webp', caption: 'Figure from the VioPose work at UMD. My part was the tools that sync and calibrate the camera, audio and motion recordings behind it.' },
   { id: 'policy-cover', kind: 'figure', aspect: '3/4', label: 'PRI report cover', alt: 'PRI inception report cover', path: '/public/media/policy/pri-report-cover.png' },
-  { id: 'talk-nrb', kind: 'image', aspect: '3/2', label: 'NRB workshop', alt: 'Nepal Rastra Bank workshop', path: '/public/media/talks/nrb-workshop.jpg' },
+  { id: 'talk-nrb', kind: 'image', aspect: '16/9', label: 'NRB workshop', alt: 'Suryodaya Bikram Shahi speaking, the photograph on the Nepal Rastra Bank talk post', path: '/public/media/previews/talk-nrb.jpg', src: '/media/previews/talk-nrb.jpg' },
+  { id: 'talk-rooms', kind: 'image', aspect: '4/3', label: 'Three rooms', alt: 'The photograph on the post Three rooms. One realization.', path: '/public/media/previews/talk-rooms.jpg', src: '/media/previews/talk-rooms.jpg' },
+  { id: 'coverage-techpana', kind: 'image', aspect: '16/9', label: 'TechPana profile', alt: 'The photograph published with the TechPana profile of Ancoda Labs', path: '/public/media/previews/techpana.jpg', src: '/media/previews/techpana.jpg' },
+  { id: 'coverage-fortune', kind: 'image', aspect: '1/1', label: 'Fortune Nepal post', alt: 'The preview image on the Fortune Nepal post', path: '/public/media/previews/ig-fortune.jpg', src: '/media/previews/ig-fortune.jpg' },
+  { id: 'coverage-conclave', kind: 'image', aspect: '1/1', label: 'Digital Nepal Conclave post', alt: 'The preview image on the Digital Nepal Conclave post', path: '/public/media/previews/ig-conclave.jpg', src: '/media/previews/ig-conclave.jpg' },
 ];
 
-/** Link-preview crops in public/media/share/, made from the pictures above. Pages without one use the headshot. */
-const shareImages: Record<string, { src: string; alt: string }> = {
-  vista: { src: '/media/share/vista.jpg', alt: 'A hand holding Meta Project Aria research glasses over a laptop' },
-  'danta-med': { src: '/media/share/danta-med.jpg', alt: 'Danta Med app on a phone next to an illustrated doctor' },
-  'parichaya-ai': { src: '/media/share/parichaya-ai.jpg', alt: 'A green voxel portrait, the visual identity of Parichaya AI' },
-  'ancoda-atlas': { src: '/media/share/ancoda-atlas.jpg', alt: 'Ancoda Atlas wordmark on black' },
-  'trajectory-survey': { src: '/media/share/trajectory-survey.jpg', alt: 'Street scene with predicted paths for vehicles and pedestrians' },
-  'viopose-tools': { src: '/media/share/viopose-tools.jpg', alt: 'Pose-estimation results compared around a violinist' },
-  ancoda: { src: '/media/share/ancoda.jpg', alt: 'Ancoda Labs wordmark with the line The future, encoded' },
+/** Pictures taken from the linked pages themselves. Nothing here is drawn or cropped from another photo. */
+const pagePreviews: Record<string, { src: string; alt: string; kind: MediaKind; width: number; height: number }> = {
+  vista: { src: '/media/previews/vista.jpg', alt: 'The VISTA pipeline figure from the project page', kind: 'figure', width: 1600, height: 777 },
+  'devanagari-tokenizer': { src: '/media/previews/tokenizer.svg', alt: 'Figure from the Ancoda tokenizer essay: a word split into protected Devanagari units', kind: 'figure', width: 760, height: 248 },
+  'danta-med': { src: '/media/previews/danta.jpg', alt: 'The preview image published by Danta Med', kind: 'figure', width: 1400, height: 737 },
+  'parichaya-ai': { src: '/media/previews/parichaya.webp', alt: 'The voxel portrait published by Parichaya AI', kind: 'figure', width: 1024, height: 1536 },
+  'ancoda-atlas': { src: '/media/previews/atlas.jpg', alt: 'The Bhotekoshi flood desk on Ancoda Atlas', kind: 'figure', width: 1280, height: 800 },
+  tinyace: { src: '/media/previews/tinyace.jpg', alt: 'The GitHub preview for ancoda-labs/TinyACE', kind: 'figure', width: 1200, height: 600 },
+  'trajectory-survey': { src: '/media/wall/trajectory-figure.webp', alt: 'Street scene with predicted paths for vehicles and pedestrians', kind: 'figure', width: 1400, height: 831 },
+  'viopose-tools': { src: '/media/wall/viopose-figure.webp', alt: 'Pose-estimation results compared around a violinist', kind: 'figure', width: 1400, height: 834 },
+  ancoda: { src: '/media/previews/ancoda.png', alt: 'The social preview published by Ancoda Labs', kind: 'image', width: 1200, height: 630 },
 };
 
-export function shareImageFor(slug: string): { image?: string; imageAlt?: string } {
-  const found = shareImages[slug];
-  return found ? { image: found.src, imageAlt: found.alt } : {};
+export function previewFor(slug: string) {
+  return pagePreviews[slug];
+}
+
+export function shareImageFor(slug: string): { image?: string; imageAlt?: string; imageWidth?: number; imageHeight?: number } {
+  const found = pagePreviews[slug];
+  return found ? { image: found.src, imageAlt: found.alt, imageWidth: found.width, imageHeight: found.height } : {};
 }
 
 export function mediaById(id: string): MediaDef {

@@ -129,7 +129,7 @@ export const artifacts: Artifact[] = [
     title: 'Ancoda Atlas, live',
     kind: 'product',
     caption: 'The open-source disaster information platform that 17,000+ people used during the Bhotekoshi flood.',
-    media: 'atlas-cover',
+    media: 'atlas-desk',
     href: atlasFlood,
     action: 'Visit Atlas',
     tags: ['disaster response', 'open source'],

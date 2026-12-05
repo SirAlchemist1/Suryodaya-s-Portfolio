@@ -8,7 +8,11 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const origin = ancoda.nameOrigin.split('आँकडा');
 const role = person.roles[0];
-const card = mediaById('ancoda-card');
+const coverageArt: Record<string, string> = {
+  'https://techpana.com/2026/158062/building-nepals-ai-future-the-vision-behind-ancoda-labs-and-its-mission-to-put-nepali-innovation-on-the-global-map': 'coverage-techpana',
+  'https://www.instagram.com/p/DbWCvK9Ml3S/': 'coverage-fortune',
+  'https://www.instagram.com/p/DddBXfejFQ7/': 'coverage-conclave',
+};
 ---
 
 <BaseLayout title="Ancoda Labs" description={ancoda.descriptor} {...shareImageFor('ancoda')}>
@@ -17,7 +21,6 @@ const card = mediaById('ancoda-card');
     <p class="lede">
       {ancoda.descriptor}, based in Kathmandu. {origin[0]}<span lang="ne">आँकडा</span>{origin[1]}
     </p>
-    {card.src && <img class="card" src={card.src} alt={card.alt} width="1200" height="630" />}
   </header>
 
   <blockquote class="mission">
@@ -41,12 +44,18 @@ const card = mediaById('ancoda-card');
     <h2>Coverage</h2>
     <ol class="plain coverage">
       {
-        ancoda.coverage.map((item) => (
-          <li>
-            <a href={item.url}>{item.title}</a>
-            <p class="where">{[item.outlet, item.date, 'place' in item ? item.place : null].filter(Boolean).join(', ')}</p>
-          </li>
-        ))
+        ancoda.coverage.map((item) => {
+          const art = coverageArt[item.url] ? mediaById(coverageArt[item.url]) : undefined;
+          return (
+            <li>
+              {art?.src && <img src={art.src} alt={art.alt} />}
+              <div>
+                <a href={item.url}>{item.title}</a>
+                <p class="where">{[item.outlet, item.date, 'place' in item ? item.place : null].filter(Boolean).join(', ')}</p>
+              </div>
+            </li>
+          );
+        })
       }
     </ol>
   </section>
@@ -65,7 +74,6 @@ const card = mediaById('ancoda-card');
 <style>
   h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-3); }
   .lede { font-size: var(--fs-lg); line-height: 1.45; color: var(--fg-muted); margin: 0 0 var(--space-8); }
-  .card { display: block; width: 100%; height: auto; border-radius: 3px; }
   .mission { margin: var(--space-12) 0 var(--space-4); padding: 0; border: 0; }
   .mission p {
     font-size: clamp(1.35rem, 3vw, 1.7rem); line-height: 1.4; letter-spacing: -0.01em;
@@ -73,7 +81,14 @@ const card = mediaById('ancoda-card');
   }
   .founder-line { color: var(--fg-muted); font-style: italic; margin: 0 0 var(--space-12); }
   .coverage { list-style: none; margin: 0; padding: 0; }
-  .coverage li { padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+  .coverage li {
+    display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: var(--space-4); align-items: start;
+    padding: var(--space-4) 0; border-bottom: 1px solid var(--line);
+  }
+  .coverage img {
+    display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain;
+    background: var(--mat); border: 1px solid var(--line); border-radius: 3px;
+  }
   .coverage li:first-child { padding-top: 0; }
   .coverage li:last-child { border-bottom: 0; padding-bottom: 0; }
   .coverage a { color: var(--fg); text-decoration: none; }
