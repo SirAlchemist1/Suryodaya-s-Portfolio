@@ -1,33 +1,26 @@
 ---
 /**
  * The route so far, on a dotted map of the land between North America and Nepal.
- * Places and dates come from profile.ts; the dots are Natural Earth land (public domain).
+ * Route stops and impact reach come from profile.ts and journey-map.ts; land is Natural Earth (public domain).
  */
 import world from '../content/world-dots.json';
+import { journeyImpacts, journeyPlaces, journeyRoute } from '../lib/journey-map';
 
 interface Props {
-  /** Show the list of stops under the map (the full version on its own page). */
+  /** Show route stops, impact list, and credits (the full journey page). */
   full?: boolean;
-  /** Just the drawing: no buttons, no list, nothing to tab to. For cards and thumbnails. */
+  /** Map only: no buttons, no lists. For cards and thumbnails. */
   preview?: boolean;
 }
 const { full = true, preview = false } = Astro.props;
 
 const at = (lon: number, lat: number) => ({ x: (lon - world.lonMin) / world.step, y: (world.latMax - lat) / world.step });
-const places = {
-  kathmandu: { name: 'Kathmandu', ...at(85.32, 27.72) },
-  delhi: { name: 'Delhi', ...at(77.21, 28.61) },
-  collegePark: { name: 'College Park', ...at(-76.94, 38.99) },
-  boston: { name: 'Boston', ...at(-71.06, 42.36) },
-};
+const places = Object.fromEntries(
+  Object.entries(journeyPlaces).map(([key, place]) => [key, { name: place.name, ...at(place.lon, place.lat) }]),
+) as Record<string, { name: string; x: number; y: number }>;
 
-const stops = [
-  { place: 'kathmandu', when: 'to 2019', title: 'Kathmandu', text: 'Where I grew up. Head boy at Kendriya Vidyalaya, the Embassy of India school.' },
-  { place: 'delhi', when: '2019 – 2023', title: 'Delhi', text: 'B.Tech in Software Engineering at Delhi Technological University on an ICCR scholarship, and my first paper, on vehicle trajectory prediction.' },
-  { place: 'collegePark', when: 'to Dec 2025', title: 'College Park', text: 'MS in Data Science at the University of Maryland, and tools for multisensory data in the Perception and Robotics Group.' },
-  { place: 'boston', when: '2025 – 2026', title: 'Boston', text: 'Research intern at the Harvard Ophthalmology AI & Robotics Lab, recording egocentric data for VISTA.' },
-  { place: 'kathmandu', when: '2026 –', title: 'Kathmandu, again', text: 'Home. I founded Ancoda Labs, now lead its research lab, and work as a visiting AI policy research fellow at the Policy Research Institute.' },
-] as const;
+const stops = journeyRoute;
+const impacts = journeyImpacts.map((impact) => ({ ...impact, ...at(impact.lon, impact.lat) }));
 
 // Each leg bends north (outbound) or south (return) so the route reads as a loop.
 const legs = stops.slice(1).map((stop, index) => {
@@ -46,20 +39,50 @@ const pins = Object.entries(places).map(([key, place]) => ({
 }));
 const pad = 2;
 const box = `${-pad} ${-pad} ${world.cols + 2 * pad} ${world.rows + 2 * pad}`;
+const mapLabel =
+  'Map of places lived and worked, with reach rings for Devanagari languages, Nepal products, and VISTA assistive research';
 ---
 
 {preview ? (
   <svg class="journey-preview" viewBox={box} aria-hidden="true" focusable="false">
     <path class="land" d={world.path}></path>
+    {impacts.map((impact) =>
+      impact.ring ? (
+        <ellipse
+          class="reach-ring"
+          cx={impact.x}
+          cy={impact.y}
+          rx={impact.ring}
+          ry={impact.ring * 0.62}
+        ></ellipse>
+      ) : null,
+    )}
     {legs.map((leg) => <path class="leg" d={leg}></path>)}
+    {impacts
+      .filter((impact) => !impact.ring)
+      .map((impact) => <circle class="reach-pin" cx={impact.x} cy={impact.y} r="0.65"></circle>)}
     {pins.map((pin) => <circle class="pin" cx={pin.x} cy={pin.y} r="1.1"></circle>)}
   </svg>
 ) : (
 <figure class:list={['journey', { full }]} data-journey>
   <div class="map" style={`aspect-ratio: ${world.cols + 2 * pad} / ${world.rows + 2 * pad}`}>
-    <svg viewBox={box} role="img" aria-label="Map of the route: Kathmandu, Delhi, College Park, Boston, and back to Kathmandu">
+    <svg viewBox={box} role="img" aria-label={mapLabel}>
       <path class="land" d={world.path}></path>
+      {impacts.map((impact) =>
+        impact.ring ? (
+          <ellipse
+            class="reach-ring"
+            cx={impact.x}
+            cy={impact.y}
+            rx={impact.ring}
+            ry={impact.ring * 0.62}
+          ></ellipse>
+        ) : null,
+      )}
       {legs.map((leg, index) => <path class="leg" d={leg} pathLength="1" style={`--i:${index}`}></path>)}
+      {impacts
+        .filter((impact) => !impact.ring)
+        .map((impact) => <circle class="reach-pin" cx={impact.x} cy={impact.y} r="0.55"></circle>)}
       {pins.map((pin) => <circle class="pin" cx={pin.x} cy={pin.y} r="0.9"></circle>)}
     </svg>
     {
@@ -90,7 +113,28 @@ const box = `${-pad} ${-pad} ${world.cols + 2 * pad} ${world.rows + 2 * pad}`;
       ))
     }
   </ol>
-  <figcaption class="credit">Land outlines: Natural Earth, public domain.</figcaption>
+  {
+    full && (
+      <section class="reach" aria-labelledby="reach-heading">
+        <h2 id="reach-heading">Where the work reaches</h2>
+        <ul class="reach-list">
+          {journeyImpacts.map((impact) => (
+            <li>
+              <p class="reach-title">
+                {impact.href ? <a href={impact.href}>{impact.label}</a> : impact.label}
+              </p>
+              <p class="reach-scale">{impact.reach}</p>
+              <p class="reach-detail">{impact.detail}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+  <figcaption class="credit">
+    Solid line: places lived and worked. Dashed rings and small circles: areas the work is built for. Land outlines:
+    Natural Earth, public domain.
+  </figcaption>
 </figure>
 )}
 
@@ -102,6 +146,14 @@ const box = `${-pad} ${-pad} ${world.cols + 2 * pad} ${world.rows + 2 * pad}`;
   .land { fill: none; stroke: var(--fg-muted); stroke-opacity: 0.28; stroke-width: 0.5; stroke-linecap: round; }
   .leg { fill: none; stroke: var(--accent); stroke-width: 0.35; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
   .pin { fill: var(--accent); stroke: var(--bg); stroke-width: 0.3; }
+  .reach-ring {
+    fill: none;
+    stroke: var(--accent);
+    stroke-opacity: 0.2;
+    stroke-width: 0.35;
+    stroke-dasharray: 0.55 0.45;
+  }
+  .reach-pin { fill: var(--bg); stroke: var(--accent); stroke-opacity: 0.55; stroke-width: 0.35; }
 
   .stop {
     position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0;
@@ -125,10 +177,23 @@ const box = `${-pad} ${-pad} ${world.cols + 2 * pad} ${world.rows + 2 * pad}`;
   .stop-row:hover .where { color: var(--accent); }
   .num { color: var(--fg-muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
   .when { color: var(--fg-muted); font-size: var(--fs-small); font-style: italic; }
-  .what { margin: 0 0 var(--space-4) calc(2rem + var(--space-3)); color: var(--fg-muted); font-size: var(--fs-small); }
+  .what { margin: 0 0 var(--space-4) calc(2rem + var(--space-3)); color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.55; max-width: 62ch; }
   .stops li[data-open] .where { color: var(--accent); }
-  .credit { margin-top: var(--space-3); color: var(--fg-muted); font-size: var(--fs-micro); }
-  .journey:not(.full) .stops, .journey:not(.full) .credit { display: none; }
+
+  section.reach { margin-top: var(--space-12); padding-top: var(--space-6); border-top: 1px solid var(--line); max-width: var(--content-max); }
+  section.reach h2 {
+    margin: 0 0 var(--space-6); font-size: var(--fs-small); font-style: italic; font-weight: 400; color: var(--fg-muted);
+  }
+  .reach-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-5); }
+  .reach-list li { margin: 0; max-width: 62ch; }
+  .reach-title { margin: 0; font-size: var(--fs-lg); line-height: 1.35; }
+  .reach-title a { color: var(--fg); text-decoration-color: var(--line); }
+  .reach-title a:hover { color: var(--accent); }
+  .reach-scale { margin: var(--space-1) 0 0; color: var(--accent); font-size: var(--fs-small); font-style: italic; }
+  .reach-detail { margin: var(--space-2) 0 0; color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.55; }
+
+  .credit { margin-top: var(--space-3); color: var(--fg-muted); font-size: var(--fs-micro); line-height: 1.45; max-width: 62ch; }
+  .journey:not(.full) .stops, .journey:not(.full) section.reach, .journey:not(.full) .credit { display: none; }
 
   @media (prefers-reduced-motion: no-preference) {
     .journey[data-ready] .leg { stroke-dashoffset: 1; }
@@ -145,7 +210,6 @@ const box = `${-pad} ${-pad} ${world.cols + 2 * pad} ${world.rows + 2 * pad}`;
 
 <script>
   for (const journey of document.querySelectorAll<HTMLElement>('[data-journey]')) {
-    // Draw the route once it scrolls into view.
     journey.dataset.ready = '';
     new IntersectionObserver((entries, observer) => {
       if (entries.some((entry) => entry.isIntersecting)) {
@@ -154,7 +218,6 @@ const box = `${-pad} ${-pad} ${world.cols + 2 * pad} ${world.rows + 2 * pad}`;
       }
     }, { threshold: 0.4 }).observe(journey);
 
-    // Open a stop from the map or the list; one open at a time.
     const open = (index: number) => {
       for (const item of journey.querySelectorAll<HTMLElement>('[data-index]')) {
         const on = Number(item.dataset.index) === index;

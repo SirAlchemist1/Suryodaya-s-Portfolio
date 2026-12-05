@@ -49,7 +49,7 @@ export const artifacts: Artifact[] = [
     id: 'journey-map',
     title: 'From Kathmandu and back',
     kind: 'demo',
-    caption: 'A map of the route so far: Kathmandu, Delhi, College Park, Boston, and home to Kathmandu.',
+    caption: 'Places lived and worked, with reach rings for Devanagari languages, Nepal products, and assistive VISTA research.',
     href: '/artifacts/journey',
     action: 'Open the map',
     tags: ['about'],
