@@ -1,5 +1,8 @@
+import { withBase } from '../data/nav';
 import { mediaById, previewFor, type MediaKind } from '../content/media';
 import type { CatalogItem } from './catalog';
+
+const asset = (src: string) => withBase(src);
 
 export interface WorkThumb {
   src: string;
@@ -19,17 +22,17 @@ export function thumbForItem(item: Pick<CatalogItem, 'slug' | 'frames'>): WorkTh
     const clip = mediaById(videoId);
     if (clip.src) {
       return {
-        src: clip.poster ?? clip.src,
+        src: asset(clip.poster ?? clip.src),
         kind: 'video',
-        videoSrc: clip.src,
+        videoSrc: asset(clip.src),
       };
     }
   }
   const preview = previewFor(item.slug);
-  if (preview) return { src: preview.src, kind: preview.kind };
+  if (preview) return { src: asset(preview.src), kind: preview.kind };
   for (const frame of item.frames) {
     const slot = mediaById(frame.id);
-    if (slot.src && !slot.brand) return { src: slot.src, kind: slot.kind, position: slot.position };
+    if (slot.src && !slot.brand) return { src: asset(slot.src), kind: slot.kind, position: slot.position };
   }
   return undefined;
 }

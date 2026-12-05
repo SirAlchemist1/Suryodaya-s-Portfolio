@@ -4,6 +4,7 @@ import StatusChip from '../components/StatusChip.astro';
 import { mediaById } from '../content/media';
 import { person } from '../content/profile';
 import { findPage, papers, productPages, researchPages } from '../lib/catalog';
+import { withBase } from '../data/nav';
 import { thumbForItem } from '../lib/thumb';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
@@ -146,14 +147,14 @@ const wall = [
           {
             tile.media.kind === 'video' ? (
               <>
-                <video class="tile-motion" muted loop playsinline autoplay preload="metadata" poster={tile.media.poster} aria-label={tile.media.alt}>
-                  <source src={tile.media.src} type="video/mp4" />
+                <video class="tile-motion" muted loop playsinline autoplay preload="metadata" poster={tile.media.poster ? withBase(tile.media.poster) : undefined} aria-label={tile.media.alt}>
+                  <source src={withBase(tile.media.src!)} type="video/mp4" />
                 </video>
-                {tile.media.poster && <img class="tile-still" src={tile.media.poster} alt="" aria-hidden="true" />}
+                {tile.media.poster && <img class="tile-still" src={withBase(tile.media.poster)} alt="" aria-hidden="true" />}
               </>
             ) : (
               <img
-                src={tile.media.src}
+                src={withBase(tile.media.src!)}
                 alt={tile.media.alt}
                 loading={index < 4 ? 'eager' : 'lazy'}
                 decoding="async"

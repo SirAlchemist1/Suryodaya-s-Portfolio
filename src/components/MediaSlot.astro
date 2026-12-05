@@ -1,5 +1,6 @@
 ---
 import type { Aspect, MediaKind } from '../content/media';
+import { withBase } from '../data/nav';
 
 interface Props {
   id: string;
@@ -15,7 +16,9 @@ interface Props {
   brand?: boolean;
 }
 
-const { id, kind, aspect, label, alt, path, src, poster, caption, fill = false, brand = false } = Astro.props;
+const { id, kind, aspect, label, alt, path, src: rawSrc, poster: rawPoster, caption, fill = false, brand = false } = Astro.props;
+const src = rawSrc ? withBase(rawSrc) : rawSrc;
+const poster = rawPoster ? withBase(rawPoster) : rawPoster;
 const recommended: Partial<Record<Aspect, string>> = {
   '16/9': '1920×1080',
   '4/3': '1600×1200',
