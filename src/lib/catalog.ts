@@ -101,6 +101,11 @@ function product(id: string) {
   return found;
 }
 
+/** DantaPPT: `location.hash` N runs `go(N − 1)` → on-deck slide N. */
+function dantaPptHref(deckUrl: string, slideOnDeck: number) {
+  return `${deckUrl}#${slideOnDeck + 1}`;
+}
+
 function text(value: string | null | undefined, label: string): string {
   if (!value) throw new Error(`Missing ${label}`);
   return value;
@@ -275,19 +280,18 @@ function ancodaProduct(id: string, frames: FrameSlot[]): CatalogItem {
     license: 'license' in item ? item.license : undefined,
     links: [
       ...('url' in item && item.url ? [{ label: 'Live', href: item.url }] : []),
-      ...('deckUrl' in item && item.deckUrl
-        ? [{
-            label: 'Product deck',
-            href: `${item.deckUrl}${'deckSlideStart' in item && item.deckSlideStart ? `#${item.deckSlideStart}` : ''}`,
-          }]
-        : []),
+      ...('deckUrl' in item && item.deckUrl && 'deckSlide' in item && item.deckSlide
+        ? [{ label: 'Product deck', href: dantaPptHref(item.deckUrl, item.deckSlide) }]
+        : 'deckUrl' in item && item.deckUrl
+          ? [{ label: 'Product deck', href: item.deckUrl }]
+          : []),
       ...('deckRepo' in item && item.deckRepo ? [{ label: 'Deck source', href: item.deckRepo }] : []),
       ...('floodUrl' in item && item.floodUrl ? [{ label: 'Bhotekoshi flood', href: item.floodUrl }] : []),
       ...('repo' in item && item.repo ? [{ label: 'Code', href: item.repo }] : []),
     ],
     deckEmbedUrl:
-      'deckUrl' in item && item.deckUrl && 'deckSlideStart' in item && item.deckSlideStart
-        ? `${item.deckUrl}#${item.deckSlideStart}`
+      'deckUrl' in item && item.deckUrl && 'deckSlide' in item && item.deckSlide
+        ? dantaPptHref(item.deckUrl, item.deckSlide)
         : undefined,
     deckRepoUrl: 'deckRepo' in item && item.deckRepo ? item.deckRepo : undefined,
     frames,
