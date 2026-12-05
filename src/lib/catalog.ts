@@ -272,6 +272,7 @@ function ancodaProduct(id: string, frames: FrameSlot[]): CatalogItem {
     license: 'license' in item ? item.license : undefined,
     links: [
       ...('url' in item && item.url ? [{ label: 'Live', href: item.url }] : []),
+      ...('deckUrl' in item && item.deckUrl ? [{ label: 'Product flow deck', href: item.deckUrl }] : []),
       ...('floodUrl' in item && item.floodUrl ? [{ label: 'Bhotekoshi flood', href: item.floodUrl }] : []),
       ...('repo' in item && item.repo ? [{ label: 'Code', href: item.repo }] : []),
     ],
@@ -280,6 +281,7 @@ function ancodaProduct(id: string, frames: FrameSlot[]): CatalogItem {
 }
 
 const danta = ancodaProduct('danta-med', [
+  { id: 'danta-flow-teaser' },
   { id: 'danta-promo' },
   { id: 'danta-phone', device: 'phone' },
   { id: 'danta-laptop', device: 'laptop' },

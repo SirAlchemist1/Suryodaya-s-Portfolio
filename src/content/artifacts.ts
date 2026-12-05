@@ -109,7 +109,7 @@ export const artifacts: Artifact[] = [
     title: 'Danta Med',
     kind: 'product',
     caption: 'A clinical scribe for Nepali hospitals, built at Ancoda Labs and used by 20 doctors across 2 hospitals.',
-    media: 'danta-promo',
+    media: 'danta-flow-teaser',
     href: '/ancoda/danta-med',
     action: 'Read about Danta Med',
     tags: ['healthcare', 'speech', 'on-device AI'],
