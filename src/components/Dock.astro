@@ -140,6 +140,8 @@ const current = (href: string) => (href === '/' ? path === '/' : isActive(href, 
   }
   .dock :global(.tip kbd) { font: inherit; opacity: 0.7; margin-left: 4px; }
   .dock :global(a:hover .tip), .dock :global(button:hover .tip), .dock :global(a:focus-visible .tip), .dock :global(button:focus-visible .tip) { opacity: 1; transform: translate(-50%, 0); }
+  /* While the passport is open, its button's tooltip would peek out from under the panel. */
+  :global(html:has(#passport:popover-open)) .dock :global([data-stamp-tip]) { opacity: 0; }
 
   .theme-icon { display: none; }
   :global(:root[data-theme-pref='system']) .theme-icon[data-for='system'],
