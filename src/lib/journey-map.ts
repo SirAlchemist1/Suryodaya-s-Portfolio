@@ -25,18 +25,6 @@ export interface JourneyRouteStop {
   text: string;
 }
 
-/** Label placement on the map grid; Nepal stacks on the east margin to avoid overlap. */
-export const journeyReachLabel: Record<
-  (typeof journeyImpacts)[number]['id'],
-  { x: number; y: number; anchor: 'start' | 'end' | 'middle' }
-> = {
-  devanagari: { x: 84, y: 36.5, anchor: 'end' },
-  'nepal-hospitals': { x: 136, y: 10.5, anchor: 'end' },
-  'nepal-fintech': { x: 136, y: 20.5, anchor: 'end' },
-  'nepal-disaster': { x: 136, y: 30.5, anchor: 'end' },
-  vista: { x: 21, y: 7, anchor: 'start' },
-};
-
 export const journeyRoute: JourneyRouteStop[] = [
   {
     place: 'kathmandu',

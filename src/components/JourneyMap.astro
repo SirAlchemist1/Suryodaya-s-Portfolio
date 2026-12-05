@@ -5,12 +5,9 @@
  */
 import world from '../content/world-dots.json';
 import { withBase } from '../data/nav';
-import {
-  journeyImpacts,
-  journeyPlaces,
-  journeyReachLabel,
-  journeyRoute,
-} from '../lib/journey-map';
+import { impactGlyph } from '../lib/journey-impact-viz';
+import { journeyImpacts, journeyPlaces, journeyRoute } from '../lib/journey-map';
+import JourneyImpactGlyph from './JourneyImpactGlyph.astro';
 
 interface Props {
   /** Show route stops, impact list, and credits (the full journey page). */
@@ -34,16 +31,15 @@ const gridPct = (x: number, y: number) => ({
   top: ((y + pad) / mapH) * 100,
 });
 
-const textAnchor = (anchor: 'start' | 'end' | 'middle') =>
-  anchor === 'end' ? 'end' : anchor === 'middle' ? 'middle' : 'start';
-
 const impacts = journeyImpacts.map((impact) => {
   const point = at(impact.lon, impact.lat);
-  const labelPos = journeyReachLabel[impact.id];
+  const glyphPreview = impactGlyph(impact, point.x, point.y, true);
+  const glyphFull = impactGlyph(impact, point.x, point.y, false);
   return {
     ...impact,
     ...point,
-    labelPos,
+    glyphPreview,
+    glyphFull,
     href: impact.href ? withBase(impact.href) : undefined,
   };
 });
@@ -65,27 +61,20 @@ const pins = Object.entries(places).map(([key, place]) => ({
 }));
 const box = `${-pad} ${-pad} ${world.cols + 2 * pad} ${world.rows + 2 * pad}`;
 const mapLabel =
-  'Map of places lived and worked, with reach rings for Devanagari languages, Nepal products, and VISTA assistive research';
+  'Map of places lived and worked. Dashed halos, dot fields, and markers show how far each line of work reaches; open a region for details.';
 ---
 
 {preview ? (
   <svg class="journey-preview" viewBox={box} aria-hidden="true" focusable="false">
     <path class="land" d={world.path}></path>
-    {impacts.map((impact) =>
-      impact.ring ? (
-        <ellipse
-          class="reach-ring"
-          cx={impact.x}
-          cy={impact.y}
-          rx={impact.ring}
-          ry={impact.ring * 0.62}
-        ></ellipse>
-      ) : null,
-    )}
+    {impacts.map((impact) => (
+      <JourneyImpactGlyph
+        glyph={impact.glyphPreview}
+        label={impact.label}
+        reach={impact.reach}
+      />
+    ))}
     {legs.map((leg) => <path class="leg" d={leg}></path>)}
-    {impacts
-      .filter((impact) => !impact.ring)
-      .map((impact) => <circle class="reach-pin" cx={impact.x} cy={impact.y} r="0.65"></circle>)}
     {pins.map((pin) => <circle class="pin" cx={pin.x} cy={pin.y} r="1.1"></circle>)}
   </svg>
 ) : (
@@ -98,51 +87,20 @@ const mapLabel =
   <div class="map" style={`aspect-ratio: ${mapW} / ${mapH}`}>
     <svg viewBox={box} role="img" aria-label={mapLabel}>
       <path class="land" d={world.path}></path>
-      {impacts.map((impact) =>
-        impact.ring ? (
-          <ellipse
-            class="reach-ring"
-            cx={impact.x}
-            cy={impact.y}
-            rx={impact.ring}
-            ry={impact.ring * 0.62}
-          ></ellipse>
-        ) : null,
-      )}
-      {legs.map((leg, index) => <path class="leg" d={leg} pathLength="1" style={`--i:${index}`}></path>)}
-      {impacts.map((impact) => (
-        <circle
-          class:list={['reach-pin', { hub: !impact.ring }]}
-          cx={impact.x}
-          cy={impact.y}
-          r={impact.ring ? 0.45 : 0.55}
-        ></circle>
-      ))}
-      {pins.map((pin) => <circle class="pin" cx={pin.x} cy={pin.y} r="0.9"></circle>)}
       {
         full &&
-          impacts.map((impact) => {
-            const { x: lx, y: ly, anchor } = impact.labelPos;
-            const ta = textAnchor(anchor);
-            return (
-              <g class="reach-annotation">
-                <line class="reach-leader" x1={impact.x} y1={impact.y} x2={lx} y2={ly}></line>
-                <a class="reach-link" href={impact.href} tabindex="0">
-                  <title>{impact.label}</title>
-                  <text class="reach-impact" x={lx} y={ly} text-anchor={ta} dominant-baseline="middle">
-                    {impact.reach}
-                  </text>
-                  <text class="reach-name" x={lx} y={ly + 1.25} text-anchor={ta}>
-                    {impact.label}
-                  </text>
-                  <text class="reach-note" x={lx} y={ly + 2.35} text-anchor={ta}>
-                    {impact.detail}
-                  </text>
-                </a>
-              </g>
-            );
-          })
+          impacts.map((impact) => (
+            <JourneyImpactGlyph
+              glyph={impact.glyphFull}
+              label={impact.label}
+              reach={impact.reach}
+              href={impact.href}
+              link
+            />
+          ))
       }
+      {legs.map((leg, index) => <path class="leg" d={leg} pathLength="1" style={`--i:${index}`}></path>)}
+      {pins.map((pin) => <circle class="pin" cx={pin.x} cy={pin.y} r="0.9"></circle>)}
     </svg>
     {
       pins.map((pin) => {
@@ -176,8 +134,8 @@ const mapLabel =
     }
   </ol>
   <figcaption class="credit">
-    Solid line: places lived and worked. Dashed rings and small circles: areas the work is built for. Land outlines:
-    Natural Earth, public domain.
+    Solid line: where I have lived and worked. Wider halos, denser dots, paired markers, and river scatter show
+    reach at a glance—each region links to the work behind it. Land outlines: Natural Earth, public domain.
   </figcaption>
 </figure>
 )}
@@ -205,37 +163,28 @@ const mapLabel =
     stroke-width: 0.35;
     stroke-dasharray: 0.55 0.45;
   }
-  .reach-pin { fill: var(--bg); stroke: var(--accent); stroke-opacity: 0.55; stroke-width: 0.35; }
-  .reach-pin.hub { fill: var(--accent); fill-opacity: 0.35; stroke-width: 0.4; }
-  .reach-leader {
-    fill: none;
+  :global(.reach-glyph) { cursor: pointer; text-decoration: none; }
+  :global(.reach-glyph:focus-visible) { outline: none; }
+  :global(.reach-glyph:hover .reach-ring) { stroke-opacity: 0.42; }
+  :global(.reach-glyph:hover .reach-dot),
+  :global(.reach-glyph:hover .reach-person) { fill-opacity: 0.95; }
+  :global(.reach-dot) { fill: var(--accent); fill-opacity: 0.55; }
+  :global(.reach-dot.soft) { fill-opacity: 0.45; }
+  :global(.reach-person) { fill: var(--accent); fill-opacity: 0.7; }
+  :global(.reach-site) { fill: none; stroke: var(--accent); stroke-width: 0.32; stroke-opacity: 0.75; }
+  :global(.reach-node) { fill: var(--bg); stroke: var(--accent); stroke-width: 0.35; }
+  :global(.reach-link-line) {
     stroke: var(--accent);
-    stroke-opacity: 0.32;
-    stroke-width: 0.26;
-    stroke-dasharray: 0.35 0.45;
+    stroke-opacity: 0.45;
+    stroke-width: 0.28;
+    stroke-dasharray: 0.4 0.35;
   }
-  .reach-link { cursor: pointer; text-decoration: none; }
-  .reach-impact {
-    fill: var(--accent);
-    font-size: 1.35px;
-    font-style: italic;
-    font-weight: 500;
-    font-family: var(--font-sans);
+  :global(.reach-tick) {
+    stroke: var(--accent);
+    stroke-opacity: 0.55;
+    stroke-width: 0.28;
+    stroke-linecap: round;
   }
-  .reach-name {
-    fill: var(--fg);
-    font-size: 0.95px;
-    font-family: var(--font-sans);
-  }
-  .reach-note {
-    fill: var(--fg-muted);
-    font-size: 0.78px;
-    font-family: var(--font-sans);
-  }
-  .reach-link:hover .reach-name,
-  .reach-link:hover .reach-impact { fill: var(--accent); }
-  .reach-link:focus-visible { outline: none; }
-  .reach-link:focus-visible .reach-impact { fill: var(--accent); }
 
   .stop {
     position: absolute; z-index: 3; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0;
@@ -264,12 +213,6 @@ const mapLabel =
 
   .credit { margin-top: var(--space-3); color: var(--fg-muted); font-size: var(--fs-micro); line-height: 1.45; max-width: 62ch; }
   .journey:not(.full) .stops, .journey:not(.full) .reach-heading, .journey:not(.full) .credit { display: none; }
-
-  @media (max-width: 720px) {
-    .reach-note { display: none; }
-    .reach-impact { font-size: 1.15px; }
-    .reach-name { font-size: 0.85px; }
-  }
 
   @media (prefers-reduced-motion: no-preference) {
     .journey[data-ready] .leg { stroke-dashoffset: 1; }

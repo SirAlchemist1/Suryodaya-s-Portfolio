@@ -183,7 +183,11 @@ export type JourneyImpact = {
   detail: string;
   lon: number;
   lat: number;
-  /** Radius on the map grid for a dashed reach ring. */
+  /** Primary count for map glyphs (speakers, doctors, people, sessions, etc.). */
+  impactScale: number;
+  /** Secondary count when the map draws sites (hospitals, providers). */
+  impactSites?: number;
+  /** @deprecated Preview thumbnails; full map derives ring size from impactScale. */
   ring?: number;
   href?: string;
 };
@@ -197,6 +201,7 @@ export const journeyImpacts: JourneyImpact[] = [
     detail: 'Ancoda Devanagari tokenizer — public on GitHub and Hugging Face.',
     lon: 79,
     lat: 26,
+    impactScale: 600_000_000,
     ring: 9,
     href: '/research/devanagari-tokenizer',
   },
@@ -207,6 +212,8 @@ export const journeyImpacts: JourneyImpact[] = [
     detail: 'Danta Med turns spoken consultations into structured notes on hospital servers.',
     lon: 85.45,
     lat: 27.85,
+    impactScale: 20,
+    impactSites: 2,
     href: '/ancoda/danta-med',
   },
   {
@@ -216,6 +223,8 @@ export const journeyImpacts: JourneyImpact[] = [
     detail: 'Parichaya AI with in-house liveness detection and Devanagari OCR.',
     lon: 85.05,
     lat: 27.55,
+    impactScale: 2,
+    impactSites: 2,
     href: '/ancoda/parichaya-ai',
   },
   {
@@ -225,6 +234,7 @@ export const journeyImpacts: JourneyImpact[] = [
     detail: 'Ancoda Atlas multilingual alerts and situational awareness.',
     lon: 85.75,
     lat: 27.95,
+    impactScale: 17_000,
     href: '/ancoda/ancoda-atlas',
   },
   {
@@ -234,6 +244,7 @@ export const journeyImpacts: JourneyImpact[] = [
     detail: 'Goal-oriented perception for blind and low-vision users on Project Aria glasses.',
     lon: -71.06,
     lat: 42.36,
+    impactScale: 997,
     ring: 3.5,
     href: '/research/vista',
   },
