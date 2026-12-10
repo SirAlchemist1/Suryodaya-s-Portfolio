@@ -85,7 +85,7 @@ const current = (href: string) => isActive(href, path);
     list-style: none;
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: 4px;
     box-shadow: var(--shadow);
     -webkit-backdrop-filter: blur(12px) saturate(1.2);
     backdrop-filter: blur(12px) saturate(1.2);
@@ -99,7 +99,7 @@ const current = (href: string) => isActive(href, path);
     width: calc(40px * var(--s));
     height: calc(40px * var(--s));
     border: 0;
-    border-radius: 12px;
+    border-radius: 2px;
     background: transparent;
     color: var(--fg-muted);
     font: inherit;
@@ -130,16 +130,19 @@ const current = (href: string) => isActive(href, path);
     left: 50%;
     transform: translate(-50%, 4px);
     padding: 3px 8px;
-    border-radius: 6px;
+    border-radius: 0;
     background: var(--fg);
     color: var(--bg);
-    font-size: var(--fs-micro);
+    font-family: var(--font-mono);
+    font-size: 11px;
     font-style: normal;
     white-space: nowrap;
     pointer-events: none;
     opacity: 0;
     transition: opacity var(--dur-2) var(--ease), transform var(--dur-2) var(--ease);
   }
+  .dock :global(.tip)::before { content: '[ '; }
+  .dock :global(.tip)::after { content: ' ]'; }
   .dock :global(.tip kbd) { font: inherit; opacity: 0.7; margin-left: 4px; }
   .dock :global(a:hover .tip), .dock :global(button:hover .tip), .dock :global(a:focus-visible .tip), .dock :global(button:focus-visible .tip) { opacity: 1; transform: translate(-50%, 0); }
   /* While the passport is open, its button's tooltip would peek out from under the panel. */

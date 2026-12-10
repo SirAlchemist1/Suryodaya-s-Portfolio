@@ -32,23 +32,41 @@ import { stamps } from '../content/stamps';
   .passport {
     position: fixed; inset: auto auto 84px 50%; transform: translateX(-50%);
     width: min(440px, calc(100vw - 24px)); margin: 0; padding: var(--space-6);
-    border: 1px solid var(--line); border-radius: 14px; background: var(--bg); color: var(--fg);
+    border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--fg);
     box-shadow: var(--shadow);
   }
   .passport-head { display: flex; justify-content: space-between; align-items: baseline; }
-  .passport-title { margin: 0; font-size: var(--fs-lg); }
+  .passport-title { margin: 0; font-size: var(--fs-2xl); font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
   .passport-count { margin: 0; color: var(--fg-muted); font-size: var(--fs-small); font-style: italic; }
   .passport-note { margin: var(--space-2) 0 var(--space-4); color: var(--fg-muted); font-size: var(--fs-small); }
-  .stamp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: var(--space-3); list-style: none; margin: 0; padding: 0; }
+  .stamp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: var(--space-3); list-style: none; margin: 0; padding: 0; counter-reset: stamp; }
+  /* Postage stamps: a halftone field in the stamp's own colour, perforated edges, a number. */
   .stamp {
-    display: grid; gap: 2px; justify-items: center; text-align: center; margin: 0;
-    padding: var(--space-3) var(--space-2); border: 1.5px dashed var(--line); border-radius: 10px; color: var(--fg-muted);
+    --tint: #8ec5f0;
+    position: relative; counter-increment: stamp;
+    display: grid; gap: 2px; align-content: end; min-height: 128px; margin: 0;
+    padding: var(--space-4) var(--space-3) var(--space-3);
+    background: var(--bg-2); color: var(--fg-muted);
+    outline: 5px dotted var(--bg); outline-offset: -2px;
   }
-  .word { font-family: var(--font-deva); font-size: 1.25rem; line-height: 1.3; opacity: 0.35; }
-  .meaning { font-size: var(--fs-micro); font-style: italic; }
-  .hint { font-size: var(--fs-micro); }
-  .stamp[data-got] { border: 1.5px solid currentColor; color: var(--accent); transform: rotate(-3deg); }
-  .stamp[data-got]:nth-child(even) { transform: rotate(2deg); }
+  .stamp::before {
+    content: counter(stamp, decimal-leading-zero) '/10';
+    position: absolute; top: 8px; right: 10px; font: 400 10px/1 var(--font-mono);
+  }
+  .stamp:nth-child(6n + 2) { --tint: #d8f23a; }
+  .stamp:nth-child(6n + 3) { --tint: #f2a6d3; }
+  .stamp:nth-child(6n + 4) { --tint: #bdbdbd; }
+  .stamp:nth-child(6n + 5) { --tint: #f5e04a; }
+  .stamp:nth-child(6n + 6) { --tint: #3df07a; }
+  .word { font-family: var(--font-deva); font-size: 1.5rem; line-height: 1.15; opacity: 0.35; }
+  .meaning { font-family: var(--font-mono); font-size: 11px; }
+  .hint { font-size: var(--fs-micro); line-height: 1.3; }
+  .stamp[data-got] {
+    color: #141414;
+    background-color: var(--tint);
+    background-image: radial-gradient(circle, rgb(20 20 20 / 0.16) 1.6px, transparent 2px);
+    background-size: 7px 7px;
+  }
   .stamp[data-got] .word { opacity: 1; }
   .stamp[data-got] .hint { display: none; }
   .reset { margin-top: var(--space-4); border: 0; background: none; color: var(--link); font: inherit; font-size: var(--fs-small); cursor: pointer; text-decoration: underline; padding: 0; }
