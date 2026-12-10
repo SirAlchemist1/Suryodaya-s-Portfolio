@@ -115,7 +115,7 @@ export const products = [
     deckRepo: "https://github.com/SirAlchemist1/DantaPPT",
     /** DantaPPT hash / slide index for LIVE DEMO (on-deck label 08, id s8). */
     deckSlide: 8 },
-  { id: "parichaya-ai", name: "Parichaya AI (ANCODA Verify)", status: "in-use" as Status, url: "https://parichaya-ai.ancodalabs.com",
+  { id: "parichaya-ai", name: "Parichaya AI", status: "in-use" as Status, url: "https://parichaya-ai.ancodalabs.com",
     summary: "KYC/KYB verification for banks and financial institutions with in-house dual liveness detection.",
     facts: ["In use since Sep 2026 by 2 payment service providers"] },
   { id: "ancoda-atlas", name: "Ancoda Atlas", status: "deployed" as Status, url: "https://atlas.ancodalabs.com",
