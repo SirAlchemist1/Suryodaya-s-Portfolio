@@ -92,6 +92,10 @@ const line =
   .work-text .work-title { transition: color var(--dur-2) var(--ease); }
   .work-text:hover .work-title { color: var(--accent); }
   .thumb-link { display: block; color: inherit; text-decoration: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .work-main :global(.thumb :is(img, video)) { transition: transform var(--dur-3) var(--ease); }
+    .work-row:hover :global(.thumb :is(img, video)) { transform: scale(1.04); }
+  }
 
   .work-main.has-thumb { grid-template-columns: minmax(0, 1fr) 104px; align-items: start; }
   @media (min-width: 720px) {

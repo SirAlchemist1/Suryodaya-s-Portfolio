@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ancoda Atlas">
-  <rect width="64" height="64" fill="#0a0a0a"/>
-  <!-- pixel shield -->
-  <path fill="#fff" d="M22 14h20v2h2v2h2v22h-2v2h-2v2h-2v2h-2v2h-2v2h-4v-2h-2v-2h-2v-2h-2v-2h-2v-2h-2V18h2v-2h2v-2h2z"/>
-  <!-- pixel check -->
-  <path fill="#0a0a0a" d="M28 34h2v2h2v2h2v-2h2v-2h2v-2h2v-2h2v-2h-2v2h-2v2h-2v2h-2v2h-2v-2h-2v-2h-2z"/>
-</svg>

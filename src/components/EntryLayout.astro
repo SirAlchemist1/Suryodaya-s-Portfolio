@@ -4,6 +4,7 @@ import type { CatalogItem } from '../lib/catalog';
 import Bibtex from './Bibtex.astro';
 import DeviceFrame from './DeviceFrame.astro';
 import MediaSlot from './MediaSlot.astro';
+import OrgMarks from './OrgMarks.astro';
 import StatusChip from './StatusChip.astro';
 import DantaDeckPreview from './DantaDeckPreview.astro';
 import TodoChip from './TodoChip.astro';
@@ -29,10 +30,13 @@ const glyphs = slugGlyphs[item.slug];
 
 <article>
   <header class="entry-head">
-    <h1>
-      {item.title}
-      {item.devanagari && <span lang="ne"> {item.devanagari}</span>}
-    </h1>
+    <div class="entry-title">
+      <OrgMarks name={item.title} />
+      <h1>
+        {item.title}
+        {item.devanagari && <span lang="ne"> {item.devanagari}</span>}
+      </h1>
+    </div>
     {item.status && <p><StatusChip status={item.status} label={item.statusLabel} spot={item.slug === 'vista'} /></p>}
     {item.summary && <p class="lede">{item.summary}</p>}
     {!item.summary && <TodoChip note="one-sentence summary" />}
@@ -161,7 +165,14 @@ const glyphs = slugGlyphs[item.slug];
 </article>
 
 <style>
-  h1 { font-size: clamp(var(--fs-2xl), 5vw, var(--fs-3xl)); margin: 0 0 var(--space-4); }
+  h1 { font-size: clamp(var(--fs-2xl), 5vw, var(--fs-3xl)); margin: 0; }
+  .entry-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    margin: 0 0 var(--space-4);
+  }
   .entry-head p { margin: 0 0 var(--space-3); }
   .entry-head { margin-bottom: var(--space-12); }
   .head-links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin-top: var(--space-4); }

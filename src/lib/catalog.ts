@@ -282,19 +282,34 @@ function ancodaProduct(id: string, frames: FrameSlot[]): CatalogItem {
 }
 
 const danta = ancodaProduct('danta-med', [
+  { id: 'danta-logo' },
+  { id: 'danta-teaser' },
+  { id: 'danta-launch' },
   { id: 'danta-promo' },
   { id: 'danta-phone', device: 'phone' },
   { id: 'danta-laptop', device: 'laptop' },
   { id: 'danta-demo' },
 ]);
+danta.links = [
+  { label: 'Watch the launch film', href: withBase('/media/danta-med/danta-launch.mp4') },
+  ...danta.links,
+];
 const parichaya = ancodaProduct('parichaya-ai', [
+  { id: 'parichaya-logo' },
+  { id: 'parichaya-teaser' },
+  { id: 'parichaya-launch' },
   { id: 'parichaya-kyc-teaser' },
   { id: 'parichaya-art' },
   { id: 'parichaya-laptop', device: 'laptop' },
   { id: 'parichaya-phone', device: 'phone' },
 ]);
+parichaya.links = [
+  { label: 'Watch the launch film', href: withBase('/media/parichaya/parichaya-launch.mp4') },
+  ...parichaya.links,
+];
 const atlasUrl = product('ancoda-atlas');
 const atlas = ancodaProduct('ancoda-atlas', [
+  { id: 'atlas-cover' },
   { id: 'atlas-teaser' },
   { id: 'atlas-launch' },
   { id: 'atlas-desk' },

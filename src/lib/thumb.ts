@@ -18,7 +18,8 @@ const previewVideoSlots: Record<string, string> = {
   'ancoda-atlas': 'atlas-teaser',
   'trajectory-survey': 'trajectory-teaser',
   'devanagari-tokenizer': 'tokenizer-teaser',
-  'parichaya-ai': 'parichaya-kyc-teaser',
+  'danta-med': 'danta-teaser',
+  'parichaya-ai': 'parichaya-teaser',
 };
 
 /** Linked-page preview first; looped video when the product page publishes one; else the first real figure. */

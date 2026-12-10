@@ -60,7 +60,7 @@ Kept to two places on purpose, following wellmade's design-systems rule (one str
 
 ## Motion (src/scripts/motion.ts)
 
-After wellmade's landing-pages motion snippets, each used once: list items reveal on scroll (never the hero), loops play only on screen, one footer "Pause motion" button stops every loop and GIF (WCAG 2.2.2), the home "Next" statement fills word by word (`data-say`), and the footer wordmark rises in. Reduced motion and no-JS show every final state.
+After wellmade's landing-pages motion snippets, each used once: list items reveal on scroll (never the hero, never running prose), loops play only on screen, one footer "Pause motion" button stops every loop and GIF (WCAG 2.2.2), the home "Next" sentence is a pinned word fill on wide screens (`data-statement` / `data-say`; on a phone it fills as it passes), the dock hides on the way down and returns on the way up with a progress hairline, and the footer wordmark rises in. Nothing is pinned under reduced motion. Reduced motion and no-JS show every final state.
 
 ## Previews
 

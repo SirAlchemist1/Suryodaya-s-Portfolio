@@ -26,7 +26,7 @@ const profiles: { label: string; href: string; icon: IconName }[] = [
 const current = (href: string) => isActive(href, path);
 ---
 
-<nav class="dock" aria-label="Main">
+<nav class="dock" aria-label="Main" data-dock-bar>
   <ul class="dock-row" data-dock>
     {
       pages.map((page) => (
@@ -75,8 +75,14 @@ const current = (href: string) => isActive(href, path);
     bottom: max(var(--space-4), env(safe-area-inset-bottom));
     transform: translateX(-50%);
     z-index: 40;
+    transition: transform var(--dur-3) var(--ease);
+  }
+  .dock.is-hidden {
+    transform: translateX(-50%) translateY(calc(100% + var(--space-8)));
+    pointer-events: none;
   }
   .dock-row {
+    position: relative;
     display: flex;
     align-items: flex-end;
     gap: 4px;
@@ -89,6 +95,21 @@ const current = (href: string) => isActive(href, path);
     box-shadow: var(--shadow);
     -webkit-backdrop-filter: blur(12px) saturate(1.2);
     backdrop-filter: blur(12px) saturate(1.2);
+    transition: border-color var(--dur-2) var(--ease);
+  }
+  .dock.is-scrolled .dock-row { border-color: color-mix(in srgb, var(--fg) 28%, var(--line)); }
+  /* How far down the page the reader is. Scroll sets --sp from 0 to 1. */
+  .dock-row::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 8px;
+    right: 8px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(var(--sp, 0));
+    transform-origin: left center;
+    pointer-events: none;
   }
   .dock :global(.dock-item) { --s: 1; position: relative; }
   .dock :global(.dock-item a),

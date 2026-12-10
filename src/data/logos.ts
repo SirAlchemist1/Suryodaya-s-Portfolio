@@ -13,6 +13,9 @@ export interface OrgMark {
 
 export const orgMarks: OrgMark[] = [
   { match: 'Ancoda Labs', src: '/logos/ancoda-icon.png', frame: 'round' },
+  { match: 'Danta Med', src: '/logos/danta.svg', frame: 'round' },
+  { match: 'Parichaya AI', src: '/logos/parichaya.svg', frame: 'round' },
+  { match: 'Ancoda Atlas', src: '/logos/atlas-black.png', frame: 'wide' },
   { match: 'University of Maryland', src: '/logos/umd.png', frame: 'wide' },
   { match: 'UMD Perception', src: '/logos/umd.png', frame: 'wide' },
   { match: 'Delhi Technological', src: '/logos/dtu.png', frame: 'round' },

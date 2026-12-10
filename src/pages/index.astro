@@ -54,18 +54,19 @@ const portrait = mediaById('headshot');
       </figure>
     </section>
 
-    <section class="story" aria-label="Before and next">
-      <div>
-        <h2>Before</h2>
-        <p>
-          As a research intern at the Harvard Ophthalmology AI &amp; Robotics Lab, I recorded egocentric data with smart
-          glasses for <a href="/research/vista">blind and low-vision users</a>. At the University of Maryland I did my MS
-          in Data Science and built <a href="/research/viopose-tools">tools that align camera, audio and motion data</a>{' '}
-          in the Perception and Robotics Group.
-        </p>
-      </div>
-      <div>
-        <h2>Next</h2>
+    <section class="story narrow" aria-labelledby="before-title">
+      <h2 id="before-title">Before</h2>
+      <p>
+        As a research intern at the Harvard Ophthalmology AI &amp; Robotics Lab, I recorded egocentric data with smart
+        glasses for <a href="/research/vista">blind and low-vision users</a>. At the University of Maryland I did my MS
+        in Data Science and built <a href="/research/viopose-tools">tools that align camera, audio and motion data</a>{' '}
+        in the Perception and Robotics Group.
+      </p>
+    </section>
+
+    <section class="statement" data-statement aria-labelledby="next-title">
+      <div class="statement-sticky">
+        <h2 id="next-title">Next</h2>
         <p data-say>
           I want to build wearable systems that sense more than their wearer can and help them act. The papers and
           products below are the steps so far.
@@ -177,13 +178,34 @@ const portrait = mediaById('headshot');
   .portrait :global(canvas) { position: absolute; inset: 0; height: auto; cursor: crosshair; background: var(--bg); }
   .portrait figcaption { margin-top: var(--space-3); font-size: var(--fs-micro); color: var(--fg-muted); }
 
-  .story { display: grid; gap: var(--space-8); border-top: 1px solid var(--line); padding-top: var(--space-8); }
-  .story h2 { margin: 0 0 var(--space-3); font-size: var(--fs-small); font-weight: 500; color: var(--fg-muted); letter-spacing: 0; }
-  .story p { margin: 0; font-size: var(--fs-lg); line-height: 1.55; }
+  .story { border-top: 1px solid var(--line); padding-top: var(--space-8); }
+  .story h2, .statement h2 { margin: 0 0 var(--space-3); font-size: var(--fs-small); font-weight: 500; color: var(--fg-muted); letter-spacing: 0; }
+  .story p { margin: 0; font-size: var(--fs-lg); line-height: 1.55; max-width: 46ch; }
+
+  /* The scroll-stopper. Wide screens pin it (html.pin); phones and reduced motion keep the sentence in flow. */
+  .statement { border-top: 1px solid var(--line); padding-top: var(--space-8); }
+  .statement p {
+    margin: 0;
+    max-width: 18em;
+    font-size: clamp(1.5rem, 6.5vw, 3.35rem);
+    font-weight: 500;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+  }
+  :global(html.pin) .statement { height: 220svh; padding-top: 0; border-top: 0; }
+  :global(html.pin) .statement-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
 
   .section-title {
     margin: 0 0 var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--fg);
     font-size: var(--fs-2xl); font-weight: 500; letter-spacing: -0.03em;
+    scroll-margin-top: var(--space-8);
   }
 
   .work { display: grid; gap: var(--space-12) var(--space-8); list-style: none; margin: 0; padding: 0; }
@@ -191,9 +213,11 @@ const portrait = mediaById('headshot');
   .work-thumb {
     display: block; width: 100%; aspect-ratio: 16 / 10; margin-bottom: var(--space-4);
     overflow: hidden; background: var(--bg-2); border: 1px solid var(--line);
+    transition: border-color var(--dur-2) var(--ease);
   }
+  .work li:hover .work-thumb { border-color: var(--fg); }
   .work-thumb :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-3) var(--ease); }
-  .work li:hover .work-thumb :is(img, video) { transform: scale(1.02); }
+  .work li:hover .work-thumb :is(img, video) { transform: scale(1.03); }
   .work-thumb.video .thumb-still, .work-thumb.motion .thumb-still { display: none; }
   .work-thumb.deck-live { background: #faf6ee; }
   .work-thumb.deck-live :global(.thumb) { margin: 0; height: 100%; }
@@ -236,7 +260,6 @@ const portrait = mediaById('headshot');
   @media (min-width: 640px) {
     .try { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .story { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); }
   }
   @media (min-width: 960px) {
     .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-16); }

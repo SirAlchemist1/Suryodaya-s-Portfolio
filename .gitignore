@@ -4,30 +4,25 @@ dist/
 
 # dependencies
 node_modules/
-
 # logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-
 # environment variables
 .env
 .env.*
-
 # macOS / editors
 .DS_Store
 .idea/
 .vscode/*
 !.vscode/extensions.json
-
 # archived v1 source
 _archive/
-
 # regenerated deck frames (see scripts/capture-danta-deck-slides.mjs)
 public/media/danta-med/deck-capture/
-
 # test output
 test-results/
 playwright-report/
 blob-report/
+.cursor-artifacts/

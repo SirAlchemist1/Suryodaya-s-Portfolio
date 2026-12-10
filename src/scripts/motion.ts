@@ -4,20 +4,30 @@
  * 1. Reveal: list items fade and rise 12px as they enter, staggered, once. Never the hero.
  * 2. Video loops play only while on screen.
  * 3. Pause motion (WCAG 2.2.2): one footer button stops every loop and GIF on the page.
- * 4. Word fill: the [data-say] statement goes from pale to ink as it passes.
+ * 4. Word fill: the [data-say] sentence goes from pale to ink. On a wide screen the home
+ *    "Next" sentence is pinned, so the page holds until the sentence is full.
  * 5. Wordmark rise: the dotted name in the footer rises into place.
+ * 6. The dock hides on the way down, returns on the way up, and keeps a hairline of progress.
  *
  * Hidden states exist only once this script runs (the `js` class on <html> comes from an
  * inline head script), so visitors without JavaScript see everything. Reduced motion shows
- * every final state at once.
+ * every final state at once, and nothing is pinned.
  */
 
 const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const wide = window.matchMedia('(min-width: 1024px)');
 const root = document.documentElement;
 const clamp = (v: number) => Math.min(1, Math.max(0, v));
 
-/* 1. Reveal */
-const REVEAL_GROUPS = ['.work', '.papers', '.try', '.art-grid', '.story', '.research-list', 'main ol:has(> li.work-row)'];
+/* Pins only on a wide screen, and never when motion is reduced. */
+let pinned = false;
+const setPin = () => {
+  pinned = !reduce && wide.matches && Boolean(document.querySelector('[data-statement]'));
+  root.classList.toggle('pin', pinned);
+};
+
+/* 1. Reveal. Running prose (the home "Before" column, the about page) stays put. */
+const REVEAL_GROUPS = ['.work', '.papers', '.try', '.art-grid', '.research-list', 'main ol:has(> li.work-row)'];
 for (const selector of REVEAL_GROUPS) {
   document.querySelectorAll<HTMLElement>(selector).forEach((group) => {
     [...group.children].forEach((child, i) => {
@@ -91,7 +101,11 @@ document.querySelectorAll<HTMLButtonElement>('[data-motion-toggle]').forEach((bu
 });
 applyMotion();
 
-/* 4. Word fill, and 5. wordmark rise: one scroll loop */
+/* 4. Word fill, 5. wordmark rise, 6. dock: one scroll loop */
+const dock = document.querySelector<HTMLElement>('[data-dock-bar]');
+let lastY = window.scrollY;
+if (dock) dock.addEventListener('focusin', () => dock.classList.remove('is-hidden'));
+
 const statements = [...document.querySelectorAll<HTMLElement>('[data-say]')].map((para) => {
   const words: HTMLElement[] = [];
   const walker = document.createTreeWalker(para, NodeFilter.SHOW_TEXT);
@@ -115,17 +129,46 @@ const statements = [...document.querySelectorAll<HTMLElement>('[data-say]')].map
     text.replaceWith(fragment);
   }
   para.classList.add('say');
-  return { para, words };
+  return { para, words, pinRoot: para.closest<HTMLElement>('[data-statement]') };
 });
 const wordmark = document.querySelector<HTMLElement>('.dot-band');
+
+const readingHeld = () => {
+  const palette = document.querySelector<HTMLDialogElement>('[data-palette]');
+  const passport = document.querySelector('#passport');
+  return Boolean(palette?.open || passport?.matches(':popover-open') || dock?.matches(':focus-within'));
+};
 
 let ticking = false;
 const frame = () => {
   ticking = false;
   const vh = window.innerHeight;
-  for (const { para, words } of statements) {
-    const r = para.getBoundingClientRect();
-    const p = reduce ? 1 : clamp((vh * 0.85 - r.top) / (vh * 0.35 + r.height));
+  const y = window.scrollY;
+
+  if (dock) {
+    const max = root.scrollHeight - vh;
+    dock.style.setProperty('--sp', max > 0 ? (y / max).toFixed(4) : '0');
+    dock.classList.toggle('is-scrolled', y > 8);
+    if (!reduce) {
+      if (readingHeld() || y < lastY - 6 || y < 120) dock.classList.remove('is-hidden');
+      else if (y > lastY + 6 && y > 120) dock.classList.add('is-hidden');
+    }
+    lastY = y;
+  }
+
+  for (const { para, words, pinRoot } of statements) {
+    let p = 1;
+    if (!reduce) {
+      if (pinned && pinRoot) {
+        const r = pinRoot.getBoundingClientRect();
+        const travel = r.height - vh;
+        /* The last 15% of the pin holds the finished sentence. */
+        p = travel > 1 ? clamp(-r.top / travel / 0.85) : 1;
+      } else {
+        const r = para.getBoundingClientRect();
+        p = clamp((vh * 0.85 - r.top) / (vh * 0.85 - vh * 0.5 + r.height));
+      }
+    }
     const lit = Math.round(p * words.length);
     words.forEach((w, i) => w.classList.toggle('is-lit', i < lit));
   }
@@ -142,6 +185,11 @@ const request = () => {
 };
 window.addEventListener('scroll', request, { passive: true });
 window.addEventListener('resize', request);
+wide.addEventListener('change', () => {
+  setPin();
+  request();
+});
+setPin();
 frame();
 
 export {};
