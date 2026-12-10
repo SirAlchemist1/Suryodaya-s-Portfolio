@@ -11,15 +11,15 @@ const portrait = mediaById('headshot');
 
 <BaseLayout title="About" description={person.oneLiner}>
   <header class="head">
+    <h1>About</h1>
     {
       portrait.src && (
-        <div class="portrait-wrap" data-ascii="glyph" data-glyphs="SURYODAYA BIKRAM SHAHI KATHMANDU ANCODA LABS">
+        <div class="portrait-wrap">
           <img class="portrait" src={portrait.src} alt={portrait.alt} width="750" height="1000" />
         </div>
       )
     }
-    <div class="story">
-      <h1>About</h1>
+    <div class="bio">
       <p>
         I grew up in Kathmandu, with two childhood years in Canada, and went to Kendriya Vidyalaya, the Embassy of
         India school. In 2018 I took gold, Rank 1, at the Science Olympiad at TechFest, IIT Bombay. A year later an
@@ -119,12 +119,16 @@ const portrait = mediaById('headshot');
 
 <style>
   .head {
-    display: grid;
-    gap: var(--space-8);
     margin-bottom: var(--space-16);
   }
+  .head::after {
+    content: '';
+    display: block;
+    clear: both;
+  }
   .portrait-wrap {
-    width: 180px;
+    width: 168px;
+    margin: 0 0 var(--space-6);
     border-radius: 3px;
     overflow: hidden;
   }
@@ -140,21 +144,13 @@ const portrait = mediaById('headshot');
     font-size: var(--fs-3xl);
     margin: 0 0 var(--space-8);
   }
-  .story {
-    display: grid;
-    gap: var(--space-5);
-    max-width: var(--measure);
-  }
-  .story p {
-    margin: 0;
+  .bio p {
+    margin: 0 0 var(--space-5);
+    font-size: var(--fs-body);
     line-height: 1.65;
   }
-  .story p:first-of-type {
-    font-size: var(--fs-lg);
-    line-height: 1.55;
-  }
-  .story .close {
-    margin-top: var(--space-2);
+  .bio .close {
+    margin-bottom: 0;
     color: var(--fg-muted);
     font-style: italic;
   }
@@ -177,12 +173,11 @@ const portrait = mediaById('headshot');
   .map-link { margin: var(--space-3) 0 0; font-size: var(--fs-small); }
 
   @media (min-width: 720px) {
-    .head {
-      grid-template-columns: 180px minmax(0, 1fr);
-      align-items: start;
-      gap: var(--space-12);
+    .portrait-wrap {
+      float: left;
+      width: 200px;
+      margin: 0.2em var(--space-8) var(--space-3) 0;
     }
-    .head .portrait-wrap { margin-top: 0.35em; }
     .cv > li { grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-6); }
   }
 </style>
