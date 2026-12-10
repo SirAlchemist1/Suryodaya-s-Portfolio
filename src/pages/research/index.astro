@@ -5,7 +5,7 @@ import { productRows, researchPages, tagCounts, tagSlug, ventureRows } from '../
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const productOnly = new Set(['danta-med', 'parichaya-ai', 'ancoda-atlas', 'nepali-ocr', 'drones']);
-const both = new Set(['tinyace', 'devanagari-tokenizer']);
+const both = new Set(['devanagari-tokenizer']);
 
 const rows: { item: CatalogItem; groups: string[] }[] = [
   ...researchPages.map((item) => ({

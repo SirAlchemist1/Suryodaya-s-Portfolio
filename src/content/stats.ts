@@ -38,7 +38,7 @@ export const statGroups: { title: string; stats: Stat[] }[] = [
     stats: [
       { value: '4', label: 'countries lived in: Nepal, India, the United States and, as a child, Canada', evidence: 'Lived in Canada as a child', href: '/artifacts/journey' },
       { value: '1,000+', label: 'students reached by Kaushala, across 6 schools', evidence: '6 schools and 1,000+ students' },
-      { value: '20 km', label: 'hill run with Mira Rai', evidence: 'Ran a 20 km hill run with Mira Rai' },
+      { value: '20 km', label: 'hill run with Mira Rai', evidence: '20 km Kathmandu hill run with Mira Rai' },
       { value: 'Rank 1', label: 'Science Olympiad gold, TechFest, IIT Bombay, 2018', evidence: 'Rank 1, Science Olympiad (Gold Medalist)' },
     ],
   },

@@ -55,7 +55,6 @@ export interface CatalogItem {
 export const topicTags: Record<string, string[]> = {
   vista: ['egocentric AI', 'wearables', 'accessibility', 'multisensory'],
   'devanagari-tokenizer': ['low-resource NLP', 'Devanagari'],
-  tinyace: ['edge AI', 'low-resource NLP', 'agriculture'],
   'viopose-tools': ['multisensory', 'motion capture', 'music'],
   'trajectory-survey': ['forecasting', 'autonomous driving'],
   'ai-public-service-nepal': ['AI policy'],
@@ -182,26 +181,6 @@ const tokenizer: CatalogItem = {
   bibtex: toBibtex(tokenPub),
 };
 
-const tiny = product('tinyace');
-if (!('summary' in tiny) || !tiny.summary || !('repo' in tiny) || !tiny.repo) {
-  throw new Error('TinyACE is missing its summary or repository');
-}
-const tinyace: CatalogItem = {
-  slug: 'tinyace',
-  href: '/research/tinyace',
-  group: 'research',
-  title: tiny.name,
-  oneLine: tiny.summary,
-  summary: tiny.summary,
-  role: founderRole,
-  rowRole: founder.org,
-  status: tiny.status,
-  facts: [],
-  collaborators: 'collaborators' in tiny ? tiny.collaborators : undefined,
-  links: [{ label: 'Code', href: tiny.repo }],
-  frames: [{ id: 'tinyace-diagram' }],
-};
-
 const viopose: CatalogItem = {
   slug: 'viopose-tools',
   href: '/research/viopose-tools',
@@ -316,6 +295,7 @@ const parichaya = ancodaProduct('parichaya-ai', [
 ]);
 const atlasUrl = product('ancoda-atlas');
 const atlas = ancodaProduct('ancoda-atlas', [
+  { id: 'atlas-teaser' },
   { id: 'atlas-desk' },
   { id: 'atlas-browser', device: 'browser', url: 'floodUrl' in atlasUrl ? atlasUrl.floodUrl : undefined },
   { id: 'atlas-phone', device: 'phone' },
@@ -324,14 +304,13 @@ const atlas = ancodaProduct('ancoda-atlas', [
 const ocr = product('nepali-ocr');
 const drones = product('drones');
 
-export const researchPages: CatalogItem[] = [vista, tokenizer, tinyace, viopose, trajectory, policyPaper];
+export const researchPages: CatalogItem[] = [vista, tokenizer, viopose, trajectory, policyPaper];
 export const productPages: CatalogItem[] = [danta, parichaya, atlas];
 
 export const productRows: CatalogItem[] = [
   danta,
   parichaya,
   atlas,
-  tinyace,
   { ...tokenizer, status: product('devanagari-tokenizer').status, statusLabel: undefined, group: 'products' },
   {
     slug: ocr.id,
@@ -370,7 +349,7 @@ export const ventureRows: CatalogItem[] = ventures.map((item) => ({
   frames: [],
 }));
 
-export const selected: CatalogItem[] = [vista, tokenizer, danta, atlas, parichaya, tinyace];
+export const selected: CatalogItem[] = [vista, tokenizer, danta, atlas, parichaya];
 export const papers: CatalogItem[] = [vista, tokenizer, trajectory, policyPaper];
 
 export function findPage(slug: string, list: CatalogItem[]): CatalogItem {
@@ -393,7 +372,7 @@ export const lenses: { slug: string; label: string; links: { title: string; href
   {
     slug: 'media-lab',
     label: 'MIT Media Lab',
-    links: [vista, viopose, tokenizer, danta, atlas, tinyace].map((item) => ({
+    links: [vista, viopose, tokenizer, danta, atlas].map((item) => ({
       title: item.title,
       href: item.href ?? '/',
     })),
@@ -412,7 +391,7 @@ export const lenses: { slug: string; label: string; links: { title: string; href
   {
     slug: 'stanford-ee',
     label: 'Stanford MS EE',
-    links: [vista, viopose, tokenizer, tinyace, danta].map((item) => ({
+    links: [vista, viopose, tokenizer, danta].map((item) => ({
       title: item.title,
       href: item.href ?? '/',
     })),
@@ -420,7 +399,7 @@ export const lenses: { slug: string; label: string; links: { title: string; href
   {
     slug: 'sydney',
     label: 'University of Sydney',
-    links: [vista, tokenizer, trajectory, tinyace, atlas].map((item) => ({
+    links: [vista, tokenizer, trajectory, atlas].map((item) => ({
       title: item.title,
       href: item.href ?? '/',
     })),

@@ -14,6 +14,6 @@ Use only `src/content/profile.ts`. Missing facts render `TodoChip` in dev and no
 - No VioPose paper. No publications beyond the four.
 - Danta Med is a finalist/nominee, never a winner. Never write that patient data never leaves the hospital.
 - Tarka is a strategic compute partner only. Never mention HimalayaAI Labs or Samriddhi.
-- OCR is coming soon. Drones are exploration. TinyACE is in progress.
+- OCR is coming soon. Drones are exploration.
 - GPA is 3.888/4.0. CGPA is 8.22/10.
 - No email unless `person.links.email` is set.

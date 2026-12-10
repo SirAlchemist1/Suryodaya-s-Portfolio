@@ -124,9 +124,6 @@ export const products = [
     facts: ["Deployed Aug 2026", "Used by 17k+ people during the Bhotekoshi flood"],
     features: ["Alerts", "Crowdsourced photo upload", "Structured news", "Searchable name list", "AI news summaries in 100+ languages", "Helpline info"] },
   { id: "devanagari-tokenizer", name: "Ancoda Devanagari Tokenizer", status: "deployed" as Status, kind: "research asset", see: "publications.devanagari-tokenizer" },
-  { id: "tinyace", name: "TinyACE", status: "in-progress" as Status, repo: "https://github.com/ancoda-labs/TinyACE",
-    summary: "Research in progress: ACE-style context adaptation for Nepali on edge small language models (\"Playbooks Under Scarcity\"), applied as an offline Nepali farm assistant.",
-    collaborators: ["Dr. Bipendra Basnyat"] },
   { id: "nepali-ocr", name: "Nepali / Devanagari OCR", status: "coming-soon" as Status, summary: "Coming soon." },
   { id: "drones", name: "FPV and medicine/relief delivery drones", status: "exploration" as Status, summary: "Exploration in progress with Tri Vision (part of the Vision One team)." },
 ];
@@ -251,9 +248,11 @@ export const journeyImpacts: JourneyImpact[] = [
 export const personal = {
   school: "Head boy, Kendriya Vidyalaya (Embassy of India school), Kathmandu",
   childhood: "Lived in Canada as a child (2008–2010)",
-  music: "Self-taught guitar, keyboard and drums; sings; won a French singing competition at Alliance Française Nepal",
-  running: "Ran a 20 km hill run with Mira Rai",
-  esports: "Business development for an esports team that won the VCC Nepal/Bhutan qualifiers",
-  interests: ["DJing", "Philosophy", "Edge devices", "VR/AR"],
-  ritual: "Writes a new quote on a whiteboard every morning",
+  music:
+    "Self-taught guitar, keyboard and drums; sings and DJs; won a French singing competition at Alliance Française Nepal with Stromae's Papaoutai",
+  running: "Finished a 20 km Kathmandu hill run with Mira Rai with no training",
+  esports:
+    "Played competitively, then business development for the team that won the VCC Nepal/Bhutan qualifiers and reached the South Asia regionals",
+  interests: ["Edge devices", "VR/AR", "Geopolitics", "Philosophy of physics and consciousness"],
+  ritual: "Every morning starts the same way: a new quote on the whiteboard",
 };

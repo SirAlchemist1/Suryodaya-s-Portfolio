@@ -21,24 +21,49 @@ const portrait = mediaById('headshot');
     <div class="story">
       <h1>About</h1>
       <p>
-        I grew up in Kathmandu, where I was head boy at Kendriya Vidyalaya, the Embassy of India school, with two
-        years in Canada as a child. An ICCR scholarship from the Government of India took me to Delhi Technological
-        University for a B.Tech in software engineering, and from there I went to the University of Maryland for an
-        MS in Data Science.
+        I grew up in Kathmandu, with two childhood years in Canada, and went to Kendriya Vidyalaya, the Embassy of
+        India school. In 2018 I took gold, Rank 1, at the Science Olympiad at TechFest, IIT Bombay. A year later an
+        ICCR scholarship from the Government of India took me to Delhi Technological University to study software
+        engineering, and from there I went to the University of Maryland for an MS in Data Science.
       </p>
       <p>
-        At Maryland I worked in the Perception and Robotics Group. As a research intern at the Harvard Ophthalmology
-        AI &amp; Robotics Lab I recorded the egocentric data behind <a href="/research/vista">VISTA</a>. Then I came
-        home and founded <a href="/ancoda">Ancoda Labs</a>. I stepped down as CEO in September 2026 and now lead our
-        research arm, A4 Research Lab. I am also a visiting AI policy research fellow at the Policy Research
+        At Maryland I joined the Perception and Robotics Group, building tools that align camera, audio and motion
+        data. At the Harvard Ophthalmology AI &amp; Robotics Lab I spent my days wearing smart glasses, recording the
+        egocentric data behind <a href="/research/vista">VISTA</a>, a benchmark built around what blind and
+        low-vision people actually ask. Then I came home and founded <a href="/ancoda">Ancoda Labs</a>, where I lead
+        our research arm, A4 Research Lab. I'm also a visiting AI policy research fellow at the Policy Research
         Institute, Government of Nepal.
       </p>
       <p>
-        Outside work I play guitar, keyboard and drums, all self-taught, and I sing; I once won a French singing
-        competition at Alliance Française Nepal. I have run a 20 km hill run with Mira Rai, done business development
-        for an esports team that won the VCC Nepal/Bhutan qualifiers, and I hold a Sho-Dan black belt in Shotokan
-        karate. Every morning I write a new quote on a whiteboard.
+        Wearables are where all of this points. Spending months inside a pair of smart glasses changed how I think
+        about computing: the best systems sit on your body, see what you see, and help before you ask. I took
+        Harvard's course on wearable devices and computer vision to go deeper, and I'm drawn to edge devices and
+        VR/AR, the hardware where that kind of help can run without the cloud. I'm also helping my brother's team
+        with FPV drones and an idea for a smart wheelchair. I want to build wearable systems that sense more than
+        their wearer can, and that work in places like Nepal, offline and on modest hardware.
       </p>
+      <p>
+        My first hack was a hand-me-down iPod Touch. I jailbroke it at twelve, just to play Pocket God. Games stayed
+        with me after that. I played competitively, then moved behind the scenes into esports, running business
+        development for the team that won the VCC Nepal/Bhutan qualifiers and went on to the South Asia regionals.
+      </p>
+      <p>
+        Music came the same way: from YouTube, by ear. I taught myself guitar, keyboard and drums, I sing, I DJ, and
+        I still can't read sheet music. That didn't stop me from winning a French singing competition at Alliance
+        Française Nepal with Stromae's "Papaoutai", sung phonetically against native speakers when I barely spoke
+        French.
+      </p>
+      <p>
+        For eight years I trained in Shotokan karate, three times a week, until I earned my Sho-Dan black belt and a
+        silver medal for Nepal at an India vs Nepal competition. It taught me discipline more than anything. I once
+        ran 20 km of Kathmandu hills alongside Mira Rai with no training at all, and finished.
+      </p>
+      <p>
+        I read widely outside my field. I've enjoyed the places where physics and old ideas about consciousness seem
+        to rhyme. I also follow geopolitics closely, because where a country like Nepal sits between powers shapes
+        what it can build, AI included.
+      </p>
+      <p class="close">Every morning starts the same way: a new quote on my whiteboard.</p>
     </div>
   </header>
 
@@ -93,17 +118,57 @@ const portrait = mediaById('headshot');
 </BaseLayout>
 
 <style>
-  .head { display: grid; gap: var(--space-8); margin-bottom: var(--space-12); }
-  .portrait-wrap { width: 180px; border-radius: 3px; overflow: hidden; }
-  .portrait { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; }
-  h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-6); }
-  .story p { margin: 0 0 var(--space-4); }
-  .story p:first-of-type { font-size: var(--fs-lg); line-height: 1.5; }
+  .head {
+    display: grid;
+    gap: var(--space-8);
+    margin-bottom: var(--space-16);
+  }
+  .portrait-wrap {
+    width: 180px;
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .portrait {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+  h1 {
+    font-size: var(--fs-3xl);
+    margin: 0 0 var(--space-8);
+  }
+  .story {
+    display: grid;
+    gap: var(--space-5);
+    max-width: var(--measure);
+  }
+  .story p {
+    margin: 0;
+    line-height: 1.65;
+  }
+  .story p:first-of-type {
+    font-size: var(--fs-lg);
+    line-height: 1.55;
+  }
+  .story .close {
+    margin-top: var(--space-2);
+    color: var(--fg-muted);
+    font-style: italic;
+  }
 
   .block h2 a { color: inherit; text-decoration: none; }
   .block h2 a:hover { color: var(--accent); }
   .cv { list-style: none; margin: 0; padding: 0; }
-  .cv > li { display: grid; grid-template-columns: 1fr; gap: var(--space-1); padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+  .cv > li {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-1);
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--line);
+  }
   .cv > li:last-child { border-bottom: 0; }
   .when { color: var(--fg-muted); font-size: var(--fs-small); font-variant-numeric: tabular-nums; }
   .what { margin: 0; }
@@ -112,8 +177,12 @@ const portrait = mediaById('headshot');
   .map-link { margin: var(--space-3) 0 0; font-size: var(--fs-small); }
 
   @media (min-width: 720px) {
-    .head { grid-template-columns: 180px minmax(0, 1fr); align-items: start; gap: var(--space-10); }
-    .head .portrait-wrap { margin-top: var(--space-2); }
+    .head {
+      grid-template-columns: 180px minmax(0, 1fr);
+      align-items: start;
+      gap: var(--space-12);
+    }
+    .head .portrait-wrap { margin-top: 0.35em; }
     .cv > li { grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-6); }
   }
 </style>
