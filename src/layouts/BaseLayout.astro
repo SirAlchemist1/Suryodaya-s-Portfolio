@@ -4,6 +4,7 @@ import '@fontsource-variable/newsreader/opsz-italic.css';
 import '@fontsource/noto-serif-devanagari/devanagari-400.css';
 import '@fontsource/noto-serif-devanagari/devanagari-600.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource-variable/inter-tight/wght.css';
 import '../styles/global.css';
 import Dock from '../components/Dock.astro';
 import SearchPalette from '../components/SearchPalette.astro';
@@ -96,12 +97,13 @@ const elsewhere = [
     {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {hasNotes && <link rel="alternate" type="application/rss+xml" title="Notes" href="/notes/rss.xml" />}
-    <meta name="theme-color" content="#F6F5F1" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#151816" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F4F4F1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)" />
   </head>
-  <body>
+  <body data-home={path === '/' ? '' : undefined}>
     <a href="#main" class="skip-link">Skip to content</a>
     <div class:list={['page', { wide }]}>
+      {path === '/' && <canvas class="glyph-rain" aria-hidden="true" data-glyphs={`${person.name} · Ancoda Labs · Kathmandu · अक्षर · VISTA · `}></canvas>}
       <header class="site-head">
         {path === '/' || path.startsWith('/cv') ? <span></span> : <a class="home" href="/">{person.name}</a>}
         <button type="button" class="search-hint" data-open-search>
@@ -111,8 +113,10 @@ const elsewhere = [
       <main id="main">
         <slot />
       </main>
+      <canvas class="dot-band" aria-hidden="true" data-wordmark={person.name.split(' ')[0]}></canvas>
       <footer class="site-foot">
         <p>{person.name}, {person.location}</p>
+        <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause motion</button>
         <ul>
           {footerLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
           {elsewhere.map((link) => <li><a href={link.href} rel="me">{link.label}</a></li>)}
@@ -122,11 +126,14 @@ const elsewhere = [
     <Dock><Stamps /></Dock>
     <Passport />
     <SearchPalette />
+    <script>
+      import '../scripts/ascii.ts';
+    </script>
   </body>
 </html>
 
 <style>
-  .page { max-width: calc(var(--content-max) + 2 * var(--space-6)); margin: 0 auto; padding: 0 var(--space-6); }
+  .page { position: relative; isolation: isolate; max-width: calc(var(--content-max) + 2 * var(--space-6)); margin: 0 auto; padding: 0 var(--space-6); }
   .page.wide { max-width: 1240px; }
 
   .site-head {

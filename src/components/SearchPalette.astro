@@ -3,14 +3,12 @@
  * ⌘K / Ctrl+K search over every page, project, artifact and note.
  * The index is built at build time and searched in the browser.
  */
-import Icon from './Icon.astro';
 import { searchIndex } from '../lib/search';
 ---
 
 <dialog class="palette" aria-label="Search the site" data-palette>
   <form method="dialog" class="palette-box">
     <label class="palette-field">
-      <Icon name="search" size={18} />
       <span class="visually-hidden">Search</span>
       <input
         type="search"
@@ -39,7 +37,7 @@ import { searchIndex } from '../lib/search';
     margin: 12vh auto auto;
     padding: 0;
     border: 1px solid var(--line);
-    border-radius: 14px;
+    border-radius: 4px;
     background: var(--bg);
     color: var(--fg);
     box-shadow: var(--shadow);
@@ -53,12 +51,13 @@ import { searchIndex } from '../lib/search';
   }
   .palette-field input {
     flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--fg);
-    font: inherit; font-size: var(--fs-lg); padding: var(--space-2) 0;
+    font: 400 var(--fs-lg) / 1.4 var(--font-mono); padding: var(--space-2) 0; caret-color: var(--cobalt); caret-shape: block;
   }
+  .palette-field::before { content: '>'; font-family: var(--font-mono); font-size: var(--fs-lg); color: var(--cobalt); }
   .palette-field input::-webkit-search-cancel-button { display: none; }
   kbd {
     font: inherit; font-size: var(--fs-micro); color: var(--fg-muted);
-    border: 1px solid var(--line); border-radius: 5px; padding: 0 5px; margin: 0 2px;
+    border: 1px solid var(--line); border-radius: 2px; padding: 0 5px; margin: 0 2px;
   }
   .palette-results { list-style: none; margin: 0; padding: var(--space-2); overflow-y: auto; }
   .palette-results :global(li) { margin: 0; max-width: none; }

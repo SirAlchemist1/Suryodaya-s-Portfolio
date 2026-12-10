@@ -1,0 +1,141 @@
+/*
+ * The ASCII layer: a quiet print page where the pictures break into characters,
+ * dots and pixel blocks (src/scripts/ascii.ts). Type is a tight grotesk; every
+ * italic label on the site is set in mono instead, through the face below.
+ */
+
+/* Italic in the body face is drawn with IBM Plex Mono, so labels, dates and
+   captions read as terminal output without touching each component. */
+@font-face {
+  font-family: 'Inter Tight Variable';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  size-adjust: 88%;
+  src: url('../assets/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+}
+
+@layer base {
+  html {
+    font-feature-settings: 'ss01', 'cv11';
+  }
+
+  body {
+    /* paper grain */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+
+  h1 {
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+  }
+
+  :is(em, i, cite) {
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background: var(--cobalt);
+    color: var(--bg);
+  }
+}
+
+/* Figure-style captions in brackets */
+.meta,
+figcaption {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: var(--fs-micro);
+  letter-spacing: 0.01em;
+}
+
+/* Pictures that ascii.ts turns into characters */
+.ascii-host {
+  position: relative;
+}
+
+.ascii-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
+  transition: opacity 420ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ascii-host:is(:hover, :focus-within) > .ascii-canvas,
+a:is(:hover, :focus-visible) .ascii-canvas {
+  opacity: 0;
+}
+
+.ascii-tag {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  z-index: 1;
+  padding: 1px 5px;
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 10px/1.4 var(--font-mono);
+  pointer-events: none;
+}
+
+/* The halftone band above the footer, and the glyph rain on the home page */
+.dot-band {
+  display: block;
+  width: 100%;
+  height: clamp(120px, 16vw, 220px);
+  margin-top: var(--space-16);
+}
+
+.glyph-rain {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 240px;
+  width: 100%;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 90%);
+  mask-image: linear-gradient(to bottom, #000 20%, transparent 90%);
+}
+
+@media print {
+  .ascii-canvas,
+  .ascii-tag,
+  .dot-band,
+  .glyph-rain {
+    display: none !important;
+  }
+
+  body {
+    background-image: none;
+  }
+}
+
+.motion-toggle {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--fg);
+  font: 400 var(--fs-micro) / 1 var(--font-mono);
+  cursor: pointer;
+}
+
+.motion-toggle:hover {
+  border-color: var(--fg);
+}
+
+.motion-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

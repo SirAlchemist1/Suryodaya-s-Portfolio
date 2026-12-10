@@ -1,18 +1,22 @@
 /*
  * Paper and ink. Light is the page by day; dark is the same page at night.
- * Ancoda's emerald is the only colour, used for links and status marks.
+ * Cobalt is the ink of links, dots and glyphs; emerald is kept for Ancoda Labs.
  * scripts/contrast.ts parses this file.
  */
 
 :root {
-  --paper: #f6f5f1;
-  --paper-2: #ecebe5;
-  --ink: #1c201e;
-  --ink-muted: #5c6460;
-  --rule: #dcd9d0;
+  --paper: #f4f4f1;
+  --paper-2: #eaeae6;
+  --ink: #141414;
+  --ink-muted: #5b5b57;
+  --rule: #d9d9d4;
   --emerald-ink: #0b6b4f;
   --emerald: #0b6b4f;
   --emerald-glow: rgba(11, 107, 79, 0.07);
+  /* ASCII theme: cobalt is the ink of every dot, glyph and link; orange is a single spot per page. */
+  --cobalt: #2f3fd8;
+  --cobalt-glow: rgba(47, 63, 216, 0.08);
+  --spot: #c2410c;
 
   /* kept for components that still name them */
   --obsidian: #1c201e;
@@ -64,10 +68,10 @@
   --line: var(--rule);
   --fg: var(--ink);
   --fg-muted: var(--ink-muted);
-  --accent: var(--emerald-ink);
-  --link: var(--emerald-ink);
-  --glow: var(--emerald-glow);
-  --focus: var(--emerald-ink);
+  --accent: var(--cobalt);
+  --link: var(--cobalt);
+  --glow: var(--cobalt-glow);
+  --focus: var(--cobalt);
   --grid-dot: transparent;
   --shadow: 0 1px 2px rgb(28 32 30 / 0.06), 0 8px 24px rgb(28 32 30 / 0.08);
   --surface: rgb(246 245 241 / 0.86);
@@ -76,14 +80,17 @@
 }
 
 :root[data-theme='dark'] {
-  --paper: #151816;
-  --paper-2: #1e2220;
-  --ink: #e8e6e0;
-  --ink-muted: #a6ada8;
-  --rule: #313733;
+  --paper: #101114;
+  --paper-2: #1a1b20;
+  --ink: #ecece8;
+  --ink-muted: #a3a3a0;
+  --rule: #2c2d33;
   --emerald-ink: #6fcfa6;
   --emerald: #6fcfa6;
   --emerald-glow: rgba(111, 207, 166, 0.1);
+  --cobalt: #8f9bff;
+  --cobalt-glow: rgba(143, 155, 255, 0.12);
+  --spot: #ff8a4c;
 
   --obsidian: #e8e6e0;
   --obsidian-2: #1e2220;

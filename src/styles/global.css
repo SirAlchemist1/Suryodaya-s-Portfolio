@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import './tokens.css';
+@import './ascii.css';
 
 @theme inline {
   --color-bg: var(--bg);
@@ -9,8 +10,9 @@
   --color-fg-muted: var(--fg-muted);
   --color-accent: var(--accent);
   --color-link: var(--link);
-  --font-display: 'Newsreader Variable', 'Noto Serif Devanagari', Georgia, serif;
-  --font-sans: 'Newsreader Variable', 'Noto Serif Devanagari', Georgia, serif;
+  --font-display: 'Inter Tight Variable', 'Noto Serif Devanagari', system-ui, sans-serif;
+  --font-sans: 'Inter Tight Variable', 'Noto Serif Devanagari', system-ui, sans-serif;
+  --font-serif: 'Newsreader Variable', Georgia, serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
   --font-deva: 'Noto Serif Devanagari', 'Newsreader Variable', serif;
   --font-deva-display: 'Noto Serif Devanagari', 'Newsreader Variable', serif;
