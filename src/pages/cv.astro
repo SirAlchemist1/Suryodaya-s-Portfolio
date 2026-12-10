@@ -48,6 +48,18 @@ const sections = [
   { id: 'talks', label: 'Talks' },
 ];
 
+const contact: { text: string; href?: string }[] = [{ text: person.location }];
+if (person.links.email) contact.push({ text: person.links.email, href: `mailto:${person.links.email}` });
+if ('phone' in person.links && person.links.phone) {
+  contact.push({ text: person.links.phone, href: `tel:${person.links.phone.replace(/[^\d+]/g, '')}` });
+}
+contact.push(
+  { text: 'GitHub', href: person.links.github },
+  { text: 'LinkedIn', href: person.links.linkedin },
+  { text: 'ORCID', href: person.links.orcid },
+);
+if ('ancoda' in person.links && person.links.ancoda) contact.push({ text: 'Ancoda Labs', href: person.links.ancoda });
+
 const hostedTalks = talks.filter((talk) => talk.host);
 const extracurricular = [
   personal.school,
@@ -65,13 +77,12 @@ const extracurricular = [
     <h1>{person.name}</h1>
     <p class="lede">{person.oneLiner}</p>
     <p class="contact">
-      <span>{person.location}</span>
-      {person.links.email && <a href={`mailto:${person.links.email}`}>{person.links.email}</a>}
-      {'phone' in person.links && person.links.phone && <a href={`tel:${person.links.phone.replace(/\D/g, '')}`}>{person.links.phone}</a>}
-      <a href={person.links.github}>GitHub</a>
-      <a href={person.links.linkedin}>LinkedIn</a>
-      <a href={person.links.orcid}>ORCID</a>
-      {'ancoda' in person.links && <a href={person.links.ancoda}>Ancoda Labs</a>}
+      {contact.map((item, index) => (
+        <span class="bit">
+          {item.href ? <a href={item.href}>{item.text}</a> : <span>{item.text}</span>}
+          {index < contact.length - 1 && <span class="dot" aria-hidden="true">·</span>}
+        </span>
+      ))}
     </p>
     <div class="cv-actions">
       <button type="button" class="print" data-print>Print or save as PDF</button>
@@ -159,10 +170,10 @@ const extracurricular = [
     <h2>Technical skills</h2>
     <dl class="skills">
       {skills.map((group) => (
-        <p>
+        <div>
           <dt>{group.label}</dt>
           <dd>{group.items.join(', ')}</dd>
-        </p>
+        </div>
       ))}
     </dl>
   </section>
@@ -223,7 +234,9 @@ const extracurricular = [
 <style>
   h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-3); }
   .lede { margin: 0 0 var(--space-3); max-width: 60ch; line-height: 1.5; }
-  .contact { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-5); margin: 0 0 var(--space-6); color: var(--fg-muted); font-size: var(--fs-small); }
+  .contact { display: flex; flex-wrap: wrap; align-items: baseline; margin: 0 0 var(--space-6); color: var(--fg-muted); font-size: var(--fs-small); }
+  .bit { white-space: nowrap; }
+  .dot { margin: 0 0.55em; color: var(--fg-muted); }
   .cv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); font-size: var(--fs-small); }
   .print {
     padding: 6px 16px; border: 1px solid var(--fg); border-radius: 999px; background: var(--fg); color: var(--bg);
@@ -232,15 +245,14 @@ const extracurricular = [
   .print:hover { background: var(--accent); border-color: var(--accent); }
 
   .tabs {
-    position: sticky; top: 0; z-index: 5; display: flex; gap: var(--space-5); overflow-x: auto;
+    position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5);
     margin: var(--space-12) 0 0; padding: var(--space-3) 0; background: var(--bg); border-bottom: 1px solid var(--line);
-    scrollbar-width: none;
   }
   .tabs a { flex: none; color: var(--fg-muted); text-decoration: none; font-size: var(--fs-small); font-style: italic; }
   .tabs a:hover, .tabs a[aria-current='true'] { color: var(--fg); }
   .tabs a[aria-current='true'] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 0.35em; }
 
-  .cv-section { padding-top: var(--space-12); scroll-margin-top: var(--space-12); }
+  .cv-section { padding-top: var(--space-12); scroll-margin-top: 6rem; }
   .cv-section h2 {
     font-size: var(--fs-small); font-style: italic; font-weight: 400; color: var(--fg-muted);
     margin: 0 0 var(--space-6); padding-bottom: var(--space-2); border-bottom: 1px solid var(--line);
@@ -261,8 +273,8 @@ const extracurricular = [
   .notes li { margin: var(--space-1) 0 0; }
 
   .skills { margin: 0; }
-  .skills p { display: grid; gap: var(--space-1); margin: 0 0 var(--space-4); max-width: 62ch; }
-  .skills dt { margin: 0; font-size: var(--fs-small); font-style: italic; color: var(--fg-muted); }
+  .skills > div { display: grid; gap: var(--space-1); margin: 0 0 var(--space-4); max-width: 62ch; }
+  .skills dt { margin: 0; font-size: var(--fs-small); font-style: italic; font-weight: 400; color: var(--fg-muted); }
   .skills dd { margin: 0; font-size: var(--fs-small); line-height: 1.55; }
 
   .plain-list { margin: 0; padding-left: 1.1em; max-width: 62ch; font-size: var(--fs-small); line-height: 1.55; color: var(--fg-muted); }
@@ -294,14 +306,19 @@ const extracurricular = [
 <script>
   document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
   const links = [...document.querySelectorAll<HTMLAnchorElement>('.tabs a')];
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        for (const link of links) link.setAttribute('aria-current', String(link.hash === `#${entry.target.id}`));
-      }
-    },
-    { rootMargin: '-30% 0px -60% 0px' },
-  );
-  document.querySelectorAll('.cv-section').forEach((section) => observer.observe(section));
+  const sections = [...document.querySelectorAll<HTMLElement>('.cv-section')];
+  const mark = () => {
+    const nav = document.querySelector('.tabs');
+    const line = (nav?.getBoundingClientRect().bottom ?? 48) + 64;
+    let current = sections[0];
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= line) current = section;
+    }
+    for (const link of links) {
+      if (current && link.hash === `#${current.id}`) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    }
+  };
+  mark();
+  window.addEventListener('scroll', mark, { passive: true });
 </script>

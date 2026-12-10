@@ -49,6 +49,11 @@ if (!src && !dev) return;
         <video controls muted playsinline preload="none" poster={poster} aria-label={alt}>
           <source src={src} type="video/mp4" />
         </video>
+      ) : poster && src.endsWith('.gif') ? (
+        <>
+          <img class="motion" src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+          <img class="still" src={poster} alt="" aria-hidden="true" width={width} height={height} />
+        </>
       ) : (
         <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
       )
@@ -76,6 +81,11 @@ if (!src && !dev) return;
   }
   .kind-figure .media-box { background: var(--mat); border: 1px solid var(--line); }
   .kind-figure .media-box img { object-fit: contain; }
+  .media-box .still { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .media-box .motion { display: none; }
+    .media-box .still { display: block; }
+  }
   figcaption { margin-top: var(--space-2); max-width: var(--measure); line-height: 1.5; }
   .is-brand { max-width: 360px; }
 </style>

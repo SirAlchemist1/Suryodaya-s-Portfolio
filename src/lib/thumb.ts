@@ -9,6 +9,8 @@ export interface WorkThumb {
   kind: MediaKind;
   position?: string;
   videoSrc?: string;
+  /** Animated stand-in. `src` stays the still, for reduced motion and link previews. */
+  gifSrc?: string;
 }
 
 const previewVideoSlots: Record<string, string> = {
@@ -31,7 +33,16 @@ export function thumbForItem(item: Pick<CatalogItem, 'slug' | 'frames'>): WorkTh
   }
   const preview = previewFor(item.slug);
   // Danta Med uses the live DantaPPT iframe everywhere viewers interact; keep preview src for OG only.
-  if (preview && item.slug !== 'danta-med') return { src: asset(preview.src), kind: preview.kind };
+  if (preview && item.slug !== 'danta-med') {
+    const motion = item.frames
+      .map((frame) => mediaById(frame.id))
+      .find((slot) => slot.poster === preview.src && slot.src?.endsWith('.gif'));
+    return {
+      src: asset(preview.src),
+      kind: preview.kind,
+      ...(motion?.src ? { gifSrc: asset(motion.src) } : {}),
+    };
+  }
   if (preview && item.slug === 'danta-med') return undefined;
   for (const frame of item.frames) {
     const slot = mediaById(frame.id);

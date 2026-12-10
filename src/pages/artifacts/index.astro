@@ -44,7 +44,7 @@ const dantaDeck = findPage('danta-med', productPages).deckEmbedUrl;
       cards.map((card) => (
         <li class:list={['card', `kind-${card.kind}`]} data-card={card.kind}>
           {card.id === 'tokenizer-playground' && (
-            <a class="preview tokenizer-preview" href={card.href} tabindex="-1" aria-hidden="true">
+            <a class="preview tokenizer-preview stage" href={card.href} tabindex="-1" aria-hidden="true">
               <span class="sample" lang="ne">{sample}</span>
               <span class="split">
                 {letters.map((letter) => <span lang="ne">{letter}</span>)}
@@ -52,17 +52,17 @@ const dantaDeck = findPage('danta-med', productPages).deckEmbedUrl;
             </a>
           )}
           {card.id === 'journey-map' && (
-            <a class="preview journey-card" href={card.href} tabindex="-1" aria-hidden="true">
+            <a class="preview journey-card stage" href={card.href} tabindex="-1" aria-hidden="true">
               <JourneyMap preview />
             </a>
           )}
           {card.id === 'danta-med' && dantaDeck && (
-            <div class="clip deck-clip">
+            <div class="clip deck-clip stage">
               <DantaDeckFrame src={dantaDeck} compact title="Danta Med deck" />
             </div>
           )}
           {card.picture?.src && card.picture.kind === 'video' && card.id !== 'danta-med' && (
-            <div class="clip">
+            <div class="clip stage">
               <video controls muted loop playsinline preload="metadata" poster={card.picture.poster} aria-label={card.picture.alt}>
                 <source src={card.picture.src} type="video/mp4" />
               </video>
@@ -71,11 +71,14 @@ const dantaDeck = findPage('danta-med', productPages).deckEmbedUrl;
           {card.picture?.src && card.picture.kind !== 'video' && card.id !== 'danta-med' && (
             <button
               type="button"
-              class:list={['zoom', { figure: card.picture.kind === 'figure', brand: card.picture.brand }]}
+              class:list={['zoom', 'stage', { figure: card.picture.kind === 'figure', brand: card.picture.brand, motion: Boolean(card.picture.poster && card.picture.src.endsWith('.gif')) }]}
               data-zoom={zoomable.findIndex((item) => item.id === card.id)}
               aria-label={`Enlarge: ${card.title}`}
             >
-              <img src={card.picture.src} alt={card.picture.alt} loading="lazy" decoding="async" style={`aspect-ratio:${card.picture.aspect}`} />
+              <img class:list={{ 'tile-motion': Boolean(card.picture.poster && card.picture.src.endsWith('.gif')) }} src={card.picture.src} alt={card.picture.alt} loading="lazy" decoding="async" />
+              {card.picture.poster && card.picture.src.endsWith('.gif') && (
+                <img class="tile-still" src={card.picture.poster} alt="" aria-hidden="true" />
+              )}
             </button>
           )}
           <div class="body">
@@ -109,7 +112,7 @@ const dantaDeck = findPage('danta-med', productPages).deckEmbedUrl;
     type="application/json"
     id="zoom-data"
     set:html={JSON.stringify(
-      zoomable.map((card) => ({ src: card.picture?.src, alt: card.picture?.alt, title: card.title, caption: card.caption, href: card.href, action: card.action })),
+      zoomable.map((card) => ({ src: card.picture?.src, poster: card.picture?.poster, alt: card.picture?.alt, title: card.title, caption: card.caption, href: card.href, action: card.action })),
     ).replace(/</g, '\\u003c')}
   />
 </BaseLayout>
@@ -123,33 +126,41 @@ const dantaDeck = findPage('danta-med', productPages).deckEmbedUrl;
     padding: 3px 14px; border: 1px solid var(--line); border-radius: 999px; background: transparent;
     color: var(--fg-muted); font: inherit; font-size: var(--fs-small); cursor: pointer;
   }
-  .kinds button span { opacity: 0.6; margin-left: 2px; }
+  .kinds button span { opacity: 0.6; margin-left: 0.4em; }
   .kinds button:hover { color: var(--fg); border-color: var(--fg-muted); }
   .kinds button[aria-pressed='true'] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
 
-  .art-grid { columns: 1; column-gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
-  .card { break-inside: avoid; margin: 0 0 var(--space-6); max-width: none; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); }
+  .art-grid { display: grid; grid-template-columns: 1fr; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+  .card { display: flex; flex-direction: column; margin: 0; max-width: none; height: 100%; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bg); }
   .card[hidden] { display: none; }
-  .clip { background: var(--bg-2); }
-  .clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  .stage { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-2); }
+  .stage > img, .stage > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .clip video { display: block; }
   .clip.deck-clip { background: #faf6ee; }
-  .clip.deck-clip :global(.deck-wrap) { border: 0; border-radius: 0; }
-  .zoom { display: block; width: 100%; padding: 0; border: 0; background: var(--bg-2); cursor: zoom-in; }
-  .zoom img { display: block; width: 100%; height: auto; object-fit: cover; transition: transform var(--dur-3) var(--ease); }
+  .clip.deck-clip :global(.deck-wrap) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 0; aspect-ratio: auto; }
+  .zoom { width: 100%; padding: 0; border: 0; cursor: zoom-in; }
+  .zoom img { transition: transform var(--dur-3) var(--ease); }
   .zoom:hover img { transform: scale(1.015); }
-  .zoom.figure { background: var(--mat); padding: var(--space-3); }
+  .zoom.figure { background: var(--mat); }
   .zoom.figure img { object-fit: contain; }
+  .zoom.motion .tile-still { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .zoom.motion .tile-motion { display: none; }
+    .zoom.motion .tile-still { display: block; }
+  }
   .zoom.brand { background: #000; }
-  .preview { display: block; text-decoration: none; }
-  .tokenizer-preview { display: grid; gap: var(--space-3); justify-items: center; padding: var(--space-8) var(--space-4); background: var(--glow); color: var(--fg); }
+  .zoom.brand img { object-fit: contain; }
+  .preview { text-decoration: none; }
+  .tokenizer-preview { display: grid; align-content: center; justify-items: center; gap: var(--space-3); background: var(--glow); color: var(--fg); }
   .sample { font-family: var(--font-deva); font-size: 2.4rem; line-height: 1.2; }
   .split { display: flex; gap: 6px; }
   .split span {
     font-family: var(--font-deva); font-size: 1.5rem; padding: 2px 10px; border: 1px solid var(--accent);
     border-radius: 8px; background: var(--bg);
   }
-  .journey-card { padding: var(--space-6) var(--space-4); background: var(--bg-2); }
-  .body { padding: var(--space-4) var(--space-6) var(--space-6); }
+  .journey-card { display: flex; align-items: center; padding: var(--space-4); background: var(--bg-2); }
+  .journey-card :global(svg) { width: 100%; height: auto; }
+  .body { flex: 1; padding: var(--space-4) var(--space-6) var(--space-6); }
   .kind { margin: 0 0 var(--space-1); color: var(--fg-muted); font-size: var(--fs-micro); font-style: italic; }
   h2 { font-size: var(--fs-xl); margin: 0 0 var(--space-2); }
   .caption { margin: 0 0 var(--space-3); color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.55; }
@@ -171,8 +182,8 @@ const dantaDeck = findPage('danta-med', productPages).deckEmbedUrl;
     background: var(--surface); color: var(--fg); font: inherit; font-size: 1.3rem; line-height: 1; cursor: pointer;
   }
 
-  @media (min-width: 680px) { .art-grid { columns: 2; } }
-  @media (min-width: 1080px) { .art-grid { columns: 3; } }
+  @media (min-width: 680px) { .art-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1080px) { .art-grid { grid-template-columns: 1fr 1fr 1fr; } }
 </style>
 
 <script>
@@ -193,6 +204,7 @@ const dantaDeck = findPage('danta-med', productPages).deckEmbedUrl;
   // Lightbox with previous / next and arrow keys.
   interface Shot {
     src: string;
+    poster?: string;
     alt: string;
     title: string;
     caption: string;
@@ -210,7 +222,8 @@ const dantaDeck = findPage('danta-med', productPages).deckEmbedUrl;
     if (!box || !img || !title || !caption || !link || !shots.length) return;
     at = (index + shots.length) % shots.length;
     const shot = shots[at];
-    img.src = shot.src ? withBase(shot.src) : '';
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches && shot.poster;
+    img.src = (still ? shot.poster : shot.src) ? withBase(still ? shot.poster! : shot.src) : '';
     img.alt = shot.alt;
     title.textContent = shot.title;
     caption.textContent = shot.caption;

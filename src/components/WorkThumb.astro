@@ -18,13 +18,18 @@ const thumb = item.deckEmbedUrl ? undefined : thumbForItem(item);
     </span>
   ) : (
     thumb && (
-      <span class:list={['thumb', `kind-${thumb.kind}`, { video: thumb.videoSrc, compact }]}>
+      <span class:list={['thumb', `kind-${thumb.kind}`, { video: thumb.videoSrc, motion: thumb.gifSrc, compact }]}>
         {
           thumb.videoSrc ? (
             <>
               <video class="thumb-motion" muted loop playsinline autoplay preload="metadata" poster={thumb.src} aria-hidden="true">
                 <source src={thumb.videoSrc} type="video/mp4" />
               </video>
+              <img class="thumb-still" src={thumb.src} alt="" aria-hidden="true" />
+            </>
+          ) : thumb.gifSrc ? (
+            <>
+              <img class="thumb-motion" src={thumb.gifSrc} alt="" />
               <img class="thumb-still" src={thumb.src} alt="" aria-hidden="true" />
             </>
           ) : (
@@ -47,12 +52,12 @@ const thumb = item.deckEmbedUrl ? undefined : thumbForItem(item);
     background: var(--bg-2);
   }
   .thumb :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .thumb.video .thumb-still { display: none; }
+  .thumb.video .thumb-still, .thumb.motion .thumb-still { display: none; }
   .thumb.deck-live { padding: 0; background: #faf6ee; border: 1px solid var(--line); }
   .thumb.deck-live :global(.deck-wrap) { aspect-ratio: inherit; height: 100%; border: 0; border-radius: 0; }
   @media (prefers-reduced-motion: reduce) {
-    .thumb.video .thumb-motion { display: none; }
-    .thumb.video .thumb-still { display: block; object-fit: cover; }
+    .thumb.video .thumb-motion, .thumb.motion .thumb-motion { display: none; }
+    .thumb.video .thumb-still, .thumb.motion .thumb-still { display: block; object-fit: cover; }
   }
   .thumb.kind-figure { background: var(--mat); border: 1px solid var(--line); }
   .thumb.kind-figure img { object-fit: contain; padding: 4px; }

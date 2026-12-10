@@ -113,6 +113,7 @@ const mapLabel =
           class="stop"
           style={`left:${pos.left}%;top:${pos.top}%`}
           data-stop={pin.numbers[0] - 1}
+          data-place={pin.key}
           aria-label={`${pin.name}: stop ${pin.numbers.join(' and ')}`}
         >
           <span class="stop-label">{pin.name}</span>
@@ -171,12 +172,15 @@ const mapLabel =
   }
   .stop:hover, .stop:focus-visible { background: var(--glow); }
   .stop-label {
-    position: absolute; left: 50%; bottom: calc(100% - 2px); transform: translateX(-50%);
-    padding: 0 6px; border-radius: 4px; background: var(--surface);
+    position: absolute; left: 50%; bottom: calc(100% + 2px); transform: translateX(-50%);
+    padding: 0 6px; border-radius: 4px; background: var(--bg); box-shadow: 0 0 0 4px var(--bg);
     color: var(--fg); font-size: var(--fs-micro); white-space: nowrap; pointer-events: none;
   }
-  .stop[data-stop='1'] .stop-label,
-  .stop[data-stop='2'] .stop-label { bottom: auto; top: calc(100% - 2px); }
+  /* Neighbours sit a few dozen pixels apart, so each name takes the open side. */
+  .stop[data-place='boston'] .stop-label { left: calc(100% - 4px); bottom: calc(100% - 4px); transform: none; }
+  .stop[data-place='collegePark'] .stop-label { right: calc(100% - 4px); left: auto; top: calc(100% - 4px); bottom: auto; transform: none; }
+  .stop[data-place='delhi'] .stop-label { right: calc(100% + 2px); left: auto; top: 50%; bottom: auto; transform: translateY(-50%); }
+  .stop[data-place='kathmandu'] .stop-label { left: calc(100% + 2px); top: 50%; bottom: auto; transform: translateY(-50%); }
 
   .stops { list-style: none; margin: var(--space-6) 0 0; padding: 0; border-top: 1px solid var(--line); }
   .stops li { margin: 0; max-width: none; border-bottom: 1px solid var(--line); }
