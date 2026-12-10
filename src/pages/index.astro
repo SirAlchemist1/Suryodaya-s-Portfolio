@@ -5,7 +5,6 @@ import { mediaById } from '../content/media';
 import { person } from '../content/profile';
 import { findPage, papers, productPages, researchPages } from '../lib/catalog';
 import { withBase } from '../data/nav';
-import DantaDeckFrame from '../components/DantaDeckFrame.astro';
 import WorkThumb from '../components/WorkThumb.astro';
 import { thumbForItem } from '../lib/thumb';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -24,312 +23,224 @@ const work = [
   { year: '2023', name: 'Vehicle trajectory prediction survey', item: page('trajectory-survey') },
 ];
 
-/** The wall: real photos and figures from the work, each linking to its page. */
-const wall = [
-  { id: 'headshot', href: '/about', label: 'About me', glyphs: 'SURYODAYA BIKRAM SHAHI KATHMANDU ANCODA LABS' },
-  { id: 'vista-teaser', href: '/research/vista', label: 'VISTA: task categories montage', glyphs: 'VISTA EGOCENTRIC MULTISENSORY ACCESSIBILITY WEARABLES' },
-  { id: 'tokenizer-teaser', href: '/research/devanagari-tokenizer', label: 'Ancoda Devanagari tokenizer', glyphs: 'DEVANAGARI TOKENIZER NEPALI AKSHARA LOW RESOURCE NLP' },
-  { id: 'vista-aria', href: '/research/vista', label: 'VISTA: what the glasses record', glyphs: 'VISTA EGOCENTRIC MULTISENSORY ACCESSIBILITY WEARABLES' },
-  { id: 'viopose-rig', href: '/research/viopose-tools', label: 'VioPose sync tools' },
-  { id: 'parichaya-kyc-teaser', href: '/ancoda/parichaya-ai', label: 'Parichaya AI KYC flow' },
-  { id: 'vista-overview', href: '/research/vista', label: 'VISTA: multisensory baseline', glyphs: 'VISTA EGOCENTRIC MULTISENSORY ACCESSIBILITY WEARABLES' },
-  { id: 'atlas-desk', href: '/ancoda/ancoda-atlas', label: 'Ancoda Atlas', glyphs: 'ANCODA ATLAS BHOTEKOSHI FLOOD OPEN SOURCE DISASTER RESPONSE' },
-  { id: 'trajectory-cover', href: '/research/trajectory-survey', label: 'Trajectory prediction survey' },
-  { id: 'coverage-techpana', href: 'https://techpana.com/2026/158062/building-nepals-ai-future-the-vision-behind-ancoda-labs-and-its-mission-to-put-nepali-innovation-on-the-global-map', label: 'TechPana profile' },
-]
-  .map((tile) => ({ ...tile, media: mediaById(tile.id) }))
-  .filter((tile) => tile.media.src);
-const dantaMed = page('danta-med');
+const portrait = mediaById('headshot');
 ---
 
 <BaseLayout description={person.oneLiner} wide>
   <div class="home">
-    <div class="text">
-      <h1>{person.name}</h1>
-      {person.nameDevanagari && <p lang="ne" class="deva">{person.nameDevanagari}</p>}
-
-      <div class="intro">
-        <p>
-          I build AI that has to work where AI usually doesn't: offline, on modest hardware, and in Nepali. I'm the
-          founder of <a href="/ancoda">Ancoda Labs</a> in Kathmandu, where I now lead our research lab, and a visiting
-          AI policy research fellow at the Policy Research Institute, Government of Nepal.
+    <section class="hero" aria-labelledby="claim">
+      <div class="hero-text">
+        <p class="who">{person.name}</p>
+        <h1 id="claim">I build AI that works where AI usually doesn't.</h1>
+        <p class="lede">
+          Offline, on modest hardware, and in Nepali. I founded <a href="/ancoda">Ancoda Labs</a> in Kathmandu and lead
+          its research lab, and I'm a visiting AI policy research fellow at the Policy Research Institute, Government of
+          Nepal.
         </p>
-        <p>
-          As a research intern at the Harvard Ophthalmology AI &amp; Robotics Lab, I recorded egocentric data with
-          smart glasses for <a href="/research/vista">blind and low-vision users</a>. At the University of Maryland I
-          did my MS in Data Science and built{' '}
-          <a href="/research/viopose-tools">tools that align camera, audio and motion data</a> in the Perception and
-          Robotics Group.
-        </p>
-        <p>
-          Next, I want to build wearable systems that sense more than their wearer can and help them act. The papers
-          and products are below, and every picture on this page comes from the work itself.
+        <p class="actions">
+          <a class="button primary" href="#work">See the work</a>
+          <a class="button" href="/cv">Read my CV</a>
         </p>
       </div>
+      <figure class="portrait" data-ascii-portrait>
+        <img
+          src={withBase(portrait.src!)}
+          alt={portrait.alt}
+          width="1000"
+          height="1333"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <figcaption>Drawn in characters. Point at it to see the photo.</figcaption>
+      </figure>
+    </section>
 
-      <section aria-labelledby="work-title">
-        <h2 id="work-title">Work</h2>
-        <ol class="work">
-          {work.map(({ year, name, item }) => {
-            const thumb = thumbForItem(item);
-            const hasThumb = Boolean(item.deckEmbedUrl || thumb);
-            return (
-              <li class:list={[{ 'has-deck-thumb': item.deckEmbedUrl }]}>
-                <span class="year">{year}</span>
-                <div>
-                  <a class="work-name" href={item.href}>{name}</a>
-                  {item.oneLine && <p class="work-line">{item.oneLine}</p>}
-                  {item.status && <StatusChip status={item.status} label={item.statusLabel} spot={item.slug === 'vista'} />}
-                </div>
-                {
-                  hasThumb && (
-                    item.deckEmbedUrl ? (
-                      <div class="work-thumb deck-live"><WorkThumb item={item} /></div>
-                    ) : (
-                      <a class:list={['work-thumb', `kind-${thumb!.kind}`, { video: thumb!.videoSrc, motion: thumb!.gifSrc }]} href={item.href} tabindex="-1" aria-hidden="true">
-                        <WorkThumb item={item} />
-                      </a>
-                    )
-                  )
-                }
-              </li>
-            );
-          })}
-        </ol>
-      </section>
+    <section class="story" aria-label="Before and next">
+      <div>
+        <h2>Before</h2>
+        <p>
+          As a research intern at the Harvard Ophthalmology AI &amp; Robotics Lab, I recorded egocentric data with smart
+          glasses for <a href="/research/vista">blind and low-vision users</a>. At the University of Maryland I did my MS
+          in Data Science and built <a href="/research/viopose-tools">tools that align camera, audio and motion data</a>{' '}
+          in the Perception and Robotics Group.
+        </p>
+      </div>
+      <div>
+        <h2>Next</h2>
+        <p>
+          I want to build wearable systems that sense more than their wearer can and help them act. The papers and
+          products below are the steps so far.
+        </p>
+      </div>
+    </section>
 
-      <section aria-labelledby="try-title">
-        <h2 id="try-title">Try these</h2>
-        <ul class="try">
-          <li>
-            <a href="/artifacts/tokenizer">
-              <span class="try-art tokenizer-art" aria-hidden="true">
-                <span lang="ne">क्षे</span><span lang="ne">त्र</span>
-              </span>
-              <span class="try-title">Where a tokenizer cuts Nepali</span>
-              <span class="try-line">Type Nepali and see where a cut breaks a letter.</span>
-            </a>
-          </li>
-          <li>
-            <a href="/artifacts/journey">
-              <span class="try-art journey-art" aria-hidden="true"><JourneyMap preview /></span>
-              <span class="try-title">From Kathmandu and back</span>
-              <span class="try-line">The route so far, on a map.</span>
-            </a>
-          </li>
-        </ul>
-        <p class="more"><a href="/artifacts">Every artifact: demos, photos and figures</a></p>
-      </section>
-
-      <section aria-labelledby="papers-title">
-        <h2 id="papers-title">Papers</h2>
-        <ol class="papers">
-          {papers.map((paper) => (
+    <section id="work" aria-labelledby="work-title">
+      <h2 id="work-title" class="section-title">Work</h2>
+      <ol class="work">
+        {work.map(({ year, name, item }) => {
+          const thumb = thumbForItem(item);
+          const hasThumb = Boolean(item.deckEmbedUrl || thumb);
+          return (
             <li>
-              <a href={paper.href}>{paper.title}</a>
-              {paper.summary && <p class="paper-line">{paper.summary}</p>}
-              <p class="paper-meta">
-                {paper.status && <StatusChip status={paper.status} label={paper.statusLabel} />}
-                {paper.role?.includes('author') && <span>{paper.role}</span>}
-              </p>
+              {
+                hasThumb && (
+                  item.deckEmbedUrl ? (
+                    <div class="work-thumb deck-live"><WorkThumb item={item} /></div>
+                  ) : (
+                    <a class:list={['work-thumb', `kind-${thumb!.kind}`, { video: thumb!.videoSrc, motion: thumb!.gifSrc }]} href={item.href} tabindex="-1" aria-hidden="true">
+                      <WorkThumb item={item} />
+                    </a>
+                  )
+                )
+              }
+              <p class="year">{year}</p>
+              <a class="work-name" href={item.href}>{name}</a>
+              {item.oneLine && <p class="work-line">{item.oneLine}</p>}
+              {item.status && <StatusChip status={item.status} label={item.statusLabel} spot={item.slug === 'vista'} />}
             </li>
-          ))}
-        </ol>
-        <p class="more"><a href="/publications">All publications, with BibTeX</a></p>
-      </section>
-    </div>
+          );
+        })}
+      </ol>
+    </section>
 
-    <aside class="wall" aria-label="Pictures from the work">
-      {
-        dantaMed.deckEmbedUrl && (
-          <div class="tile deck-live" style={`--i:${wall.length}`}>
-            <DantaDeckFrame src={dantaMed.deckEmbedUrl} compact title="Danta Med deck" />
-            <a class="tile-label" href={dantaMed.href}>Danta Med deck (live)</a>
-          </div>
-        )
-      }
-      {wall.map((tile, index) => {
-        const gif = Boolean(tile.media.poster && tile.media.src?.endsWith('.gif'));
-        return (
-        <a class:list={['tile', { brand: tile.media.brand, video: tile.media.kind === 'video', motion: gif }]} href={tile.href} style={`--i:${index}`} data-glyphs={tile.glyphs}>
-          {
-            tile.media.kind === 'video' ? (
-              <>
-                <video class="tile-motion" muted loop playsinline autoplay preload="metadata" poster={tile.media.poster ? withBase(tile.media.poster) : undefined} aria-label={tile.media.alt}>
-                  <source src={withBase(tile.media.src!)} type="video/mp4" />
-                </video>
-                {tile.media.poster && <img class="tile-still" src={withBase(tile.media.poster)} alt="" aria-hidden="true" />}
-              </>
-            ) : gif ? (
-              <>
-                <img class="tile-motion" src={withBase(tile.media.src!)} alt={tile.media.alt} loading={index < 4 ? 'eager' : 'lazy'} decoding="async" style={`aspect-ratio:${tile.media.aspect}`} />
-                <img class="tile-still" src={withBase(tile.media.poster!)} alt="" aria-hidden="true" style={`aspect-ratio:${tile.media.aspect}`} />
-              </>
-            ) : (
-              <img
-                src={withBase(tile.media.src!)}
-                alt={tile.media.alt}
-                loading={index < 4 ? 'eager' : 'lazy'}
-                decoding="async"
-                style={`aspect-ratio:${tile.media.aspect}`}
-              />
-            )
-          }
-          <span class="tile-label">{tile.label}</span>
-        </a>
-        );
-      })}
-    </aside>
+    <section class="narrow" aria-labelledby="try-title">
+      <h2 id="try-title" class="section-title">Try these</h2>
+      <ul class="try">
+        <li>
+          <a href="/artifacts/tokenizer">
+            <span class="try-art tokenizer-art" aria-hidden="true">
+              <span lang="ne">क्षे</span><span lang="ne">त्र</span>
+            </span>
+            <span class="try-title">Where a tokenizer cuts Nepali</span>
+            <span class="try-line">Type Nepali and see where a cut breaks a letter.</span>
+          </a>
+        </li>
+        <li>
+          <a href="/artifacts/journey">
+            <span class="try-art journey-art" aria-hidden="true"><JourneyMap preview /></span>
+            <span class="try-title">From Kathmandu and back</span>
+            <span class="try-line">The route so far, on a map.</span>
+          </a>
+        </li>
+      </ul>
+      <p class="more"><a href="/artifacts">All demos, photos and figures</a></p>
+    </section>
+
+    <section class="narrow" aria-labelledby="papers-title">
+      <h2 id="papers-title" class="section-title">Papers</h2>
+      <ol class="papers">
+        {papers.map((paper) => (
+          <li>
+            <a href={paper.href}>{paper.title}</a>
+            {paper.summary && <p class="paper-line">{paper.summary}</p>}
+            <p class="paper-meta">
+              {paper.status && <StatusChip status={paper.status} label={paper.statusLabel} />}
+              {paper.role?.includes('author') && <span>{paper.role}</span>}
+            </p>
+          </li>
+        ))}
+      </ol>
+      <p class="more"><a href="/publications">All publications, with BibTeX</a></p>
+    </section>
   </div>
 </BaseLayout>
 
 <style>
-  /* Phones: name, intro, then the pictures as a strip, then the lists. */
-  .home { display: flex; flex-direction: column; }
-  .text { display: contents; }
-  .text > h1, .text > .deva, .text > .intro { order: 1; }
-  .wall { order: 2; }
-  .text > section { order: 3; }
+  /* One opening, then quiet sections on one spacing step (--space-24). */
+  .home { display: grid; gap: var(--space-24); padding-top: var(--space-8); }
 
+  .hero { display: grid; gap: var(--space-12); align-items: end; }
+  .who { margin: 0 0 var(--space-4); font-size: var(--fs-small); font-weight: 500; color: var(--fg-muted); }
   h1 {
-    font-size: clamp(2.6rem, 6.4vw, var(--fs-hero));
-    font-weight: 380;
-    font-variation-settings: 'opsz' 72;
-    letter-spacing: -0.025em;
-    margin: 0 0 var(--space-8);
+    margin: 0;
+    font-size: clamp(2.75rem, 7vw, 6.25rem);
+    font-weight: 500;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    max-width: 11ch;
   }
-  .deva { font-size: var(--fs-xl); margin: calc(-1 * var(--space-6)) 0 var(--space-8); }
+  .lede { margin: var(--space-8) 0 0; font-size: var(--fs-lg); line-height: 1.5; color: var(--fg-muted); max-width: 46ch; }
+  .lede a { color: var(--fg); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-8) 0 0; }
+  .button {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--space-6);
+    border: 1px solid var(--fg); border-radius: 2px; color: var(--fg); text-decoration: none;
+    font-size: var(--fs-small); font-weight: 500;
+    transition: background var(--dur-2) var(--ease), color var(--dur-2) var(--ease);
+  }
+  .button:hover { background: var(--fg); color: var(--bg); }
+  .button.primary { background: var(--fg); color: var(--bg); }
+  .button.primary:hover { background: var(--accent); border-color: var(--accent); }
 
-  .intro p { margin: 0 0 var(--space-4); }
-  .intro p:first-child { font-size: var(--fs-lg); line-height: 1.5; }
+  .portrait { position: relative; margin: 0; width: 100%; max-width: 440px; justify-self: start; }
+  .portrait img, .portrait :global(canvas) { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; }
+  .portrait img { object-fit: cover; }
+  .portrait :global(canvas) { position: absolute; inset: 0; height: auto; cursor: crosshair; background: var(--bg); }
+  .portrait figcaption { margin-top: var(--space-3); font-size: var(--fs-micro); color: var(--fg-muted); }
 
-  section { margin-top: var(--space-16); }
-  h2 {
-    font-size: var(--fs-small);
-    font-style: italic;
-    font-weight: 400;
-    letter-spacing: 0;
-    color: var(--fg-muted);
-    margin: 0 0 var(--space-4);
-    padding-bottom: var(--space-2);
-    border-bottom: 1px solid var(--line);
+  .story { display: grid; gap: var(--space-8); border-top: 1px solid var(--line); padding-top: var(--space-8); }
+  .story h2 { margin: 0 0 var(--space-3); font-size: var(--fs-small); font-weight: 500; color: var(--fg-muted); letter-spacing: 0; }
+  .story p { margin: 0; font-size: var(--fs-lg); line-height: 1.55; }
+
+  .section-title {
+    margin: 0 0 var(--space-8); padding-top: var(--space-4); border-top: 1px solid var(--fg);
+    font-size: var(--fs-2xl); font-weight: 500; letter-spacing: -0.03em;
   }
 
-  .work, .papers { list-style: none; margin: 0; padding: 0; }
-  .work li {
-    display: grid;
-    grid-template-columns: 3.25rem minmax(0, 1fr) 92px;
-    gap: var(--space-4);
-    padding: var(--space-3) 0;
-  }
+  .work { display: grid; gap: var(--space-12) var(--space-8); list-style: none; margin: 0; padding: 0; }
+  .work li { display: grid; align-content: start; justify-items: start; margin: 0; max-width: none; }
   .work-thumb {
-    display: block; align-self: start; margin-top: 0.3em; aspect-ratio: 16 / 10;
-    border-radius: 3px; overflow: hidden; background: var(--bg-2);
+    display: block; width: 100%; aspect-ratio: 16 / 10; margin-bottom: var(--space-4);
+    overflow: hidden; background: var(--bg-2); border: 1px solid var(--line);
   }
-  .work-thumb :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .work-thumb :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform var(--dur-3) var(--ease); }
+  .work li:hover .work-thumb :is(img, video) { transform: scale(1.02); }
   .work-thumb.video .thumb-still, .work-thumb.motion .thumb-still { display: none; }
-  .work-thumb.deck-live { padding: 0; background: #faf6ee; pointer-events: auto; }
+  .work-thumb.deck-live { background: #faf6ee; }
   .work-thumb.deck-live :global(.thumb) { margin: 0; height: 100%; }
+  .work-thumb.kind-figure { background: var(--mat); }
+  .work-thumb.kind-figure img { object-fit: contain; padding: var(--space-3); }
+  .work-thumb.brand { background: #000; }
+  .work-thumb.brand img { object-fit: contain; padding: var(--space-6); }
   @media (prefers-reduced-motion: reduce) {
     .work-thumb.video .thumb-motion, .work-thumb.motion .thumb-motion { display: none; }
     .work-thumb.video .thumb-still, .work-thumb.motion .thumb-still { display: block; object-fit: cover; }
+    .work li:hover .work-thumb :is(img, video) { transform: none; }
   }
-  .work-thumb.kind-figure { background: var(--mat); border: 1px solid var(--line); }
-  .work-thumb.kind-figure img { object-fit: contain; padding: 2px; }
-  .work-thumb.brand { background: #000; }
-  .work-thumb.brand img { object-fit: contain; padding: 6px; }
-  .year { color: var(--fg-muted); font-variant-numeric: tabular-nums; font-size: var(--fs-small); padding-top: 0.2em; }
-  .work li > div { display: grid; justify-items: start; }
-  .work-name { font-size: var(--fs-lg); color: var(--fg); text-decoration-color: var(--line); }
-  .work-name:hover { color: var(--accent); text-decoration-color: currentColor; }
-  .work-line { margin: var(--space-1) 0 var(--space-1); color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.5; }
+  .year { margin: 0 0 var(--space-1); font-size: var(--fs-micro); color: var(--fg-muted); font-variant-numeric: tabular-nums; }
+  .work-name { font-size: var(--fs-xl); font-weight: 500; letter-spacing: -0.02em; color: var(--fg); text-decoration: none; }
+  .work-name:hover { color: var(--accent); }
+  .work-line { margin: var(--space-2) 0 var(--space-3); color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.5; max-width: 52ch; }
 
-  .papers li { padding: var(--space-3) 0; }
-  .papers a { color: var(--fg); text-decoration-color: var(--line); }
-  .papers a:hover { color: var(--accent); text-decoration-color: currentColor; }
+  .narrow { max-width: var(--content-max); }
+  .papers { list-style: none; margin: 0; padding: 0; }
+  .papers li { padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+  .papers a { color: var(--fg); font-size: var(--fs-lg); font-weight: 500; text-decoration: none; }
+  .papers a:hover { color: var(--accent); }
   .paper-line { margin: var(--space-1) 0 0; color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.5; }
-  .paper-meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: var(--space-1) 0 0; font-size: var(--fs-small); color: var(--fg-muted); font-style: italic; }
-  .more { margin-top: var(--space-4); font-size: var(--fs-small); }
+  .paper-meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: var(--space-2) 0 0; font-size: var(--fs-small); color: var(--fg-muted); }
+  .more { margin-top: var(--space-6); font-size: var(--fs-small); }
 
   .try { display: grid; gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
   .try li { margin: 0; max-width: none; }
-  .try a { display: grid; gap: var(--space-1); height: 100%; padding: 0 0 var(--space-4); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; color: var(--fg); text-decoration: none; }
-  .try a:hover { border-color: var(--accent); }
+  .try a { display: grid; gap: var(--space-1); height: 100%; padding: 0 0 var(--space-4); border: 1px solid var(--line); overflow: hidden; color: var(--fg); text-decoration: none; }
+  .try a:hover { border-color: var(--fg); }
   .try a:hover .try-title { color: var(--accent); }
   .try-art { display: grid; place-items: center; height: 120px; margin-bottom: var(--space-3); background: var(--bg-2); }
-  .tokenizer-art { display: flex; gap: 8px; justify-content: center; align-items: center; background: var(--glow); }
-  .tokenizer-art span { font-family: var(--font-deva); font-size: 1.6rem; padding: 2px 12px; border: 1px solid var(--accent); border-radius: 8px; background: var(--bg); }
+  .tokenizer-art { display: flex; gap: 8px; justify-content: center; align-items: center; }
+  .tokenizer-art span { font-family: var(--font-deva); font-size: 1.6rem; padding: 2px 12px; border: 1px solid var(--fg); background: var(--bg); }
   .journey-art { padding: var(--space-3); }
   .journey-art :global(svg) { width: 100%; height: 100%; }
-  .try-title { padding: 0 var(--space-4); font-size: var(--fs-lg); line-height: 1.3; }
+  .try-title { padding: 0 var(--space-4); font-size: var(--fs-lg); font-weight: 500; line-height: 1.3; }
   .try-line { padding: 0 var(--space-4); color: var(--fg-muted); font-size: var(--fs-small); }
-  @media (min-width: 640px) { .try { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
-  /* The wall */
-  .wall {
-    display: flex;
-    gap: var(--space-3);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    margin: var(--space-8) calc(-1 * var(--space-6)) 0;
-    padding: 0 var(--space-6) var(--space-2);
+  @media (min-width: 640px) {
+    .try { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .story { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-12); }
   }
-  /* Phones: every tile the same height, so the strip is a row of pictures, not one tall portrait. */
-  .tile {
-    position: relative;
-    flex: 0 0 auto;
-    height: clamp(170px, 28vh, 230px);
-    scroll-snap-align: start;
-    display: block;
-    border-radius: 3px;
-    overflow: hidden;
-    background: var(--bg-2);
-    outline-offset: 3px;
-  }
-  .tile :is(img, video) { display: block; height: 100%; width: auto; max-width: 78vw; object-fit: cover; }
-  .tile.video .tile-still, .tile.motion .tile-still { display: none; }
-  @media (prefers-reduced-motion: reduce) {
-    .tile.video .tile-motion, .tile.motion .tile-motion { display: none; }
-    .tile.video .tile-still, .tile.motion .tile-still { display: block; }
-  }
-  .tile.brand { background: #000; }
-  .tile.brand img { object-fit: contain; }
-  .tile.deck-live { width: min(78vw, 340px); background: #faf6ee; }
-  .tile.deck-live :global(.deck-wrap) { height: 100%; width: 100%; border: 0; border-radius: 0; aspect-ratio: auto; }
-  .tile.deck-live .tile-label { pointer-events: auto; }
-  .tile-label {
-    position: absolute; left: var(--space-2); bottom: var(--space-2);
-    padding: 2px var(--space-2);
-    background: var(--surface);
-    color: var(--fg);
-    font-size: var(--fs-micro);
-    font-style: italic;
-    border-radius: 2px;
-  }
-
-  @media (min-width: 1040px) {
-    .home { display: grid; grid-template-columns: minmax(0, var(--content-max)) minmax(0, 1fr); gap: var(--space-16); align-items: start; }
-    .text { display: block; }
-    .wall {
-      display: block;
-      columns: 2;
-      column-gap: var(--space-3);
-      margin: var(--space-2) 0 0;
-      padding: 0;
-      overflow: visible;
-    }
-    .tile { height: auto; margin-bottom: var(--space-3); break-inside: avoid; }
-    .tile :is(img, video) { width: 100%; height: auto; max-width: none; }
-    .work li { grid-template-columns: 3.25rem minmax(0, 1fr) 120px; }
-    .tile-label { opacity: 0; transform: translateY(4px); transition: opacity var(--dur-2) var(--ease), transform var(--dur-2) var(--ease); }
-    .tile:hover .tile-label, .tile:focus-visible .tile-label { opacity: 1; transform: none; }
-    .tile img { transition: transform var(--dur-3) var(--ease); }
-    .tile:hover img { transform: scale(1.025); }
-  }
-
-  /* One moment of motion: the wall settles in on load. */
-  @media (prefers-reduced-motion: no-preference) {
-    .tile { animation: settle var(--dur-3) var(--ease) both; animation-delay: calc(var(--i) * 50ms + 100ms); }
-    @keyframes settle { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (min-width: 960px) {
+    .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-16); }
+    .portrait { justify-self: end; }
   }
 </style>

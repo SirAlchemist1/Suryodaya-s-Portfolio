@@ -53,8 +53,7 @@ Commits are authored by SirAlchemist1. No "Co-authored-by" or "Generated with" t
 
 ## ASCII layer
 
-- `src/scripts/ascii.ts` redraws pictures on a canvas over the real `<img>`: `glyph` (the middle becomes characters spelling the work's words), `dots` (cobalt halftone), `pixel` (four-tone blocks) and `erode` (paper squares eat the edges). Wall, artifact and media-slot images are picked up automatically and the modes rotate; figures that are mostly white always erode, so their labels stay readable.
-- Moving loops (glyph flicker, glyph rain, the dotted wordmark band) stop with the footer's Pause motion button (WCAG 2.2.2) and under reduced motion. Headings never animate in.
-- Choose a mode with `data-ascii="glyph|dots|pixel|erode"` on an image or its parent, set the characters with `data-glyphs="…"` on a parent, or opt out with `data-no-ascii`.
-- Hover or focus shows the photo. Reduced motion keeps frames still. Print and no-JS show the real image.
-- Cobalt (`--cobalt`) is the ink for links, dots and glyphs; emerald is kept for Ancoda Labs. Italic text in the body face renders in IBM Plex Mono (see `src/styles/ascii.css`), which is how labels read as terminal output.
+Kept to two places on purpose, following wellmade's design-systems rule (one strong moment, everything else quiet):
+- The home portrait (`[data-ascii-portrait]` in src/pages/index.astro): the headshot redrawn as dense characters, with light areas left as paper so the figure reads as a silhouette. Pointing at it opens a lens onto the real photo. Nothing moves on its own.
+- The footer wordmark (`canvas.dot-band`): the first name in still dots.
+- Don't add automatic ASCII effects to other images, ambient loops, or mono labels. Labels use the sans at a small size and medium weight.

@@ -103,7 +103,6 @@ const elsewhere = [
   <body data-home={path === '/' ? '' : undefined}>
     <a href="#main" class="skip-link">Skip to content</a>
     <div class:list={['page', { wide }]}>
-      {path === '/' && <canvas class="glyph-rain" aria-hidden="true" data-glyphs={`${person.name} · Ancoda Labs · Kathmandu · अक्षर · VISTA · `}></canvas>}
       <header class="site-head">
         {path === '/' || path.startsWith('/cv') ? <span></span> : <a class="home" href="/">{person.name}</a>}
         <button type="button" class="search-hint" data-open-search>
@@ -116,7 +115,6 @@ const elsewhere = [
       <canvas class="dot-band" aria-hidden="true" data-wordmark={person.name.split(' ')[0]}></canvas>
       <footer class="site-foot">
         <p>{person.name}, {person.location}</p>
-        <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause motion</button>
         <ul>
           {footerLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
           {elsewhere.map((link) => <li><a href={link.href} rel="me">{link.label}</a></li>)}
