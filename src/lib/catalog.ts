@@ -1,6 +1,5 @@
 import { withBase } from '../data/nav';
 import { ancoda, education, experience, person, products, publications, ventures } from '../content/profile';
-import { withBase } from '../data/nav';
 import type { Status } from '../lib/status';
 import { toBibtex } from './bibtex';
 
