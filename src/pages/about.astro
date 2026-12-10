@@ -9,9 +9,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 const portrait = mediaById('headshot');
 ---
 
-<BaseLayout title="About" description={person.oneLiner}>
+<BaseLayout title="About" description={person.oneLiner} wide>
   <header class="head">
     <h1>About</h1>
+    <div class="lead">
     {
       portrait.src && (
         <div class="portrait-wrap">
@@ -64,6 +65,7 @@ const portrait = mediaById('headshot');
         what it can build, AI included.
       </p>
       <p class="close">Every morning starts the same way: a new quote on my whiteboard.</p>
+    </div>
     </div>
   </header>
 
@@ -118,17 +120,10 @@ const portrait = mediaById('headshot');
 </BaseLayout>
 
 <style>
-  .head {
-    margin-bottom: var(--space-16);
-  }
-  .head::after {
-    content: '';
-    display: block;
-    clear: both;
-  }
+  .head { margin-bottom: var(--space-16); }
+  .lead { display: grid; gap: var(--space-8); align-items: start; }
   .portrait-wrap {
-    width: 168px;
-    margin: 0 0 var(--space-6);
+    width: 180px;
     border-radius: 3px;
     overflow: hidden;
   }
@@ -145,9 +140,10 @@ const portrait = mediaById('headshot');
     margin: 0 0 var(--space-8);
   }
   .bio p {
-    margin: 0 0 var(--space-5);
+    max-width: none;
+    margin: 0 0 var(--space-6);
     font-size: var(--fs-body);
-    line-height: 1.65;
+    line-height: 1.7;
   }
   .bio .close {
     margin-bottom: 0;
@@ -172,12 +168,12 @@ const portrait = mediaById('headshot');
   .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
   .map-link { margin: var(--space-3) 0 0; font-size: var(--fs-small); }
 
-  @media (min-width: 720px) {
-    .portrait-wrap {
-      float: left;
-      width: 200px;
-      margin: 0.2em var(--space-8) var(--space-3) 0;
+  @media (min-width: 800px) {
+    .lead {
+      grid-template-columns: 220px minmax(0, 1fr);
+      column-gap: var(--space-16);
     }
+    .portrait-wrap { width: 100%; }
     .cv > li { grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-6); }
   }
 </style>
