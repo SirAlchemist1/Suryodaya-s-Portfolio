@@ -5,6 +5,8 @@ function htmlFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
     const path = join(dir, name);
     if (statSync(path).isDirectory()) return htmlFiles(path);
+    // dist/decks holds copied slide decks (the Danta Med deck names Sushant as CEO), not site pages.
+    if (path.includes('/decks/')) return [];
     return path.endsWith('.html') ? [path] : [];
   });
 }

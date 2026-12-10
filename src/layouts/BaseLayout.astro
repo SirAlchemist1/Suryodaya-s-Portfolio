@@ -67,6 +67,7 @@ const elsewhere = [
     <script is:inline>
       (() => {
         const root = document.documentElement;
+        root.classList.add('js');
         let pref = 'system';
         try {
           pref = localStorage.getItem('theme') || 'system';
@@ -115,6 +116,7 @@ const elsewhere = [
       <canvas class="dot-band" aria-hidden="true" data-wordmark={person.name.split(' ')[0]}></canvas>
       <footer class="site-foot">
         <p>{person.name}, {person.location}</p>
+        <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause motion</button>
         <ul>
           {footerLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
           {elsewhere.map((link) => <li><a href={link.href} rel="me">{link.label}</a></li>)}
@@ -126,6 +128,7 @@ const elsewhere = [
     <SearchPalette />
     <script>
       import '../scripts/ascii.ts';
+      import '../scripts/motion.ts';
     </script>
   </body>
 </html>

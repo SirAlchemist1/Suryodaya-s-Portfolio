@@ -57,3 +57,12 @@ Kept to two places on purpose, following wellmade's design-systems rule (one str
 - The home portrait (`[data-ascii-portrait]` in src/pages/index.astro): the headshot redrawn as dense characters, with light areas left as paper so the figure reads as a silhouette. Pointing at it opens a lens onto the real photo. Nothing moves on its own.
 - The footer wordmark (`canvas.dot-band`): the first name in still dots.
 - Don't add automatic ASCII effects to other images, ambient loops, or mono labels. Labels use the sans at a small size and medium weight.
+
+## Motion (src/scripts/motion.ts)
+
+After wellmade's landing-pages motion snippets, each used once: list items reveal on scroll (never the hero), loops play only on screen, one footer "Pause motion" button stops every loop and GIF (WCAG 2.2.2), the home "Next" statement fills word by word (`data-say`), and the footer wordmark rises in. Reduced motion and no-JS show every final state.
+
+## Previews
+
+- VISTA, Ancoda Atlas and the trajectory survey use looping video previews (`previewVideoSlots` in src/lib/thumb.ts). The Atlas loop is a camera move over the real flood-desk screenshot; the trajectory loop is a labelled illustration, not data.
+- The Danta Med deck is served from public/decks/danta-med/, a copy of the DantaPPT deck with the award logo hidden. Replace that file when the deck changes.

@@ -1,3 +1,4 @@
+import { withBase } from '../data/nav';
 import { ancoda, education, experience, person, products, publications, ventures } from '../content/profile';
 import type { Status } from '../lib/status';
 import { toBibtex } from './bibtex';
@@ -100,8 +101,13 @@ function product(id: string) {
 }
 
 /** DantaPPT: hash N is the deck slide index (e.g. #8 → LIVE DEMO labeled 08). */
+/**
+ * The portfolio serves its own copy of the Danta Med deck (public/decks/danta-med/),
+ * without the award logo the published DantaPPT root carries. Same deck otherwise.
+ */
 function dantaPptHref(deckUrl: string, slideIndex: number) {
-  return `${deckUrl}#${slideIndex}`;
+  const url = deckUrl.includes('siralchemist1.github.io/DantaPPT') ? withBase('/decks/danta-med/') : deckUrl;
+  return `${url}#${slideIndex}`;
 }
 
 function text(value: string | null | undefined, label: string): string {

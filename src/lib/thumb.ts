@@ -14,6 +14,9 @@ export interface WorkThumb {
 }
 
 const previewVideoSlots: Record<string, string> = {
+  vista: 'vista-teaser',
+  'ancoda-atlas': 'atlas-teaser',
+  'trajectory-survey': 'trajectory-teaser',
   'devanagari-tokenizer': 'tokenizer-teaser',
   'parichaya-ai': 'parichaya-kyc-teaser',
 };

@@ -46,6 +46,85 @@ figcaption {
   margin-top: var(--space-24);
 }
 
+/* Motion (src/scripts/motion.ts), after wellmade's snippets */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 600ms var(--ease),
+    transform 600ms var(--ease);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+
+.js .say .w {
+  color: color-mix(in srgb, var(--fg) 28%, var(--bg));
+  transition: color 260ms var(--ease);
+}
+
+.js .say .w.is-lit {
+  color: var(--fg);
+}
+
+.js .say a .w.is-lit {
+  color: var(--link);
+}
+
+.js .dot-band {
+  transform: translateY(calc((1 - var(--fp, 1)) * 40%));
+  opacity: calc(0.25 + var(--fp, 1) * 0.75);
+}
+
+/* Pause motion: loops stop and GIFs swap to their stills */
+.motion-paused :is(.thumb, .work-thumb, .tile).motion .thumb-motion,
+.motion-paused .tile.motion .tile-motion {
+  display: none !important;
+}
+
+.motion-paused :is(.thumb, .work-thumb, .tile).motion .thumb-still,
+.motion-paused .tile.motion .tile-still {
+  display: block !important;
+}
+
+.motion-toggle {
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  font-size: var(--fs-micro);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.motion-toggle:hover {
+  border-color: var(--fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal],
+  .js [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .js .say .w {
+    color: inherit;
+  }
+
+  .js .dot-band {
+    transform: none;
+    opacity: 1;
+  }
+}
+
 @media print {
   .dot-band,
   [data-ascii-portrait] canvas {
