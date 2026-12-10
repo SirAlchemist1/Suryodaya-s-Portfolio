@@ -36,8 +36,7 @@ export function thumbForItem(item: Pick<CatalogItem, 'slug' | 'frames'>): WorkTh
     }
   }
   const preview = previewFor(item.slug);
-  // Danta Med uses the live DantaPPT iframe everywhere viewers interact; keep preview src for OG only.
-  if (preview && item.slug !== 'danta-med') {
+  if (preview) {
     const motion = item.frames
       .map((frame) => mediaById(frame.id))
       .find((slot) => slot.poster === preview.src && slot.src?.endsWith('.gif'));
@@ -47,7 +46,6 @@ export function thumbForItem(item: Pick<CatalogItem, 'slug' | 'frames'>): WorkTh
       ...(motion?.src ? { gifSrc: asset(motion.src) } : {}),
     };
   }
-  if (preview && item.slug === 'danta-med') return undefined;
   for (const frame of item.frames) {
     const slot = mediaById(frame.id);
     if (slot.src && !slot.brand) return { src: asset(slot.src), kind: slot.kind, position: slot.position };

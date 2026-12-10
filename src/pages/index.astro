@@ -79,17 +79,17 @@ const portrait = mediaById('headshot');
       <ol class="work">
         {work.map(({ year, name, item }) => {
           const thumb = thumbForItem(item);
-          const hasThumb = Boolean(item.deckEmbedUrl || thumb);
+          const hasThumb = Boolean(thumb || item.deckEmbedUrl);
           return (
             <li>
               {
                 hasThumb && (
-                  item.deckEmbedUrl ? (
-                    <div class="work-thumb deck-live"><WorkThumb item={item} /></div>
-                  ) : (
-                    <a class:list={['work-thumb', `kind-${thumb!.kind}`, { video: thumb!.videoSrc, motion: thumb!.gifSrc }]} href={item.href} tabindex="-1" aria-hidden="true">
-                      <WorkThumb item={item} />
+                  thumb ? (
+                    <a class:list={['work-thumb', `kind-${thumb.kind}`, { video: thumb.videoSrc, motion: thumb.gifSrc }]} href={item.href} tabindex="-1" aria-hidden="true">
+                      <WorkThumb item={item} preferVideo />
                     </a>
+                  ) : (
+                    <div class="work-thumb deck-live"><WorkThumb item={item} /></div>
                   )
                 )
               }

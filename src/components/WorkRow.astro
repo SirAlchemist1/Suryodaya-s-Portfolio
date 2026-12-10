@@ -13,7 +13,7 @@ interface Props {
 }
 const { item, groups = [item.group] } = Astro.props;
 const thumb = thumbForItem(item);
-const hasThumb = Boolean(item.deckEmbedUrl || thumb);
+const hasThumb = Boolean(thumb || item.deckEmbedUrl);
 const role = item.rowRole ?? item.role;
 const shownLabel = item.statusLabel ?? (item.status ? statusMeta[item.status].label : undefined);
 const line =
@@ -38,12 +38,12 @@ const line =
     </a>
     {
       hasThumb && (
-        item.deckEmbedUrl ? (
-          <WorkThumb item={item} />
-        ) : (
+        thumb ? (
           <a class="thumb-link" href={item.href} tabindex="-1" aria-hidden="true">
-            <WorkThumb item={item} />
+            <WorkThumb item={item} preferVideo />
           </a>
+        ) : (
+          <WorkThumb item={item} />
         )
       )
     }

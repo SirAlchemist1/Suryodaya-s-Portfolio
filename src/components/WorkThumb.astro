@@ -6,15 +6,18 @@ import { thumbForItem } from '../lib/thumb';
 interface Props {
   item: Pick<CatalogItem, 'slug' | 'frames' | 'deckEmbedUrl'>;
   compact?: boolean;
+  /** Prefer the launch / work video over a live deck iframe when both exist. */
+  preferVideo?: boolean;
 }
-const { item, compact = false } = Astro.props;
-const thumb = item.deckEmbedUrl ? undefined : thumbForItem(item);
+const { item, compact = false, preferVideo = false } = Astro.props;
+const thumb = thumbForItem(item);
+const useDeck = Boolean(item.deckEmbedUrl) && !(preferVideo && thumb);
 ---
 
 {
-  item.deckEmbedUrl ? (
+  useDeck ? (
     <span class:list={['thumb', 'deck-live', { compact }]} data-live-deck>
-      <DantaDeckFrame src={item.deckEmbedUrl} compact title={`${item.slug} deck preview`} />
+      <DantaDeckFrame src={item.deckEmbedUrl!} compact title={`${item.slug} deck preview`} />
     </span>
   ) : (
     thumb && (

@@ -18,6 +18,8 @@ interface Props {
 }
 const { item, prev, next, showNarrative = false } = Astro.props;
 const dev = import.meta.env.DEV;
+/** Product pages use this slot for the case, sourced from the live product site. */
+const productStory = item.group === 'products' && showNarrative;
 const frames = item.frames.filter((frame) => dev || mediaById(frame.id).src);
 const slugGlyphs: Record<string, string> = {
   vista: 'VISTA EGOCENTRIC MULTISENSORY ACCESSIBILITY WEARABLES',
@@ -47,6 +49,19 @@ const glyphs = slugGlyphs[item.slug];
     )}
   </header>
 
+  {(showNarrative || import.meta.env.DEV) && (
+    <section class="block narrative">
+      <h2 class:list={[{ 'visually-hidden': !productStory }]}>
+        {productStory ? 'Problem and who it serves' : 'Why this matters to my research'}
+      </h2>
+      {showNarrative ? (
+        <slot name="narrative" />
+      ) : (
+        <TodoChip note={item.group === 'products' ? 'problem and who it serves' : 'why this matters to my research'} />
+      )}
+    </section>
+  )}
+
   {
     item.deckEmbedUrl && (
       <section class="block deck-block">
@@ -55,13 +70,6 @@ const glyphs = slugGlyphs[item.slug];
       </section>
     )
   }
-
-  {(showNarrative || import.meta.env.DEV) && (
-    <section class="block narrative">
-      <h2 class="visually-hidden">Why this matters to my research</h2>
-      {showNarrative ? <slot name="narrative" /> : <TodoChip note="why this matters to my research" />}
-    </section>
-  )}
 
   {(item.role || item.roleNotes || item.collaborators || import.meta.env.DEV) && (
     <section class="block">
@@ -78,7 +86,7 @@ const glyphs = slugGlyphs[item.slug];
     </section>
   )}
 
-  {import.meta.env.DEV && (
+  {import.meta.env.DEV && !productStory && (
     <section class="block">
       <h2>Problem and who it serves</h2>
       <TodoChip note="problem and who it serves" />

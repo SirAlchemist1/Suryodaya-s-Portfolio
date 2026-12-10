@@ -64,5 +64,5 @@ After wellmade's landing-pages motion snippets, each used once: list items revea
 
 ## Previews
 
-- VISTA, Ancoda Atlas and the trajectory survey use looping video previews (`previewVideoSlots` in src/lib/thumb.ts). The Atlas loop is a camera move over the real flood-desk screenshot; the trajectory loop is a labelled illustration, not data.
+- VISTA, Ancoda Atlas, Danta Med, Parichaya AI and the trajectory survey use looping video previews (`previewVideoSlots` in src/lib/thumb.ts). Product loops are muted cuts from each product-motion launch film; the trajectory loop is a labelled illustration, not data.
 - The Danta Med deck is served from public/decks/danta-med/, a copy of the DantaPPT deck with the award logo hidden. Replace that file when the deck changes.
