@@ -303,7 +303,7 @@ const atlas = ancodaProduct('ancoda-atlas', [
   { id: 'atlas-phone', device: 'phone' },
 ]);
 atlas.links = [
-  { label: 'Watch the launch film', href: '/media/atlas/atlas-launch.mp4' },
+  { label: 'Watch the launch film', href: withBase('/media/atlas/atlas-launch.mp4') },
   ...atlas.links,
 ];
 
