@@ -15,6 +15,13 @@ type Mode = 'glyph' | 'dots' | 'pixel' | 'erode';
 const MODES: Mode[] = ['glyph', 'dots', 'erode', 'pixel'];
 const TARGETS = ['.wall img:not(.tile-still)', '.art-grid img', '.media-box img', '[data-ascii] img', 'img[data-ascii]'];
 const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+let paused = false;
+try {
+  paused = localStorage.getItem('motion') === 'paused';
+} catch {
+  /* storage blocked */
+}
+const moving = () => !still && !paused;
 
 const css = (name: string, fallback: string) =>
   getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
@@ -177,9 +184,9 @@ function layout(piece: Piece) {
     canvas.hidden = true;
     return;
   }
-  // Figures on white would vanish as dots or blocks: let only their edges erode.
+  // Figures on white would lose their labels as glyphs, dots or blocks: only their edges erode.
   const mean = lum.reduce((sum, v) => sum + v, 0) / lum.length;
-  if (mean > 0.82 && (piece.mode === 'dots' || piece.mode === 'pixel')) piece.mode = 'erode';
+  if (mean > 0.82) piece.mode = 'erode';
   piece.lum = lum;
   draw(piece);
 }
@@ -227,7 +234,35 @@ function scan() {
   document.querySelectorAll<HTMLImageElement>(TARGETS.join(',')).forEach((img, index) => attach(img, index));
 }
 
-/* ---- the halftone band above the footer ---- */
+/* ---- the halftone band above the footer: the name, set in dots ---- */
+let wordCache = { key: '', mask: new Uint8Array(0) };
+function wordmark(w: number, h: number, step: number): Uint8Array {
+  const key = `${w}x${h}x${step}`;
+  if (wordCache.key === key) return wordCache.mask;
+  const cols = Math.ceil(w / step);
+  const rows = Math.ceil(h / step);
+  const off = document.createElement('canvas');
+  off.width = cols;
+  off.height = rows;
+  const ctx = off.getContext('2d', { willReadFrequently: true });
+  const mask = new Uint8Array(cols * rows);
+  if (ctx) {
+    const word = (document.querySelector<HTMLElement>('[data-wordmark]')?.dataset.wordmark ?? 'SURYODAYA').toUpperCase();
+    let size = rows * 0.9;
+    ctx.font = `600 ${size}px "Inter Tight Variable", sans-serif`;
+    const fit = ctx.measureText(word).width;
+    if (fit > cols * 0.96) size *= (cols * 0.96) / fit;
+    ctx.font = `600 ${size}px "Inter Tight Variable", sans-serif`;
+    ctx.textBaseline = 'middle';
+    ctx.textAlign = 'center';
+    ctx.fillText(word, cols / 2, rows / 2 + 0.5);
+    const data = ctx.getImageData(0, 0, cols, rows).data;
+    for (let i = 0; i < mask.length; i++) mask[i] = data[i * 4 + 3] > 110 ? 1 : 0;
+  }
+  wordCache = { key, mask };
+  return mask;
+}
+
 function dotBand(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
@@ -244,13 +279,15 @@ function dotBand(canvas: HTMLCanvasElement) {
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     ctx.clearRect(0, 0, w, h);
     ctx.fillStyle = palette.cobalt;
-    const step = 11;
+    const step = w < 600 ? 7 : 11;
+    const mask = wordmark(w, h, step);
     const time = t / 2600;
     for (let y = step / 2; y < h; y += step) {
       for (let x = step / 2; x < w; x += step) {
         const wave = Math.sin(x / 90 + time) * Math.cos(y / 40 - time * 0.7) + Math.sin((x + y) / 140 - time * 0.5);
         const fade = Math.sin((y / h) * Math.PI);
-        const r = Math.max(0, (wave * 0.5 + 0.55) * fade * 3.4);
+        const inWord = mask[Math.floor(y / step) * Math.ceil(w / step) + Math.floor(x / step)] === 1;
+        const r = inWord ? step * 0.42 + wave * 0.6 : Math.max(0, (wave * 0.5 + 0.55) * fade * 1.6);
         if (r < 0.35) continue;
         ctx.beginPath();
         ctx.arc(x, y, r, 0, Math.PI * 2);
@@ -258,13 +295,15 @@ function dotBand(canvas: HTMLCanvasElement) {
       }
     }
   };
-  if (still) {
+  frame(0);
+  document.fonts?.ready.then(() => {
+    wordCache.key = '';
     frame(0);
-    return;
-  }
+  });
+  if (still) return;
   let last = 0;
   const loop = (t: number) => {
-    if (visible && t - last > 50) {
+    if (moving() && visible && t - last > 50) {
       frame(t);
       last = t;
     }
@@ -313,7 +352,7 @@ function glyphRain(canvas: HTMLCanvasElement) {
   }
   let last = 0;
   const loop = (t: number) => {
-    if (t - last > 33) {
+    if (moving() && t - last > 33) {
       paint(true);
       last = t;
     }
@@ -322,38 +361,28 @@ function glyphRain(canvas: HTMLCanvasElement) {
   requestAnimationFrame(loop);
 }
 
-/* ---- the name decodes from random characters, once per visit ---- */
-function decode(el: HTMLElement) {
-  if (still) return;
-  try {
-    if (sessionStorage.getItem('decoded')) return;
-    sessionStorage.setItem('decoded', '1');
-  } catch {
-    /* storage blocked: decode anyway */
-  }
-  const final = el.textContent ?? '';
-  const pool = '#%&@$*+=-:.ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
-  el.setAttribute('aria-label', final);
-  const start = performance.now();
-  const step = (t: number) => {
-    const progress = Math.min(1, (t - start) / 900);
-    const settled = Math.floor(final.length * progress);
-    el.textContent = [...final]
-      .map((c, i) => (i < settled || c === ' ' ? c : pool[Math.floor(Math.random() * pool.length)]))
-      .join('');
-    if (progress < 1) requestAnimationFrame(step);
-    else el.removeAttribute('aria-label');
-  };
-  requestAnimationFrame(step);
-}
-
 /* ---- start ---- */
+document.querySelectorAll<HTMLButtonElement>('[data-motion-toggle]').forEach((button) => {
+  const show = () => {
+    button.setAttribute('aria-pressed', String(paused));
+    button.textContent = paused ? 'Play motion' : 'Pause motion';
+  };
+  show();
+  if (still) button.hidden = true;
+  button.addEventListener('click', () => {
+    paused = !paused;
+    try {
+      localStorage.setItem('motion', paused ? 'paused' : 'playing');
+    } catch {
+      /* storage blocked: the choice lasts for this page */
+    }
+    show();
+  });
+});
 readPalette();
 scan();
 document.querySelectorAll<HTMLCanvasElement>('canvas.dot-band').forEach(dotBand);
 document.querySelectorAll<HTMLCanvasElement>('canvas.glyph-rain').forEach(glyphRain);
-const heading = document.querySelector<HTMLElement>('[data-decode], body[data-home] main h1');
-if (heading) decode(heading);
 
 let resizeTimer = 0;
 window.addEventListener('resize', () => {
@@ -369,6 +398,7 @@ new MutationObserver(() => {
 // Glyph pictures flicker: a few characters change every couple of seconds.
 if (!still) {
   window.setInterval(() => {
+    if (!moving()) return;
     for (const piece of pieces) {
       if (piece.visible && piece.mode === 'glyph') {
         piece.offset += 1 + Math.floor(Math.random() * 3);

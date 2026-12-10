@@ -113,9 +113,10 @@ const elsewhere = [
       <main id="main">
         <slot />
       </main>
-      <canvas class="dot-band" aria-hidden="true"></canvas>
+      <canvas class="dot-band" aria-hidden="true" data-wordmark={person.name.split(' ')[0]}></canvas>
       <footer class="site-foot">
         <p>{person.name}, {person.location}</p>
+        <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause motion</button>
         <ul>
           {footerLinks.map((link) => <li><a href={link.href}>{link.label}</a></li>)}
           {elsewhere.map((link) => <li><a href={link.href} rel="me">{link.label}</a></li>)}
