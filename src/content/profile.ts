@@ -133,8 +133,6 @@ export const products = [
 
 export const ventures = [
   { name: "Kaushala", year: "2022", role: "Co-founder & CTO", summary: "Edtech for financial literacy, classes 6–9; bootstrapped to 6 schools and 1,000+ students." },
-  { name: "Zubbla", summary: "Marketplace for daily-wage workers." },
-  { name: "Kravings Nepal", summary: "Weekly meal plans." },
 ];
 
 export const talks = [
