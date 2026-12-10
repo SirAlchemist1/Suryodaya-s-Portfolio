@@ -1,5 +1,6 @@
 import { withBase } from '../data/nav';
 import { ancoda, education, experience, person, products, publications, ventures } from '../content/profile';
+import { withBase } from '../data/nav';
 import type { Status } from '../lib/status';
 import { toBibtex } from './bibtex';
 
@@ -296,10 +297,15 @@ const parichaya = ancodaProduct('parichaya-ai', [
 const atlasUrl = product('ancoda-atlas');
 const atlas = ancodaProduct('ancoda-atlas', [
   { id: 'atlas-teaser' },
+  { id: 'atlas-launch' },
   { id: 'atlas-desk' },
   { id: 'atlas-browser', device: 'browser', url: 'floodUrl' in atlasUrl ? atlasUrl.floodUrl : undefined },
   { id: 'atlas-phone', device: 'phone' },
 ]);
+atlas.links = [
+  { label: 'Watch the launch film', href: '/media/atlas/atlas-launch.mp4' },
+  ...atlas.links,
+];
 
 const ocr = product('nepali-ocr');
 const drones = product('drones');
