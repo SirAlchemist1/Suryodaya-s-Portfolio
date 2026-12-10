@@ -44,7 +44,7 @@ const postImage = (title: string) => (title === 'Three rooms. One realization.' 
             <PreviewRow
               href={'url' in talk && talk.url ? talk.url : undefined}
               title={talk.title}
-              meta={talk.host}
+              meta={talk.host ?? undefined}
               when={talk.date ?? undefined}
               image={shot?.src}
               imageAlt={shot?.alt}
@@ -75,6 +75,6 @@ const postImage = (title: string) => (title === 'Three rooms. One realization.' 
   .notes { margin: var(--space-3) 0 0; padding-left: 1.1em; list-style: disc; }
   .notes li + li { margin-top: var(--space-1); }
   .talks { list-style: none; margin: 0; padding: 0; }
-  .talks :global(.preview:first-child) { padding-top: 0; }
-  .talks :global(.preview:last-child) { border-bottom: 0; padding-bottom: 0; }
+  .talks :global(.preview-row:first-child) { padding-top: 0; }
+  .talks :global(.preview-row:last-child) { border-bottom: 0; padding-bottom: 0; }
 </style>

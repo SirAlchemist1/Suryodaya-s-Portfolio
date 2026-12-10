@@ -12,7 +12,7 @@ interface Props {
 const { href, title, meta, when, image, imageAlt = '' } = Astro.props;
 ---
 
-<li class="preview">
+<li class="preview-row">
   {image && <img src={image} alt={imageAlt} />}
   <div class="record">
     <div class="lead">
@@ -25,14 +25,14 @@ const { href, title, meta, when, image, imageAlt = '' } = Astro.props;
 </li>
 
 <style>
-  .preview {
+  .preview-row {
     display: flex;
     align-items: flex-start;
     gap: var(--space-4);
     padding: var(--space-4) 0;
     border-bottom: 1px solid var(--line);
   }
-  .preview img {
+  .preview-row img {
     display: block;
     flex: none;
     width: 96px;
@@ -50,9 +50,9 @@ const { href, title, meta, when, image, imageAlt = '' } = Astro.props;
     justify-content: space-between;
     gap: var(--space-4);
   }
-  .preview a,
+  .preview-row a,
   .what { margin: 0; color: var(--fg); font-size: var(--fs-lg); line-height: 1.35; text-decoration: none; }
-  .preview a:hover { color: var(--accent); }
+  .preview-row a:hover { color: var(--accent); }
   .when {
     flex: none;
     color: var(--fg-muted);
@@ -64,7 +64,7 @@ const { href, title, meta, when, image, imageAlt = '' } = Astro.props;
   .where { margin: 2px 0 0; color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.45; }
 
   @media (min-width: 720px) {
-    .preview img { width: 132px; }
+    .preview-row img { width: 132px; }
   }
   @media (max-width: 640px) {
     .lead { flex-direction: column; align-items: flex-start; gap: 2px; }

@@ -17,6 +17,13 @@ const cards = artifacts.map((artifact) => ({
   external: artifact.href.startsWith('http'),
 }));
 const zoomable = cards.filter((card) => card.picture?.src && card.picture.kind !== 'video');
+const cardGlyphs: Record<string, string> = {
+  'aria-glasses': 'VISTA EGOCENTRIC MULTISENSORY ACCESSIBILITY WEARABLES',
+  'vista-sensors': 'VISTA EGOCENTRIC MULTISENSORY ACCESSIBILITY WEARABLES',
+  'vista-baseline': 'VISTA EGOCENTRIC MULTISENSORY ACCESSIBILITY WEARABLES',
+  'danta-med': 'DANTA MED HEALTHCARE SPEECH ON DEVICE AI',
+  atlas: 'ANCODA ATLAS BHOTEKOSHI FLOOD OPEN SOURCE DISASTER RESPONSE',
+};
 const dantaDeck = findPage('danta-med', productPages).deckEmbedUrl;
 ---
 
@@ -42,7 +49,7 @@ const dantaDeck = findPage('danta-med', productPages).deckEmbedUrl;
   <ul class="art-grid" data-grid>
     {
       cards.map((card) => (
-        <li class:list={['card', `kind-${card.kind}`]} data-card={card.kind}>
+        <li class:list={['card', `kind-${card.kind}`]} data-card={card.kind} data-glyphs={cardGlyphs[card.id]}>
           {card.id === 'tokenizer-playground' && (
             <a class="preview tokenizer-preview stage" href={card.href} tabindex="-1" aria-hidden="true">
               <span class="sample" lang="ne">{sample}</span>

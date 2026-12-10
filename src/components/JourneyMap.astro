@@ -87,7 +87,7 @@ const mapLabel =
     )
   }
   <div class="map" style={`aspect-ratio: ${mapW} / ${mapH}`}>
-    <svg viewBox={box} role="img" aria-label={mapLabel}>
+    <svg viewBox={box} aria-labelledby={full ? 'reach-heading' : undefined} aria-label={full ? undefined : mapLabel}>
       <path class="land" d={world.path}></path>
       {
         full &&

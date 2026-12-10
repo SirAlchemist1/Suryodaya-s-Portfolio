@@ -26,14 +26,14 @@ const work = [
 
 /** The wall: real photos and figures from the work, each linking to its page. */
 const wall = [
-  { id: 'headshot', href: '/about', label: 'About me' },
-  { id: 'vista-teaser', href: '/research/vista', label: 'VISTA: task categories montage' },
-  { id: 'tokenizer-teaser', href: '/research/devanagari-tokenizer', label: 'Ancoda Devanagari tokenizer' },
-  { id: 'vista-aria', href: '/research/vista', label: 'VISTA: what the glasses record' },
+  { id: 'headshot', href: '/about', label: 'About me', glyphs: 'SURYODAYA BIKRAM SHAHI KATHMANDU ANCODA LABS' },
+  { id: 'vista-teaser', href: '/research/vista', label: 'VISTA: task categories montage', glyphs: 'VISTA EGOCENTRIC MULTISENSORY ACCESSIBILITY WEARABLES' },
+  { id: 'tokenizer-teaser', href: '/research/devanagari-tokenizer', label: 'Ancoda Devanagari tokenizer', glyphs: 'DEVANAGARI TOKENIZER NEPALI AKSHARA LOW RESOURCE NLP' },
+  { id: 'vista-aria', href: '/research/vista', label: 'VISTA: what the glasses record', glyphs: 'VISTA EGOCENTRIC MULTISENSORY ACCESSIBILITY WEARABLES' },
   { id: 'viopose-rig', href: '/research/viopose-tools', label: 'VioPose sync tools' },
   { id: 'parichaya-kyc-teaser', href: '/ancoda/parichaya-ai', label: 'Parichaya AI KYC flow' },
-  { id: 'vista-overview', href: '/research/vista', label: 'VISTA: multisensory baseline' },
-  { id: 'atlas-desk', href: '/ancoda/ancoda-atlas', label: 'Ancoda Atlas' },
+  { id: 'vista-overview', href: '/research/vista', label: 'VISTA: multisensory baseline', glyphs: 'VISTA EGOCENTRIC MULTISENSORY ACCESSIBILITY WEARABLES' },
+  { id: 'atlas-desk', href: '/ancoda/ancoda-atlas', label: 'Ancoda Atlas', glyphs: 'ANCODA ATLAS BHOTEKOSHI FLOOD OPEN SOURCE DISASTER RESPONSE' },
   { id: 'trajectory-cover', href: '/research/trajectory-survey', label: 'Trajectory prediction survey' },
   { id: 'coverage-techpana', href: 'https://techpana.com/2026/158062/building-nepals-ai-future-the-vision-behind-ancoda-labs-and-its-mission-to-put-nepali-innovation-on-the-global-map', label: 'TechPana profile' },
 ]
@@ -79,7 +79,7 @@ const dantaMed = page('danta-med');
                 <div>
                   <a class="work-name" href={item.href}>{name}</a>
                   {item.oneLine && <p class="work-line">{item.oneLine}</p>}
-                  {item.status && <StatusChip status={item.status} label={item.statusLabel} />}
+                  {item.status && <StatusChip status={item.status} label={item.statusLabel} spot={item.slug === 'vista'} />}
                 </div>
                 {
                   hasThumb && (
@@ -151,7 +151,7 @@ const dantaMed = page('danta-med');
       {wall.map((tile, index) => {
         const gif = Boolean(tile.media.poster && tile.media.src?.endsWith('.gif'));
         return (
-        <a class:list={['tile', { brand: tile.media.brand, video: tile.media.kind === 'video', motion: gif }]} href={tile.href} style={`--i:${index}`}>
+        <a class:list={['tile', { brand: tile.media.brand, video: tile.media.kind === 'video', motion: gif }]} href={tile.href} style={`--i:${index}`} data-glyphs={tile.glyphs}>
           {
             tile.media.kind === 'video' ? (
               <>

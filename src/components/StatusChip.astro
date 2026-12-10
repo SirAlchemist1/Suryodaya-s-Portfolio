@@ -4,13 +4,15 @@ import { statusMeta, type Status } from '../lib/status';
 interface Props {
   status: Status;
   label?: string;
+  /** Use the single-per-page orange spot highlight. */
+  spot?: boolean;
 }
 
-const { status, label } = Astro.props;
+const { status, label, spot = false } = Astro.props;
 const meta = statusMeta[status];
 ---
 
-<span class:list={['status-chip', `tone-${meta.tone}`]}>
+<span class:list={['status-chip', `tone-${meta.tone}`, { 'is-spot': spot }]}>
   {label ?? meta.label}
 </span>
 
@@ -41,4 +43,5 @@ const meta = statusMeta[status];
   .tone-coming-soon { --tone: var(--status-coming-soon); }
   .tone-neutral { --tone: var(--fg-muted); }
   .tone-neutral::before { background: transparent; box-shadow: inset 0 0 0 1px currentColor; }
+  .is-spot { --tone: var(--spot); }
 </style>

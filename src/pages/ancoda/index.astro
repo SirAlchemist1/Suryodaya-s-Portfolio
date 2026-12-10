@@ -51,7 +51,7 @@ const coverageArt: Record<string, string> = {
             <PreviewRow
               href={item.url}
               title={item.title}
-              meta={['place' in item && item.place ? `${item.outlet}, ${item.place}` : item.outlet]}
+              meta={'place' in item && item.place ? `${item.outlet}, ${item.place}` : item.outlet}
               when={item.date ?? undefined}
               image={art?.src}
               imageAlt={art?.alt}
@@ -83,7 +83,7 @@ const coverageArt: Record<string, string> = {
   }
   .founder-line { color: var(--fg-muted); font-style: italic; margin: 0 0 var(--space-12); }
   .coverage { list-style: none; margin: 0; padding: 0; }
-  .coverage :global(.preview:first-child) { padding-top: 0; }
-  .coverage :global(.preview:last-child) { border-bottom: 0; padding-bottom: 0; }
+  .coverage :global(.preview-row:first-child) { padding-top: 0; }
+  .coverage :global(.preview-row:last-child) { border-bottom: 0; padding-bottom: 0; }
   .facts li + li { margin-top: var(--space-2); }
 </style>

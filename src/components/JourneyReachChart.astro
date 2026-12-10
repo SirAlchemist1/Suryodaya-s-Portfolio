@@ -18,7 +18,7 @@ const ticks = [2, 100, 10_000, 1_000_000, 100_000_000] as const;
 
 <figure class="reach-chart" aria-labelledby="reach-chart-title">
   <p id="reach-chart-title" class="chart-title">Reach compared (logarithmic scale)</p>
-  <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Horizontal bar chart of work reach on a logarithmic scale">
+  <svg viewBox={`0 0 ${width} ${height}`} aria-labelledby="reach-chart-title">
     <g transform={`translate(${margin.left}, ${margin.top - 6})`}>
       {
         ticks.map((tick) => {

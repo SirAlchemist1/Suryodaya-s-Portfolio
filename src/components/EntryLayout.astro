@@ -18,6 +18,13 @@ interface Props {
 const { item, prev, next, showNarrative = false } = Astro.props;
 const dev = import.meta.env.DEV;
 const frames = item.frames.filter((frame) => dev || mediaById(frame.id).src);
+const slugGlyphs: Record<string, string> = {
+  vista: 'VISTA EGOCENTRIC MULTISENSORY ACCESSIBILITY WEARABLES',
+  'devanagari-tokenizer': 'DEVANAGARI TOKENIZER NEPALI AKSHARA LOW RESOURCE NLP',
+  'ancoda-atlas': 'ANCODA ATLAS BHOTEKOSHI FLOOD OPEN SOURCE DISASTER RESPONSE',
+  'danta-med': 'DANTA MED HEALTHCARE SPEECH ON DEVICE AI',
+};
+const glyphs = slugGlyphs[item.slug];
 ---
 
 <article>
@@ -26,7 +33,7 @@ const frames = item.frames.filter((frame) => dev || mediaById(frame.id).src);
       {item.title}
       {item.devanagari && <span lang="ne"> {item.devanagari}</span>}
     </h1>
-    {item.status && <p><StatusChip status={item.status} label={item.statusLabel} /></p>}
+    {item.status && <p><StatusChip status={item.status} label={item.statusLabel} spot={item.slug === 'vista'} /></p>}
     {item.summary && <p class="lede">{item.summary}</p>}
     {!item.summary && <TodoChip note="one-sentence summary" />}
     {item.links.length > 0 && (
@@ -78,7 +85,7 @@ const frames = item.frames.filter((frame) => dev || mediaById(frame.id).src);
     frames.length > 0 && (
       <section class="block">
         <h2>{item.group === 'products' ? 'Pictures' : 'Figures'}</h2>
-        <div class="frames">
+        <div class="frames" data-glyphs={glyphs}>
           {frames.map((frame) => {
             const slot = mediaById(frame.id);
             return frame.device ? (

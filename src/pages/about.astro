@@ -11,7 +11,13 @@ const portrait = mediaById('headshot');
 
 <BaseLayout title="About" description={person.oneLiner}>
   <header class="head">
-    {portrait.src && <img class="portrait" src={portrait.src} alt={portrait.alt} width="750" height="1000" />}
+    {
+      portrait.src && (
+        <div class="portrait-wrap" data-ascii="glyph" data-glyphs="SURYODAYA BIKRAM SHAHI KATHMANDU ANCODA LABS">
+          <img class="portrait" src={portrait.src} alt={portrait.alt} width="750" height="1000" />
+        </div>
+      )
+    }
     <div class="story">
       <h1>About</h1>
       <p>
@@ -88,7 +94,8 @@ const portrait = mediaById('headshot');
 
 <style>
   .head { display: grid; gap: var(--space-8); margin-bottom: var(--space-12); }
-  .portrait { width: 180px; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; }
+  .portrait-wrap { width: 180px; border-radius: 3px; overflow: hidden; }
+  .portrait { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 3px; }
   h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-6); }
   .story p { margin: 0 0 var(--space-4); }
   .story p:first-of-type { font-size: var(--fs-lg); line-height: 1.5; }
@@ -106,7 +113,7 @@ const portrait = mediaById('headshot');
 
   @media (min-width: 720px) {
     .head { grid-template-columns: 180px minmax(0, 1fr); align-items: start; gap: var(--space-10); }
-    .head .portrait { margin-top: var(--space-2); }
+    .head .portrait-wrap { margin-top: var(--space-2); }
     .cv > li { grid-template-columns: 9.5rem minmax(0, 1fr); gap: var(--space-6); }
   }
 </style>
