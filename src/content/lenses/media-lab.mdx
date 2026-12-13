@@ -2,7 +2,7 @@
 program: media-lab
 heading: Portfolio for the MIT Media Lab
 statement: I want to build wearable systems that sense more than their wearer can and help them act, by learning multisensory models of the world from egocentric data.
-intro: I'm an AI researcher and founder from Kathmandu. At Harvard I collected egocentric data for blind and low-vision users. At UMD I aligned camera, audio and motion data. In Nepal I now ship AI that has to run offline, on modest hardware, in Nepali. Below are five projects, most relevant first.
+intro: I'm an AI researcher and founder from Kathmandu. At Harvard I collected egocentric data for blind and low-vision users. At UMD I aligned camera, audio and motion data. In Nepal I now ship AI that has to run offline, on modest hardware, in Nepali. Below are six projects, most relevant first.
 projects:
   - slug: vista
     role: Co-led the dataset team. I recorded over 1,000 sessions with Meta Project Aria glasses (997 are in the final benchmark), ran participant consent and face blurring, and automated parts of the annotation pipeline.
@@ -13,6 +13,9 @@ projects:
   - slug: devanagari-tokenizer
     role: Everything, from the idea and the tokenizer to the experiments and the paper.
     text: Common tokenizers often cut Devanagari in the middle of a letter unit (an akshara), splitting what a Nepali reader sees as one character. I built a tokenizer that never breaks those units, then tested whether this changes how models perform, not just how many tokens a sentence takes. The code and trained tokenizers are public.
+  - slug: edge-tail-latency
+    role: Second author, with Arpan Bom.
+    text: Edge detectors are usually compared by one mean-FPS number, but deployment can fail on tail latency and post-processing cost. We audited how papers report latency, proposed a tail-aware protocol, and tested it on YOLOv8n across a virtual machine, a Windows desktop, and a Jetson Thor.
   - slug: danta-med
     role: Founder of Ancoda Labs, which built it.
     text: A clinical scribe for Nepali hospitals. Speech is transcribed on-device and offline, with speaker diarization. Notes come from an open-weight medical model fine-tuned for Nepali and regional languages, running on a hospital server. Twenty doctors across two hospitals use it.
@@ -21,13 +24,13 @@ projects:
     text: A disaster-information platform for Nepal with alerts, crowdsourced photos, a searchable name list and AI news summaries in more than 100 languages. More than 17,000 people used it during the Bhotekoshi flood.
 ---
 
+### Signal Kinetics — Prof. Fadel Adib
+
+Warning a blind person about an obstacle they can't see is making the invisible visible, for health. I have recorded egocentric data with real participants, consent and privacy included, and I have deployed AI in hospitals in Nepal. I want to build perception systems for the people who are usually missing from the data.
+
 ### Multisensory Intelligence — Prof. Paul Liang
 
 VISTA showed me how much glasses record beyond the camera: eye gaze, head motion, audio and position. I want to build models that learn from all of those streams together, to understand what is happening around the wearer and anticipate what comes next. I also want to test whether they still work on the inexpensive hardware people actually own.
-
-### Camera Culture — Prof. Ramesh Raskar
-
-Warning a blind person about an obstacle they can't see is making the invisible visible, for health. I have recorded egocentric data with real participants, consent and privacy included, and I have deployed AI in hospitals in Nepal. I want to build perception systems for the people who are usually missing from the data.
 
 ### Responsive Environments — Prof. Joe Paradiso
 
