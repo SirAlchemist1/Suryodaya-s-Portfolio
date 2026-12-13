@@ -43,9 +43,6 @@ export interface CatalogItem {
   bibtex?: string;
   /** Topic tags; set in topicTags below. */
   tags?: string[];
-  /** Embedded deck iframe src (Danta Med). */
-  deckEmbedUrl?: string;
-  deckRepoUrl?: string;
 }
 
 /**
@@ -101,13 +98,8 @@ function product(id: string) {
 }
 
 /** DantaPPT: hash N is the deck slide index (e.g. #8 → LIVE DEMO labeled 08). */
-/**
- * The portfolio serves its own copy of the Danta Med deck (public/decks/danta-med/),
- * without the award logo the published DantaPPT root carries. Same deck otherwise.
- */
 function dantaPptHref(deckUrl: string, slideIndex: number) {
-  const url = deckUrl.includes('siralchemist1.github.io/DantaPPT') ? withBase('/decks/danta-med/') : deckUrl;
-  return `${url}#${slideIndex}`;
+  return `${deckUrl}#${slideIndex}`;
 }
 
 function text(value: string | null | undefined, label: string): string {
@@ -288,15 +280,9 @@ function ancodaProduct(id: string, frames: FrameSlot[]): CatalogItem {
         : 'deckUrl' in item && item.deckUrl
           ? [{ label: 'Product deck', href: item.deckUrl }]
           : []),
-      ...('deckRepo' in item && item.deckRepo ? [{ label: 'Deck source', href: item.deckRepo }] : []),
       ...('floodUrl' in item && item.floodUrl ? [{ label: 'Bhotekoshi flood', href: item.floodUrl }] : []),
       ...('repo' in item && item.repo ? [{ label: 'Code', href: item.repo }] : []),
     ],
-    deckEmbedUrl:
-      'deckUrl' in item && item.deckUrl && 'deckSlide' in item && item.deckSlide
-        ? dantaPptHref(item.deckUrl, item.deckSlide)
-        : undefined,
-    deckRepoUrl: 'deckRepo' in item && item.deckRepo ? item.deckRepo : undefined,
     frames,
   };
 }
@@ -308,7 +294,6 @@ const danta = ancodaProduct('danta-med', [
   { id: 'danta-promo' },
   { id: 'danta-phone', device: 'phone' },
   { id: 'danta-laptop', device: 'laptop' },
-  { id: 'danta-demo' },
 ]);
 danta.links = [
   { label: 'Watch the launch film', href: withBase('/media/danta-med/danta-launch.mp4') },
@@ -318,7 +303,6 @@ const parichaya = ancodaProduct('parichaya-ai', [
   { id: 'parichaya-logo' },
   { id: 'parichaya-teaser' },
   { id: 'parichaya-launch' },
-  { id: 'parichaya-kyc-teaser' },
   { id: 'parichaya-art' },
   { id: 'parichaya-laptop', device: 'laptop' },
   { id: 'parichaya-phone', device: 'phone' },

@@ -6,7 +6,6 @@ import DeviceFrame from './DeviceFrame.astro';
 import MediaSlot from './MediaSlot.astro';
 import OrgMarks from './OrgMarks.astro';
 import StatusChip from './StatusChip.astro';
-import DantaDeckPreview from './DantaDeckPreview.astro';
 import TodoChip from './TodoChip.astro';
 
 interface Props {
@@ -61,15 +60,6 @@ const glyphs = slugGlyphs[item.slug];
       )}
     </section>
   )}
-
-  {
-    item.deckEmbedUrl && (
-      <section class="block deck-block">
-        <h2>Deck preview</h2>
-        <DantaDeckPreview src={item.deckEmbedUrl} repoHref={item.deckRepoUrl ?? 'https://github.com/SirAlchemist1/DantaPPT'} />
-      </section>
-    )
-  }
 
   {(item.role || item.roleNotes || item.collaborators || import.meta.env.DEV) && (
     <section class="block">

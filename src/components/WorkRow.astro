@@ -13,7 +13,7 @@ interface Props {
 }
 const { item, groups = [item.group] } = Astro.props;
 const thumb = thumbForItem(item);
-const hasThumb = Boolean(thumb || item.deckEmbedUrl);
+const hasThumb = Boolean(thumb);
 const role = item.rowRole ?? item.role;
 const shownLabel = item.statusLabel ?? (item.status ? statusMeta[item.status].label : undefined);
 const line =
