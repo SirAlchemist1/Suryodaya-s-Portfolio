@@ -1,46 +1,36 @@
 ---
-import DantaDeckFrame from './DantaDeckFrame.astro';
 import type { CatalogItem } from '../lib/catalog';
 import { thumbForItem } from '../lib/thumb';
 
 interface Props {
-  item: Pick<CatalogItem, 'slug' | 'frames' | 'deckEmbedUrl'>;
+  item: Pick<CatalogItem, 'slug' | 'frames'>;
   compact?: boolean;
-  /** Prefer the launch / work video over a live deck iframe when both exist. */
-  preferVideo?: boolean;
 }
-const { item, compact = false, preferVideo = false } = Astro.props;
+const { item, compact = false } = Astro.props;
 const thumb = thumbForItem(item);
-const useDeck = Boolean(item.deckEmbedUrl) && !(preferVideo && thumb);
 ---
 
 {
-  useDeck ? (
-    <span class:list={['thumb', 'deck-live', { compact }]} data-live-deck>
-      <DantaDeckFrame src={item.deckEmbedUrl!} compact title={`${item.slug} deck preview`} />
+  thumb && (
+    <span class:list={['thumb', `kind-${thumb.kind}`, { video: thumb.videoSrc, motion: thumb.gifSrc, compact }]}>
+      {
+        thumb.videoSrc ? (
+          <>
+            <video class="thumb-motion" muted loop playsinline autoplay preload="metadata" poster={thumb.src} aria-hidden="true">
+              <source src={thumb.videoSrc} type="video/mp4" />
+            </video>
+            <img class="thumb-still" src={thumb.src} alt="" aria-hidden="true" />
+          </>
+        ) : thumb.gifSrc ? (
+          <>
+            <img class="thumb-motion" src={thumb.gifSrc} alt="" />
+            <img class="thumb-still" src={thumb.src} alt="" aria-hidden="true" />
+          </>
+        ) : (
+          <img src={thumb.src} alt="" loading="lazy" decoding="async" style={thumb.position ? `object-position:${thumb.position}` : undefined} />
+        )
+      }
     </span>
-  ) : (
-    thumb && (
-      <span class:list={['thumb', `kind-${thumb.kind}`, { video: thumb.videoSrc, motion: thumb.gifSrc, compact }]}>
-        {
-          thumb.videoSrc ? (
-            <>
-              <video class="thumb-motion" muted loop playsinline autoplay preload="metadata" poster={thumb.src} aria-hidden="true">
-                <source src={thumb.videoSrc} type="video/mp4" />
-              </video>
-              <img class="thumb-still" src={thumb.src} alt="" aria-hidden="true" />
-            </>
-          ) : thumb.gifSrc ? (
-            <>
-              <img class="thumb-motion" src={thumb.gifSrc} alt="" />
-              <img class="thumb-still" src={thumb.src} alt="" aria-hidden="true" />
-            </>
-          ) : (
-            <img src={thumb.src} alt="" loading="lazy" decoding="async" style={thumb.position ? `object-position:${thumb.position}` : undefined} />
-          )
-        }
-      </span>
-    )
   )
 }
 
@@ -56,8 +46,6 @@ const useDeck = Boolean(item.deckEmbedUrl) && !(preferVideo && thumb);
   }
   .thumb :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
   .thumb.video .thumb-still, .thumb.motion .thumb-still { display: none; }
-  .thumb.deck-live { padding: 0; background: #faf6ee; border: 1px solid var(--line); }
-  .thumb.deck-live :global(.deck-wrap) { aspect-ratio: inherit; height: 100%; border: 0; border-radius: 0; }
   @media (prefers-reduced-motion: reduce) {
     .thumb.video .thumb-motion, .thumb.motion .thumb-motion { display: none; }
     .thumb.video .thumb-still, .thumb.motion .thumb-still { display: block; object-fit: cover; }
