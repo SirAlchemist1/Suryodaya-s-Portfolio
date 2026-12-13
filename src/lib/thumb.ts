@@ -5,12 +5,14 @@ import type { CatalogItem } from './catalog';
 const asset = (src: string) => withBase(src);
 
 export interface WorkThumb {
-  src: string;
+  src?: string;
   kind: MediaKind;
   position?: string;
   videoSrc?: string;
   /** Animated stand-in. `src` stays the still, for reduced motion and link previews. */
   gifSrc?: string;
+  /** Registered figure with no file yet: render the empty MediaSlot pattern in list thumbs. */
+  empty?: { alt: string };
 }
 
 const previewVideoSlots: Record<string, string> = {
@@ -50,6 +52,10 @@ export function thumbForItem(item: Pick<CatalogItem, 'slug' | 'frames'>): WorkTh
   for (const frame of item.frames) {
     const slot = mediaById(frame.id);
     if (slot.src && !slot.brand) return { src: asset(slot.src), kind: slot.kind, position: slot.position };
+  }
+  for (const frame of item.frames) {
+    const slot = mediaById(frame.id);
+    if (!slot.brand && !slot.src) return { kind: slot.kind, empty: { alt: slot.alt } };
   }
   return undefined;
 }

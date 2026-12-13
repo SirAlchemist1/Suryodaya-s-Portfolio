@@ -34,7 +34,6 @@ const [aw, ah] = aspect.split('/').map(Number);
 const width = 1600;
 const height = Math.round((width * ah) / aw);
 const dev = import.meta.env.DEV;
-if (!src && !dev) return;
 ---
 
 <figure class:list={['media-slot', `kind-${kind}`, { 'is-fill': fill, 'is-brand': brand }]} data-media-id={id} data-filled={src ? 'true' : 'false'}>
@@ -42,8 +41,14 @@ if (!src && !dev) return;
     {
       !src ? (
         <div class="media-empty dot-grid" role="img" aria-label={`Placeholder: ${alt}`}>
-          <span class="meta">PREVIEW: {label} — drop file at {path}</span>
-          <span class="meta">{aspect} · {recommended[aspect]}px recommended</span>
+          {
+            dev && (
+              <>
+                <span class="meta">PREVIEW: {label} — drop file at {path}</span>
+                <span class="meta">{aspect} · {recommended[aspect]}px recommended</span>
+              </>
+            )
+          }
         </div>
       ) : kind === 'video' ? (
         <video controls muted playsinline preload="none" poster={poster} aria-label={alt}>
