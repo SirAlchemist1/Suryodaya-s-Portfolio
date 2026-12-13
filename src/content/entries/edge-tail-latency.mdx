@@ -1,0 +1,13 @@
+---
+id: edge-tail-latency
+---
+
+A detector that averages 39 frames a second can still miss a 60 ms deadline often enough to matter on a drone or a robot. Papers rarely show it, because they report one mean-FPS number. Arpan Bom and I wrote this paper to change what gets reported.
+
+## Abstract
+
+Edge object detectors are usually compared by one mean-FPS number. In a convenience sample of 30 edge detector papers, none swept CPU thread count, 4 reported a tail percentile, and 8 stated a numeric repeat protocol. We give a five-part tail-aware reporting protocol and test it on YOLOv8n in ONNX Runtime on a virtual machine, a Windows desktop, and a Jetson Thor (CPU and TensorRT). With a 60 ms p99 budget, 57 of 58 sweeps had a count meeting it, and the budget rule picked the highest-mean-FPS count in all 57; mean FPS did not show whether any count met the budget. The winning count moved with machine, load and clock state: a 4-thread pick from one loaded sweep was the rule pick in only 2 of 27 later, mixed-condition sweeps. The ONNX Runtime default was fastest on the desktop, slowest on the virtual machine, and below the best explicit count on the Thor. Locking the Thor clocks raised TensorRT throughput 1.4 to 2.4 times; the CPU change (0.96 to 1.22 times) is about the size of the 1.20 times shift between two unlocked sessions. Frame-independent intervals were narrower than block-bootstrap intervals by per-round median factors of 1.7 to 5.8. Deployment post-process settings cost 0.053 mAP50-95. With TensorRT, CPU pre- and postprocessing took 60.0 to 75.2% of the mean frame time, and the CPU path used 7.0 to 8.0 times the energy per frame at unlocked clocks and 9.2 to 12.3 times at locked clocks (derived from logged power).
+
+## Status
+
+The preprint is going up on arXiv (cs.PF, cross-listed to cs.CV), and the paper will then be submitted to the Journal of Systems Architecture. The preview above is an illustration of the argument, not the paper's measurements.

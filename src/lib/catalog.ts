@@ -57,6 +57,7 @@ export const topicTags: Record<string, string[]> = {
   'devanagari-tokenizer': ['low-resource NLP', 'Devanagari'],
   'viopose-tools': ['multisensory', 'motion capture', 'music'],
   'trajectory-survey': ['forecasting', 'autonomous driving'],
+  'edge-tail-latency': ['edge AI', 'benchmarking'],
   'ai-public-service-nepal': ['AI policy'],
   'danta-med': ['healthcare', 'speech', 'edge AI'],
   'parichaya-ai': ['computer vision', 'identity verification'],
@@ -132,6 +133,7 @@ const vistaPub = pub('vista');
 const tokenPub = pub('devanagari-tokenizer');
 const surveyPub = pub('trajectory-survey');
 const policyPub = pub('ai-public-service-nepal');
+const edgePub = pub('edge-tail-latency');
 const harvard = experienceOrg('Harvard Ophthalmology');
 const umd = experienceOrg('UMD Perception');
 const dtu = experienceOrg('Delhi Technological');
@@ -216,6 +218,24 @@ const trajectory: CatalogItem = {
   ],
   frames: [{ id: 'trajectory-cover' }, { id: 'trajectory-fig' }],
   bibtex: toBibtex(surveyPub),
+};
+
+const edgeLatency: CatalogItem = {
+  slug: 'edge-tail-latency',
+  href: '/research/edge-tail-latency',
+  group: 'research',
+  title: edgePub.title,
+  oneLine: summaryOf(edgePub),
+  summary: summaryOf(edgePub),
+  role: edgePub.contribution,
+  status: edgePub.status,
+  statusLabel: edgePub.statusLabel,
+  year: '2026',
+  facts: list(edgePub.facts),
+  authors: edgePub.authors,
+  links: edgePub.preprintUrl ? [{ label: 'arXiv', href: edgePub.preprintUrl }] : [],
+  frames: [{ id: 'edge-teaser' }],
+  bibtex: toBibtex(edgePub),
 };
 
 const policyPaper: CatalogItem = {
@@ -324,7 +344,7 @@ atlas.links = [
 const ocr = product('nepali-ocr');
 const drones = product('drones');
 
-export const researchPages: CatalogItem[] = [vista, tokenizer, viopose, trajectory, policyPaper];
+export const researchPages: CatalogItem[] = [vista, tokenizer, edgeLatency, viopose, trajectory, policyPaper];
 export const productPages: CatalogItem[] = [danta, parichaya, atlas];
 
 export const productRows: CatalogItem[] = [
@@ -370,7 +390,7 @@ export const ventureRows: CatalogItem[] = ventures.map((item) => ({
 }));
 
 export const selected: CatalogItem[] = [vista, tokenizer, danta, atlas, parichaya];
-export const papers: CatalogItem[] = [vista, tokenizer, trajectory, policyPaper];
+export const papers: CatalogItem[] = [vista, tokenizer, edgeLatency, trajectory, policyPaper];
 
 export function findPage(slug: string, list: CatalogItem[]): CatalogItem {
   const found = list.find((item) => item.slug === slug);

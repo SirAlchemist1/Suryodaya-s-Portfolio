@@ -28,6 +28,7 @@ export const education = [
   { degree: "MS, Data Science", school: "University of Maryland, College Park", end: "Dec 2025", gpa: "3.888/4.0" },
   { degree: "B.Tech, Software Engineering", school: "Delhi Technological University", start: "2019", end: "2023", gpa: "CGPA 8.22/10", note: "ICCR fully funded Government of India scholarship (General Scholarship Scheme)" },
   { degree: "Summer course: DGMD S-14 — Wearable Devices and Computer Vision", school: "Harvard Division of Continuing Education" },
+  { degree: "School", school: "Kendriya Vidyalaya, Embassy of India, Kathmandu" },
 ];
 
 export const experience = [
@@ -50,6 +51,11 @@ export const experience = [
       "Contributed inputs to Nepal's AI/digital policy work via PRI, which were forwarded to the Prime Minister's Office.",
       "Organized a meetup of AI practitioners from across Nepal to gather public feedback for AI policy.",
     ] },
+  { role: "Co-founder & CTO", org: "Kaushala", start: "2022", end: "2024",
+    bullets: ["Edtech teaching financial literacy to students in classes 6–9.", "Bootstrapped to 6 schools and 1,000+ students."] },
+  { role: "Business Development", org: "Esports team, VCC Nepal/Bhutan", start: "2021", end: "2022",
+    bullets: ["Team won the VCC Nepal/Bhutan qualifiers and played the South Asia regionals.", "Business development for the team, not a player."] },
+  { role: "Campus Partner (volunteer)", org: "Perplexity", bullets: ["Volunteer campus partner, science and technology."] },
 ];
 
 export const publications = [
@@ -77,6 +83,13 @@ export const publications = [
     venue: "Policy Research Institute, Government of Nepal", date: "Oct 2026", status: "policy-report" as Status, statusLabel: "Policy paper",
     summary: "Inception report on applying AI in public service delivery in Nepal, for the Policy Research Institute.",
     authors: ["Mukti Ram Rijal","Ashok Pandey","Parbat Bhattarai","Suryodaya B. Shahi","Sushan Tamang"] },
+  { id: "edge-tail-latency", title: "Mean FPS Is Not Enough: How Edge Detector Papers Report Latency, and a Tail-Aware Protocol Tested on Three Machines",
+    venue: null, status: "coming-soon" as Status, statusLabel: "Preprint coming to arXiv; to be submitted to the Journal of Systems Architecture",
+    contribution: "Second author",
+    summary: "Edge detectors are compared by one mean-FPS number. A five-part reporting protocol that judges them by tail latency, tested on YOLOv8n across a virtual machine, a Windows desktop and a Jetson Thor.",
+    authors: ["Arpan Bom", "Suryodaya Bikram Shahi"],
+    preprintUrl: null as string | null, // fill in the arXiv link once it is live
+    facts: ["30 edge detector papers audited: none swept CPU thread count, 4 reported a tail percentile", "60 ms p99 budget: met in 57 of 58 sweeps", "TensorRT throughput up 1.4–2.4× with locked Jetson Thor clocks", "CPU path used 7–12× the energy per frame of TensorRT"] },
 ]; // NO OTHER PUBLICATIONS EXIST.
 
 export const ancoda = {

@@ -22,6 +22,7 @@ export const orgMarks: OrgMark[] = [
   { match: 'Harvard', src: '/logos/harvard.png', frame: 'round' },
   { match: 'ICCR', src: '/logos/iccr.png', frame: 'wide' },
   { match: 'Policy Research Institute', src: '/logos/pri.png', frame: 'round' },
+  { match: 'Perplexity', src: '/logos/perplexity.svg', frame: 'round' },
   { match: 'Nepal Electricity Authority', src: '/logos/nea.png', frame: 'wide' },
 ];
 
