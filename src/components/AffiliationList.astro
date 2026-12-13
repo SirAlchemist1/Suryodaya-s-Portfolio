@@ -1,5 +1,6 @@
 ---
 import OrgMarks from './OrgMarks.astro';
+import { primaryMark } from '../data/logos';
 import type { RecordEntry } from '../lib/records';
 
 interface Props {
@@ -8,89 +9,144 @@ interface Props {
 const { items } = Astro.props;
 ---
 
-<ol class="records">
+<ol class="entries">
   {
-    items.map((item) => (
-      <li>
-        <OrgMarks name={item.org} />
-        <div class="record">
-          <div class="lead">
-            <p class="org-name">{item.org}</p>
-            {item.when && <span class="when">{item.when}</span>}
-          </div>
-          <p class="role">{item.title}</p>
-          {item.detail && (
-            <p class="detail">
-              <OrgMarks name={item.detail} />
-              <span>{item.detail}</span>
-            </p>
+    items.map((item) => {
+      const hasMark = Boolean(primaryMark(item.org));
+      return (
+        <li class:list={['entry', { 'has-mark': hasMark }]}>
+          {hasMark && (
+            <div class="mark" aria-hidden="true">
+              <OrgMarks name={item.org} size="panel" single />
+            </div>
           )}
-          {item.notes.length > 0 && (
-            <ul class="notes">
-              {item.notes.map((bullet) => (
-                <li>{bullet}</li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </li>
-    ))
+          <article class="body">
+            <header class="head">
+              <div class="lead">
+                <p class="role">{item.title}</p>
+                <p class="place">{item.org}</p>
+                {item.subline && <p class="subline">{item.subline}</p>}
+              </div>
+              {item.when && <p class="when">{item.when}</p>}
+            </header>
+            {item.detail && <p class="detail">{item.detail}</p>}
+            {item.notes.length > 0 && (
+              <ul class="work">
+                {item.notes.map((bullet) => (
+                  <li>{bullet}</li>
+                ))}
+              </ul>
+            )}
+          </article>
+        </li>
+      );
+    })
   }
 </ol>
 
 <style>
-  .records { list-style: none; margin: 0; padding: 0; }
-  .records > li {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-4);
-    padding: var(--space-4) 0;
+  .entries {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0;
+  }
+  .entry {
+    display: grid;
+    gap: var(--space-5);
+    align-items: start;
+    padding: var(--space-8) 0;
     border-bottom: 1px solid var(--line);
   }
-  .records > li:first-child { padding-top: 0; }
-  .records > li:last-child { border-bottom: 0; padding-bottom: 0; }
-  .record { flex: 1; min-width: 0; }
-  .lead {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-4);
+  .entry.has-mark {
+    grid-template-columns: minmax(4.75rem, 6.5rem) minmax(0, 1fr);
   }
-  .org-name { margin: 0; line-height: 1.35; }
-  .when {
-    flex: none;
+  .entry:first-child {
+    padding-top: 0;
+  }
+  .entry:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+  .mark {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 2px;
+  }
+  .body {
+    min-width: 0;
+  }
+  .head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-6);
+  }
+  .lead {
+    min-width: 0;
+  }
+  .role {
+    margin: 0;
+    font-size: var(--fs-lg);
+    line-height: 1.35;
+  }
+  .place {
+    margin: var(--space-1) 0 0;
+    line-height: 1.45;
+    max-width: 42rem;
+  }
+  .subline {
+    margin: var(--space-1) 0 0;
     color: var(--fg-muted);
     font-size: var(--fs-small);
+    line-height: 1.45;
+  }
+  .when {
+    flex: none;
+    margin: 0;
+    padding-top: 0.15em;
+    color: var(--fg-muted);
+    font-size: var(--fs-small);
+    font-style: italic;
     font-variant-numeric: tabular-nums;
     text-align: right;
     white-space: nowrap;
   }
-  .role {
-    margin: 2px 0 0;
-    color: var(--fg-muted);
-    font-size: var(--fs-small);
-    line-height: 1.45;
-  }
   .detail {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
     margin: var(--space-3) 0 0;
     color: var(--fg-muted);
     font-size: var(--fs-small);
-    line-height: 1.45;
+    line-height: 1.5;
+    max-width: 42rem;
   }
-  .notes {
-    margin: var(--space-2) 0 0;
+  .work {
+    margin: var(--space-3) 0 0;
     padding-left: 1.1em;
     list-style: disc;
-    font-size: var(--fs-small);
+    line-height: 1.55;
+    max-width: 42rem;
     color: var(--fg-muted);
   }
-  .notes li + li { margin-top: var(--space-1); }
+  .work li + li {
+    margin-top: var(--space-2);
+  }
 
   @media (max-width: 640px) {
-    .lead { flex-direction: column; align-items: flex-start; gap: 2px; }
-    .when { text-align: left; }
+    .entry.has-mark {
+      grid-template-columns: 1fr;
+    }
+    .mark {
+      justify-content: flex-start;
+    }
+    .head {
+      flex-direction: column;
+      gap: var(--space-2);
+    }
+    .when {
+      text-align: left;
+      padding-top: 0;
+    }
   }
 </style>

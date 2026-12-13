@@ -1,15 +1,20 @@
 ---
-import { marksFor } from '../data/logos';
+import { marksFor, primaryMark } from '../data/logos';
 
 interface Props {
   name: string;
+  /** Inline chips for CV rows; panel for Education and Experience. */
+  size?: 'inline' | 'panel';
+  /** When set, show at most one mark (largest match). */
+  single?: boolean;
 }
-const marks = marksFor(Astro.props.name);
+const { name, size = 'inline', single = false } = Astro.props;
+const marks = single ? (() => { const one = primaryMark(name); return one ? [one] : []; })() : marksFor(name);
 ---
 
 {
   marks.map((mark) => (
-    <span class:list={['org-mark', mark.frame]}>
+    <span class:list={['org-mark', mark.frame, size]}>
       <img src={mark.src} alt="" />
     </span>
   ))
@@ -22,41 +27,73 @@ const marks = marksFor(Astro.props.name);
     justify-content: center;
     flex: none;
     box-sizing: border-box;
-    height: 40px;
     background: var(--mat);
     border: 1px solid var(--line);
     overflow: hidden;
   }
-  .org-mark.round {
+  .org-mark.inline {
+    height: 40px;
+  }
+  .org-mark.inline.round {
     width: 40px;
     padding: 4px;
     border-radius: 999px;
   }
-  .org-mark.wide {
+  .org-mark.inline.wide {
     width: auto;
     max-width: 9.5rem;
     padding: 6px 8px;
     border-radius: 8px;
   }
-  .org-mark img {
+  .org-mark.inline.round img {
+    width: 100%;
+    height: 100%;
     display: block;
     object-fit: contain;
   }
-  .org-mark.round img {
-    width: 100%;
-    height: 100%;
-  }
-  .org-mark.wide img {
+  .org-mark.inline.wide img {
+    display: block;
+    object-fit: contain;
     width: auto;
     height: auto;
     max-height: 28px;
     max-width: 8.25rem;
   }
 
+  .org-mark.panel {
+    height: 4.75rem;
+  }
+  .org-mark.panel.round {
+    width: 4.75rem;
+    padding: 0.55rem;
+    border-radius: 14px;
+  }
+  .org-mark.panel.wide {
+    width: 100%;
+    min-width: 5.5rem;
+    max-width: 11.5rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 12px;
+  }
+  .org-mark.panel img {
+    display: block;
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    max-height: 3.35rem;
+  }
+  .org-mark.panel.wide img {
+    width: auto;
+    max-width: 100%;
+    margin: auto;
+  }
+
   @media print {
-    .org-mark { height: 28px; }
-    .org-mark.round { width: 28px; padding: 2px; }
-    .org-mark.wide { padding: 3px 6px; }
-    .org-mark.wide img { max-height: 18px; }
+    .org-mark.inline { height: 28px; }
+    .org-mark.inline.round { width: 28px; padding: 2px; }
+    .org-mark.inline.wide { padding: 3px 6px; }
+    .org-mark.inline.wide img { max-height: 18px; }
+    .org-mark.panel { height: 3.25rem; }
+    .org-mark.panel.round { width: 3.25rem; }
   }
 </style>

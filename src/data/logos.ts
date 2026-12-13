@@ -36,3 +36,10 @@ export const orgLogos: Record<string, string> = Object.fromEntries(
 export function marksFor(name: string): OrgMark[] {
   return orgMarks.filter((mark) => name.includes(mark.match));
 }
+
+/** One mark per row — prefers the longest matching name so wide marks beat accidental substrings. */
+export function primaryMark(name: string): OrgMark | undefined {
+  const matches = marksFor(name);
+  if (!matches.length) return undefined;
+  return matches.reduce((best, mark) => (mark.match.length > best.match.length ? mark : best));
+}

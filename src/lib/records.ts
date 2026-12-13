@@ -4,6 +4,8 @@ export interface RecordEntry {
   when: string;
   title: string;
   org: string;
+  /** GPA, supervisor line, or other secondary line under the institution. */
+  subline?: string;
   detail?: string;
   notes: string[];
 }
@@ -35,24 +37,24 @@ export function experienceRecords(): RecordEntry[] {
   const jobs = [founderJob, ...experience.filter(isCurrent), ...experience.filter((job) => !isCurrent(job))];
   return jobs.map((job) => {
     const pi = field(job, 'pi');
+    const summary = field(job, 'summary');
+    const bullets = job.bullets.flatMap((bullet) => (typeof bullet === 'string' ? [bullet] : []));
     return {
       when: datesOf(job),
       title: job.role,
       org: pi ? `${job.org}, with ${pi}` : job.org,
-      notes: job.bullets.flatMap((bullet) => (typeof bullet === 'string' ? [bullet] : [])),
+      notes: summary ? [summary, ...bullets] : bullets,
     };
   });
 }
 
 export function educationRecords(): RecordEntry[] {
-  return education.map((item) => {
-    const gpa = field(item, 'gpa');
-    return {
-      when: datesOf(item),
-      title: item.degree,
-      org: gpa ? `${item.school}, ${gpa}` : item.school,
-      detail: field(item, 'note'),
-      notes: [],
-    };
-  });
+  return education.map((item) => ({
+    when: datesOf(item),
+    title: item.degree,
+    org: item.school,
+    subline: field(item, 'gpa'),
+    detail: field(item, 'note'),
+    notes: [],
+  }));
 }
