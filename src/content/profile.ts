@@ -83,7 +83,7 @@ export const publications = [
     venue: "Policy Research Institute, Government of Nepal", date: "Oct 2026", status: "policy-report" as Status, statusLabel: "Policy paper",
     summary: "Inception report on applying AI in public service delivery in Nepal, for the Policy Research Institute.",
     authors: ["Mukti Ram Rijal","Ashok Pandey","Parbat Bhattarai","Suryodaya B. Shahi","Sushan Tamang"] },
-  { id: "edge-tail-latency", title: "Mean FPS Is Not Enough: How Edge Detector Papers Report Latency, and a Tail-Aware Protocol Tested on Three Machines",
+  { id: "edge-tail-latency", title: "Why Mean FPS Hides Deployment Bottlenecks: Latency, Clocks, and Post-Processing in Edge Vision",
     venue: null, status: "coming-soon" as Status, statusLabel: "Preprint coming to arXiv; to be submitted to the Journal of Systems Architecture",
     contribution: "Second author",
     summary: "Edge detectors are compared by one mean-FPS number. A five-part reporting protocol that judges them by tail latency, tested on YOLOv8n across a virtual machine, a Windows desktop and a Jetson Thor.",
