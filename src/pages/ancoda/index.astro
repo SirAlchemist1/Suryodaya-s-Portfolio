@@ -2,12 +2,17 @@
 import LogoSlot from '../../components/LogoSlot.astro';
 import WorkRow from '../../components/WorkRow.astro';
 import { shareImageFor } from '../../content/media';
-import { ancoda, person } from '../../content/profile';
+import { ancoda, person, products, publications } from '../../content/profile';
 import { productRows } from '../../lib/catalog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const origin = ancoda.nameOrigin.split('आँकडा');
 const role = person.roles[0];
+const bullets = 'bullets' in role && role.bullets ? role.bullets : [];
+const danta = products.find((item) => item.id === 'danta-med')!;
+const parichaya = products.find((item) => item.id === 'parichaya-ai')!;
+const atlas = products.find((item) => item.id === 'ancoda-atlas')!;
+const tokenizer = publications.find((item) => item.id === 'devanagari-tokenizer')!;
 ---
 
 <BaseLayout title="Ancoda Labs" description={ancoda.descriptor} {...shareImageFor('ancoda')}>
@@ -25,7 +30,35 @@ const role = person.roles[0];
 
   <section class="block">
     <h2>My role</h2>
-    <p>{role.title}. {role.note}</p>
+    <p>
+      {role.title}
+      {'place' in role && role.place ? `, ${role.place}` : ''}.
+    </p>
+  </section>
+
+  <section class="block">
+    <h2>Work</h2>
+    <ul class="plain work-list">
+      <li>{bullets[0]}</li>
+      <li>{bullets[1]}</li>
+      <li>{bullets[2]}</li>
+      <li>
+        Released the code and tokenizers publicly on{' '}
+        <a href={tokenizer.code}>GitHub</a> and <a href={tokenizer.huggingface}>Hugging Face</a>.
+      </li>
+      <li>
+        Nepal's first multilingual <a href={danta.url}>clinical scribe</a>, turning spoken consultations into
+        structured medical notes; built in Mar 2026, now used by 20 doctors across two hospitals.
+      </li>
+      <li>
+        <a href={parichaya.url}>Parichaya AI</a>: Identity verification with in-house liveness detection and Devanagari
+        OCR; deployed with two payment service providers since Sep 2026.
+      </li>
+      <li>
+        <a href={atlas.url}>Ancoda Atlas</a>: Open-source disaster intelligence platform providing multilingual alerts
+        and situational awareness; used by 17,000+ people during the Bhotekoshi flood response.
+      </li>
+    </ul>
   </section>
 
   <section class="block">
@@ -60,5 +93,7 @@ const role = person.roles[0];
     margin: 0; text-wrap: pretty;
   }
   .founder-line { color: var(--fg-muted); font-style: italic; margin: 0 0 var(--space-12); }
+  .work-list { margin: 0; padding-left: 1.1em; list-style: disc; }
+  .work-list li + li { margin-top: var(--space-3); }
   .facts li + li { margin-top: var(--space-2); }
 </style>

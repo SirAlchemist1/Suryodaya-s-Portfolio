@@ -48,7 +48,7 @@ export const journeyRoute: JourneyRouteStop[] = [
     place: 'boston',
     when: '2025 – 2026',
     title: 'Boston',
-    text: 'Harvard Ophthalmology AI & Robotics Lab: co-led egocentric data collection for VISTA, a benchmark for blind and low-vision assistance on smart glasses.',
+    text: 'Harvard Ophthalmology AI & Robotics Lab: as an AI researcher, co-led egocentric data collection for VISTA, a benchmark for blind and low-vision assistance on smart glasses.',
   },
   {
     place: 'kathmandu',

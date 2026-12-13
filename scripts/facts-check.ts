@@ -38,8 +38,8 @@ for (const file of htmlFiles('dist')) {
     .replace(/\s+/g, ' ')
     .toLowerCase();
   // Whole word only: script code contains words like "instanceof".
-  if (/\bceo\b/.test(text.replaceAll('stepped down as ceo', ''))) {
-    console.error(`${file}: CEO outside “stepped down as CEO”`);
+  if (/\bceo\b/.test(text)) {
+    console.error(`${file}: CEO mention in production HTML`);
     failed = true;
   }
   if (text.includes('todo_suryodaya')) {

@@ -20,7 +20,7 @@ const pages: SearchEntry[] = [
   { title: 'Artifacts', kind: 'Page', href: '/artifacts', text: 'demos photos figures gallery playground' },
   { title: 'Publications', kind: 'Page', href: '/publications', text: 'papers bibtex arxiv springer' },
   { title: 'Education', kind: 'Page', href: '/education', text: 'university maryland dtu harvard degree ms btech scholarship' },
-  { title: 'Experience', kind: 'Page', href: '/experience', text: 'ancoda harvard umd dtu pri nepal electricity authority research intern fellow damaru gaming valorant vcc esports kaushala' },
+  { title: 'Experience', kind: 'Page', href: '/experience', text: 'ancoda harvard umd dtu macquarie enememe pri nepal electricity authority research intern fellow damaru gaming valorant vcc esports kaushala' },
   { title: 'Damaru Gaming VCC coverage', kind: 'Page', href: '/about#coverage', text: 'damaru gaming valorant conquerors championship nepal bhutan vcc esports liquipedia vlr sportskeeda' },
   { title: 'About', kind: 'Page', href: '/about', text: 'biography education experience awards' },
   { title: 'CV', kind: 'Page', href: '/cv', text: 'resume curriculum vitae print pdf experience education' },

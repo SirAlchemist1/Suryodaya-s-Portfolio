@@ -8,7 +8,7 @@ alwaysApply: false
 
 Use only `src/content/profile.ts`. Missing facts render `TodoChip` in dev and nothing in production.
 
-- Founder and Executive Chairman of Ancoda Labs. Never CEO, except "Stepped down as CEO". Never co-founder of Ancoda.
+- Founder & Research Lead at Ancoda Labs. Never Executive Chairman or CEO. Never co-founder of Ancoda.
 - VISTA is under review at CVPR 2027. Never accepted or "to appear".
 - Tokenizer venue stays TBD.
 - No VioPose paper. No publications beyond the four.

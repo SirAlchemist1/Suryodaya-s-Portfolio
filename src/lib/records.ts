@@ -27,10 +27,10 @@ export function experienceRecords(): RecordEntry[] {
   const founder = person.roles[0];
   const founderJob = {
     role: founder.title,
-    org: founder.org,
+    org: 'place' in founder && founder.place ? `${founder.org}, ${founder.place}` : founder.org,
     start: ancoda.started,
     end: 'present',
-    bullets: [founder.note],
+    bullets: 'bullets' in founder && founder.bullets ? founder.bullets : [],
   };
   const jobs = [founderJob, ...experience.filter(isCurrent), ...experience.filter((job) => !isCurrent(job))];
   return jobs.map((job) => {

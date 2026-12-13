@@ -1,4 +1,3 @@
-import { withBase } from '../data/nav';
 import { ancoda, education, experience, person, products, publications, ventures } from '../content/profile';
 import type { Status } from '../lib/status';
 import { toBibtex } from './bibtex';
@@ -78,7 +77,7 @@ export function tagSlug(tag: string): string {
 const founder = person.roles[0];
 const fellow = person.roles[1];
 const college = education[0];
-if (!founder?.note || !fellow || !college) throw new Error('Incomplete profile roles');
+if (!founder?.bullets?.length || !fellow || !college) throw new Error('Incomplete profile roles');
 const founderRole = `${founder.title}, ${founder.org}`;
 
 function yearIn(value?: string | null): string | undefined {
@@ -290,40 +289,25 @@ function ancodaProduct(id: string, frames: FrameSlot[]): CatalogItem {
 const danta = ancodaProduct('danta-med', [
   { id: 'danta-logo' },
   { id: 'danta-teaser' },
-  { id: 'danta-launch' },
   { id: 'danta-promo' },
   { id: 'danta-phone', device: 'phone' },
   { id: 'danta-laptop', device: 'laptop' },
 ]);
-danta.links = [
-  { label: 'Watch the launch film', href: withBase('/media/danta-med/danta-launch.mp4') },
-  ...danta.links,
-];
 const parichaya = ancodaProduct('parichaya-ai', [
   { id: 'parichaya-logo' },
   { id: 'parichaya-teaser' },
-  { id: 'parichaya-launch' },
   { id: 'parichaya-art' },
   { id: 'parichaya-laptop', device: 'laptop' },
   { id: 'parichaya-phone', device: 'phone' },
 ]);
-parichaya.links = [
-  { label: 'Watch the launch film', href: withBase('/media/parichaya/parichaya-launch.mp4') },
-  ...parichaya.links,
-];
 const atlasUrl = product('ancoda-atlas');
 const atlas = ancodaProduct('ancoda-atlas', [
   { id: 'atlas-cover' },
   { id: 'atlas-teaser' },
-  { id: 'atlas-launch' },
   { id: 'atlas-desk' },
   { id: 'atlas-browser', device: 'browser', url: 'floodUrl' in atlasUrl ? atlasUrl.floodUrl : undefined },
   { id: 'atlas-phone', device: 'phone' },
 ]);
-atlas.links = [
-  { label: 'Watch the launch film', href: withBase('/media/atlas/atlas-launch.mp4') },
-  ...atlas.links,
-];
 
 const ocr = product('nepali-ocr');
 const drones = product('drones');
@@ -437,7 +421,7 @@ export const heroMeta = [
 ];
 
 export const nowLines = [
-  `${founder.note.split('.')[0]}.`,
+  `${founder.bullets[0]?.split('.')[0] ?? founder.bullets[0]}.`,
   `VISTA: ${vista.statusLabel}.`,
   `${fellow.title}, ${fellow.org}.`,
 ];

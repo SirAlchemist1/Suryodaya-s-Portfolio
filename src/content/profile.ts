@@ -19,7 +19,21 @@ export const person = {
     ancoda: "https://ancodalabs.com",
   },
   roles: [
-    { title: "Founder & Executive Chairman", org: "Ancoda Labs", note: "Leads the research arm, A4 Research Lab. Stepped down as CEO in Sep 2026.", start: "2026-02" },
+    {
+      title: "Founder & Research Lead",
+      org: "Ancoda Labs",
+      place: "Kathmandu, Nepal",
+      start: "2026-02",
+      bullets: [
+        "Designed and built, from scratch, a Nepali-first byte-level BPE tokenizer for Devanagari languages, English, Romanized Nepali and math, with Unicode-aware akshara segmentation so token boundaries never split grapheme clusters.",
+        "Built the full pipeline: segmentation algorithms, training infrastructure, data processing, evaluation and cross-engine equivalence testing.",
+        "Lowest mean tokens per word across 7 Devanagari languages against 20 tokenizers at every vocabulary size, on FLORES+ and a sealed test set (paired bootstrap 95% CIs).",
+        "Released the code and tokenizers publicly on GitHub and Hugging Face.",
+        "Nepal's first multilingual clinical scribe, turning spoken consultations into structured medical notes; built in Mar 2026, now used by 20 doctors across two hospitals.",
+        "Parichaya AI: Identity verification with in-house liveness detection and Devanagari OCR; deployed with two payment service providers since Sep 2026.",
+        "Ancoda Atlas: Open-source disaster intelligence platform providing multilingual alerts and situational awareness; used by 17,000+ people during the Bhotekoshi flood response.",
+      ],
+    },
     { title: "Visiting AI Policy Research Fellow", org: "Policy Research Institute (PRI), Government of Nepal", start: "2026-06", end: "present" },
   ],
 };
@@ -32,7 +46,7 @@ export const education = [
 ];
 
 export const experience = [
-  { role: "Research Intern (unpaid, CPT)", org: "Harvard Ophthalmology AI & Robotics Lab (Mass Eye and Ear / Harvard Medical School)", pi: "Dr. Mengyu Wang", start: "May 2025", end: "May 2026",
+  { role: "AI researcher", org: "Harvard Ophthalmology AI & Robotics Lab (Mass Eye and Ear / Harvard Medical School)", pi: "Dr. Mengyu Wang", start: "May 2025", end: "May 2026",
     bullets: [
       "VISTA: egocentric dataset recorded with Meta Project Aria glasses for blind and low-vision users.",
       "Recorded 1,000+ sessions (997 in the final benchmark); handled consent and face blurring; co-led the dataset team.",
@@ -45,6 +59,16 @@ export const experience = [
       "Vector-correction module that reduced finger-joint drift by ~30%.",
     ] }, // NO VioPose / Vio-DDSP paper claims
   { role: "Research Intern", org: "Delhi Technological University", pi: "Priya Singh", start: "Jan 2022", end: "Jun 2023", bullets: ["Vehicle trajectory prediction."] },
+  {
+    role: "Research Intern",
+    org: "Macquarie University (Remote)",
+    pi: "Dr. Usman Naseem",
+    start: "Jul 2023",
+    end: "Oct 2023",
+    bullets: [
+      "Contributed to data collection, annotation and text normalization for ENeMeme, a dataset of 4,211 code-switched Nepali–English memes for sentiment and hate-speech detection, published in WWW Companion 2025 (Thapa et al.).",
+    ],
+  },
   { role: "Summer Intern, IT Department", org: "Nepal Electricity Authority", start: "May 2022", end: "Jul 2022", bullets: ["ML inventory model."] },
   { role: "Visiting AI Policy Research Fellow", org: "Policy Research Institute (PRI), Government of Nepal", start: "Jun 2026", end: "present",
     bullets: [
@@ -173,8 +197,8 @@ export const products = [
     /** DantaPPT hash / slide index for LIVE DEMO (on-deck label 08, id s8). */
     deckSlide: 8 },
   { id: "parichaya-ai", name: "Parichaya AI", status: "in-use" as Status, url: "https://parichaya-ai.ancodalabs.com",
-    summary: "KYC/KYB verification for banks and financial institutions with in-house dual liveness detection.",
-    facts: ["In use since Sep 2026 by 2 payment service providers"] },
+    summary: "Identity verification with in-house liveness detection and Devanagari OCR.",
+    facts: ["In use since Sep 2026 by 2 payment service providers", "Identity verification with in-house liveness detection and Devanagari OCR"] },
   { id: "ancoda-atlas", name: "Ancoda Atlas", status: "deployed" as Status, url: "https://atlas.ancodalabs.com",
     floodUrl: "https://atlas.ancodalabs.com/bhotekoshi-flood", repo: "https://github.com/ancoda-labs/Ancoda-Atlas", license: "AGPL-3.0",
     summary: "Open-source natural-hazard and disaster intelligence platform for Nepal.",

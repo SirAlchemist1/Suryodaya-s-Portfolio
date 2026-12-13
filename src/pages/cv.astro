@@ -24,10 +24,10 @@ const isCurrent = (job: object) => field(job, 'end') === 'present';
 const jobs = [
   {
     role: founder.title,
-    org: founder.org,
+    org: 'place' in founder && founder.place ? `${founder.org}, ${founder.place}` : founder.org,
     withWhom: undefined as string | undefined,
     when: 'Feb 2026 – now',
-    notes: [founder.note],
+    notes: 'bullets' in founder && founder.bullets ? founder.bullets : [],
   },
   ...[...experience.filter(isCurrent), ...experience.filter((job) => !isCurrent(job))].map((job) => ({
     role: job.role,

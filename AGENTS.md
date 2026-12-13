@@ -15,7 +15,7 @@ Personal research-founder portfolio. Astro (static) + TypeScript strict + Tailwi
 
 `src/content/profile.ts` is the only source of facts. Do not invent metrics, users, awards, quotes, affiliations, dates, or co-authors.
 
-- Ancoda: "Founder" and "Executive Chairman". Never "CEO" except the recorded line "Stepped down as CEO". Never "co-founder" of Ancoda.
+- Ancoda: "Founder & Research Lead". Never "Executive Chairman" or "CEO". Never "co-founder" of Ancoda.
 - VISTA is "under review, CVPR 2027". The tokenizer paper venue is TBD.
 - Only the four publications in profile.ts exist. No VioPose paper.
 - Danta Med recognition is finalist/nominee only.

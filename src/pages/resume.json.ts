@@ -26,7 +26,13 @@ export const GET: APIRoute = () => {
     },
     skills: skills.map((group) => ({ name: group.label, keywords: group.items })),
     work: [
-      { name: founder.org, position: founder.title, startDate: founder.start, summary: founder.note },
+      {
+        name: founder.org,
+        position: founder.title,
+        startDate: founder.start,
+        location: 'place' in founder ? founder.place : undefined,
+        highlights: 'bullets' in founder && founder.bullets ? founder.bullets : [],
+      },
       ...experience.map((job) => ({
         name: job.org,
         position: job.role,
