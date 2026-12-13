@@ -26,6 +26,8 @@ export const orgMarks: OrgMark[] = [
   { match: 'Policy Research Institute', src: '/logos/pri.png', frame: 'round' },
   { match: 'Perplexity', src: '/logos/perplexity.svg', frame: 'round' },
   { match: 'Nepal Electricity Authority', src: '/logos/nea.png', frame: 'wide' },
+  { match: 'Macquarie University', src: '/logos/macquarie.png', frame: 'round' },
+  { match: 'UMBC', src: '/logos/umbc.png', frame: 'wide' },
 ];
 
 /** Kept so older call sites can resolve Ancoda's wordmark by exact name. */
