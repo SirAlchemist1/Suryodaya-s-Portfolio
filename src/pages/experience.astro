@@ -1,7 +1,5 @@
 ---
 import AffiliationList from '../components/AffiliationList.astro';
-import PreviewRow from '../components/PreviewRow.astro';
-import { damaru } from '../content/profile';
 import { experienceRecords } from '../lib/records';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
@@ -11,34 +9,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   <section class="block">
     <AffiliationList items={experienceRecords()} />
   </section>
-
-  <section class="block" id="damaru-coverage">
-    <h2>{damaru.team}, VCC {damaru.year}</h2>
-    <p class="lede">Coverage and official pages from the Valorant Conquerors Championship Nepal &amp; Bhutan run. Links only — no invented stats.</p>
-    <ol class="coverage">
-      {
-        damaru.coverage.map((item) => (
-          <PreviewRow
-            href={item.url}
-            title={item.title}
-            meta={item.outlet}
-            when={'year' in item ? item.year : undefined}
-          />
-        ))
-      }
-    </ol>
-  </section>
 </BaseLayout>
 
 <style>
   h1 { font-size: var(--fs-3xl); margin: 0 0 var(--space-8); }
-  .lede {
-    margin: 0 0 var(--space-6);
-    color: var(--fg-muted);
-    font-size: var(--fs-small);
-    line-height: 1.5;
-  }
-  .coverage { list-style: none; margin: 0; padding: 0; }
-  .coverage :global(.preview-row:first-child) { padding-top: 0; }
-  .coverage :global(.preview-row:last-child) { border-bottom: 0; padding-bottom: 0; }
 </style>

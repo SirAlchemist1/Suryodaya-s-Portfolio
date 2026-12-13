@@ -1,12 +1,19 @@
 ---
 import AffiliationList from '../components/AffiliationList.astro';
 import JourneyMap from '../components/JourneyMap.astro';
+import PreviewRow from '../components/PreviewRow.astro';
 import { mediaById } from '../content/media';
-import { awards, person, service } from '../content/profile';
+import { ancoda, awards, damaru, person, service } from '../content/profile';
 import { educationRecords, experienceRecords } from '../lib/records';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const portrait = mediaById('headshot');
+const coverageArt: Record<string, string> = {
+  'https://techpana.com/nepali-startup-ai-devanagari-tokenizer/': 'coverage-techpana-tokenizer',
+  'https://techpana.com/2026/158062/building-nepals-ai-future-the-vision-behind-ancoda-labs-and-its-mission-to-put-nepali-innovation-on-the-global-map': 'coverage-techpana',
+  'https://www.instagram.com/p/DbWCvK9Ml3S/': 'coverage-fortune',
+  'https://www.instagram.com/p/DddBXfejFQ7/': 'coverage-conclave',
+};
 ---
 
 <BaseLayout title="About" description={person.oneLiner} wide>
@@ -109,6 +116,45 @@ const portrait = mediaById('headshot');
     </ol>
   </section>
 
+  <section class="block" id="coverage">
+    <h2>Coverage</h2>
+
+    <p class="coverage-set">Ancoda Labs</p>
+    <ol class="coverage">
+      {
+        ancoda.coverage.map((item) => {
+          const art = coverageArt[item.url] ? mediaById(coverageArt[item.url]) : undefined;
+          return (
+            <PreviewRow
+              href={item.url}
+              title={item.title}
+              lang={'lang' in item ? item.lang : undefined}
+              meta={'place' in item && item.place ? `${item.outlet}, ${item.place}` : item.outlet}
+              when={item.date ?? undefined}
+              image={art?.src}
+              imageAlt={art?.alt}
+            />
+          );
+        })
+      }
+    </ol>
+
+    <p class="coverage-set">{damaru.team}, VCC {damaru.year}</p>
+    <p class="lede">Coverage and official pages from the Valorant Conquerors Championship Nepal &amp; Bhutan run. Links only — no invented stats.</p>
+    <ol class="coverage">
+      {
+        damaru.coverage.map((item) => (
+          <PreviewRow
+            href={item.url}
+            title={item.title}
+            meta={item.outlet}
+            when={'year' in item ? item.year : undefined}
+          />
+        ))
+      }
+    </ol>
+  </section>
+
   <section class="block">
     <h2>Where to find me</h2>
     <p class="links">
@@ -167,6 +213,23 @@ const portrait = mediaById('headshot');
   .where { margin: var(--space-1) 0 0; color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.5; }
   .links { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
   .map-link { margin: var(--space-3) 0 0; font-size: var(--fs-small); }
+  .coverage-set {
+    margin: var(--space-8) 0 var(--space-4);
+    color: var(--fg-muted);
+    font-size: var(--fs-small);
+    font-style: italic;
+  }
+  .coverage-set:first-of-type { margin-top: 0; }
+  .lede {
+    margin: 0 0 var(--space-4);
+    color: var(--fg-muted);
+    font-size: var(--fs-small);
+    line-height: 1.5;
+  }
+  .coverage { list-style: none; margin: 0 0 var(--space-8); padding: 0; }
+  .coverage:last-of-type { margin-bottom: 0; }
+  .coverage :global(.preview-row:first-child) { padding-top: 0; }
+  .coverage :global(.preview-row:last-child) { border-bottom: 0; padding-bottom: 0; }
 
   @media (min-width: 800px) {
     .lead {

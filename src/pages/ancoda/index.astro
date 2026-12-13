@@ -1,20 +1,13 @@
 ---
 import LogoSlot from '../../components/LogoSlot.astro';
-import PreviewRow from '../../components/PreviewRow.astro';
 import WorkRow from '../../components/WorkRow.astro';
-import { mediaById, shareImageFor } from '../../content/media';
+import { shareImageFor } from '../../content/media';
 import { ancoda, person } from '../../content/profile';
 import { productRows } from '../../lib/catalog';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 const origin = ancoda.nameOrigin.split('आँकडा');
 const role = person.roles[0];
-const coverageArt: Record<string, string> = {
-  'https://techpana.com/nepali-startup-ai-devanagari-tokenizer/': 'coverage-techpana-tokenizer',
-  'https://techpana.com/2026/158062/building-nepals-ai-future-the-vision-behind-ancoda-labs-and-its-mission-to-put-nepali-innovation-on-the-global-map': 'coverage-techpana',
-  'https://www.instagram.com/p/DbWCvK9Ml3S/': 'coverage-fortune',
-  'https://www.instagram.com/p/DddBXfejFQ7/': 'coverage-conclave',
-};
 ---
 
 <BaseLayout title="Ancoda Labs" description={ancoda.descriptor} {...shareImageFor('ancoda')}>
@@ -42,26 +35,9 @@ const coverageArt: Record<string, string> = {
     </ol>
   </section>
 
-  <section class="block" id="coverage">
+  <section class="block">
     <h2>Coverage</h2>
-    <ol class="coverage">
-      {
-        ancoda.coverage.map((item) => {
-          const art = coverageArt[item.url] ? mediaById(coverageArt[item.url]) : undefined;
-          return (
-            <PreviewRow
-              href={item.url}
-              title={item.title}
-              lang={'lang' in item ? item.lang : undefined}
-              meta={'place' in item && item.place ? `${item.outlet}, ${item.place}` : item.outlet}
-              when={item.date ?? undefined}
-              image={art?.src}
-              imageAlt={art?.alt}
-            />
-          );
-        })
-      }
-    </ol>
+    <p><a href="/about#coverage">Press and media on the About page</a></p>
   </section>
 
   <section class="block">
@@ -84,8 +60,5 @@ const coverageArt: Record<string, string> = {
     margin: 0; text-wrap: pretty;
   }
   .founder-line { color: var(--fg-muted); font-style: italic; margin: 0 0 var(--space-12); }
-  .coverage { list-style: none; margin: 0; padding: 0; }
-  .coverage :global(.preview-row:first-child) { padding-top: 0; }
-  .coverage :global(.preview-row:last-child) { border-bottom: 0; padding-bottom: 0; }
   .facts li + li { margin-top: var(--space-2); }
 </style>
