@@ -75,6 +75,15 @@ export const experience = [
       "Contributed inputs to Nepal's AI/digital policy work via PRI, which were forwarded to the Prime Minister's Office.",
       "Organized a meetup of AI practitioners from across Nepal to gather public feedback for AI policy.",
     ] },
+  {
+    role: "Research Collaborator, Remote",
+    org: "Research Collaboration with Dr. Bipendra Basnyat (AI SENSE / UMBC)",
+    start: "Sep 2026",
+    end: "present",
+    bullets: [
+      "Co-developing low-power field devices for Nepal that detect wildlife from video and audio and respond with directed sound, designed around tight power, latency and connectivity limits.",
+    ],
+  },
   { role: "Co-founder & CTO", org: "Kaushala", start: "2022", end: "2024",
     bullets: ["Edtech teaching financial literacy to students in classes 6–9.", "Bootstrapped to 6 schools and 1,000+ students."] },
   { role: "Business Development", org: "Damaru Gaming", start: "2021", end: "2022",
