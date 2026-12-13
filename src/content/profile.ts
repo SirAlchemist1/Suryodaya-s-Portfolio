@@ -89,6 +89,9 @@ export const ancoda = {
   researchArm: "A4 Research Lab",
   programs: ["Member of the NVIDIA Inception program"],
   coverage: [
+    { outlet: "TechPana", date: "4 December 2026", lang: "ne",
+      title: "नेपाली स्टार्टअपले बनायो एआईमा देवनागरी लिपिको प्रयोग सस्तो र प्रभावकारी बनाउने टोकनाइजर सिस्टम",
+      url: "https://techpana.com/nepali-startup-ai-devanagari-tokenizer/" },
     { outlet: "TechPana", date: "25 July 2026",
       title: "Building Nepal's AI Future: The Vision Behind Ancoda Labs and Its Mission to Put Nepali Innovation on the Global Map",
       url: "https://techpana.com/2026/158062/building-nepals-ai-future-the-vision-behind-ancoda-labs-and-its-mission-to-put-nepali-innovation-on-the-global-map" },

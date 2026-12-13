@@ -61,6 +61,7 @@ export const media: MediaDef[] = [
   { id: 'talk-nrb', kind: 'image', aspect: '16/9', label: 'NRB workshop', alt: 'Suryodaya Bikram Shahi speaking, the photograph on the Nepal Rastra Bank talk post', path: '/public/media/previews/talk-nrb.jpg', src: '/media/previews/talk-nrb.jpg' },
   { id: 'talk-rooms', kind: 'image', aspect: '4/3', label: 'Three rooms', alt: 'The photograph on the post Three rooms. One realization.', path: '/public/media/previews/talk-rooms.jpg', src: '/media/previews/talk-rooms.jpg' },
   { id: 'coverage-techpana', kind: 'image', aspect: '16/9', label: 'TechPana profile', alt: 'The photograph published with the TechPana profile of Ancoda Labs', path: '/public/media/previews/techpana.jpg', src: '/media/previews/techpana.jpg' },
+  { id: 'coverage-techpana-tokenizer', kind: 'image', aspect: '16/9', label: 'TechPana tokenizer article', alt: 'The image published with the TechPana article on the Ancoda Devanagari tokenizer', path: '/public/media/previews/techpana-tokenizer.jpg', src: '/media/previews/techpana-tokenizer.jpg' },
   { id: 'coverage-fortune', kind: 'image', aspect: '1/1', label: 'Fortune Nepal post', alt: 'The preview image on the Fortune Nepal post', path: '/public/media/previews/ig-fortune.jpg', src: '/media/previews/ig-fortune.jpg' },
   { id: 'coverage-conclave', kind: 'image', aspect: '1/1', label: 'Digital Nepal Conclave post', alt: 'The preview image on the Digital Nepal Conclave post', path: '/public/media/previews/ig-conclave.jpg', src: '/media/previews/ig-conclave.jpg' },
 ];

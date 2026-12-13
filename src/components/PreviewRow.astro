@@ -8,15 +8,17 @@ interface Props {
   when?: string;
   image?: string;
   imageAlt?: string;
+  /** Set when the title is not English, so Devanagari uses Noto Serif Devanagari. */
+  lang?: string;
 }
-const { href, title, meta, when, image, imageAlt = '' } = Astro.props;
+const { href, title, meta, when, image, imageAlt = '', lang } = Astro.props;
 ---
 
 <li class="preview-row">
   {image && <img src={image} alt={imageAlt} />}
   <div class="record">
     <div class="lead">
-      {href ? <a href={href}>{title}</a> : <p class="what">{title}</p>}
+      {href ? <a href={href} lang={lang}>{title}</a> : <p class="what" lang={lang}>{title}</p>}
       {when && <span class="when">{when}</span>}
     </div>
     {meta && <p class="where">{meta}</p>}

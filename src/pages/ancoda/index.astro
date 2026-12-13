@@ -10,6 +10,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const origin = ancoda.nameOrigin.split('आँकडा');
 const role = person.roles[0];
 const coverageArt: Record<string, string> = {
+  'https://techpana.com/nepali-startup-ai-devanagari-tokenizer/': 'coverage-techpana-tokenizer',
   'https://techpana.com/2026/158062/building-nepals-ai-future-the-vision-behind-ancoda-labs-and-its-mission-to-put-nepali-innovation-on-the-global-map': 'coverage-techpana',
   'https://www.instagram.com/p/DbWCvK9Ml3S/': 'coverage-fortune',
   'https://www.instagram.com/p/DddBXfejFQ7/': 'coverage-conclave',
@@ -51,6 +52,7 @@ const coverageArt: Record<string, string> = {
             <PreviewRow
               href={item.url}
               title={item.title}
+              lang={'lang' in item ? item.lang : undefined}
               meta={'place' in item && item.place ? `${item.outlet}, ${item.place}` : item.outlet}
               when={item.date ?? undefined}
               image={art?.src}
