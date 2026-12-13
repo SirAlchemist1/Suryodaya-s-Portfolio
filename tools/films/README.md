@@ -5,11 +5,12 @@ in code, after wellmade's `launch-videos` (motion graphics) and `product-motion-
 stepped UI at 15 pictures a second, smooth camera moves, hard cuts, scrambled type, stickers
 that slam in, a big cursor with a dwell before each click, one music bed with a drop on the logo.
 
-- `engine.py`: shared helpers. `danta.py`, `parichaya.py`, `atlas.py`: one film each (14 s, 1920x1080).
-- `audio.py`: the synthesised score and UI sounds, mastered to -14 LUFS at encode time.
-- Inputs: the real logos in public/logos, the Atlas flood-desk screenshot, and the sample ID
-  cards cropped from the Parichaya KYC flow video (into /tmp/films/assets; see the scripts).
+Each film uses a different wellmade template, and each opens on words that are written on:
 
-Render: `python3 danta.py <frames-dir>`, then encode with ffmpeg (see the commit that added this folder).
-Needs cairocffi, opencv-python-headless, Pillow with raqm, and the Inter Tight, IBM Plex Mono and
-IBM Plex Sans Devanagari fonts installed.
+- `danta2.py`: editorial manifesto. A proof page; a doctor's note writes on in handwriting behind a pen nib; captions type with a caret; a blue pen strikes "writing" and rings "listening". Quiet bed, pen and marker sounds.
+- `parichaya2.py`: kinetic type. "Introducing" types on with a scrambled head; highlight bars grow with the words; UI chips sit inside the sentence; pixel-block wipes between scenes. Beat-driven score.
+- `atlas2.py`: a drawn map film, no screenshots. Nepal from Natural Earth (public domain, `nepal.json`) as a dot field; the river drawn downstream from Rasuwa; a flood corridor that warms as the river reaches it; the desk's own headline; the same headline in six languages. Ambient score with water.
+
+Shared: `engine.py` (stepped clock, stickers, cursor, images), `kit.py` (write-on, typing, pen marks, proof page, kinetic lines, pixel wipes), `audio2.py` (the three scores, mastered near -14 LUFS at encode).
+
+Needs cairocffi, opencv-python-headless, matplotlib, Pillow with raqm, and these fonts installed: Inter Tight, IBM Plex Mono, IBM Plex Sans Devanagari, Newsreader, Kalam. River and district positions on the Atlas map are approximate.
