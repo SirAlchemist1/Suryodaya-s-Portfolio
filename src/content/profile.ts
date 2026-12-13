@@ -53,7 +53,7 @@ export const experience = [
     ] },
   { role: "Co-founder & CTO", org: "Kaushala", start: "2022", end: "2024",
     bullets: ["Edtech teaching financial literacy to students in classes 6–9.", "Bootstrapped to 6 schools and 1,000+ students."] },
-  { role: "Business Development", org: "Esports team, VCC Nepal/Bhutan", start: "2021", end: "2022",
+  { role: "Business Development", org: "Damaru Gaming", start: "2021", end: "2022",
     bullets: ["Team won the VCC Nepal/Bhutan qualifiers and played the South Asia regionals.", "Business development for the team, not a player."] },
   { role: "Campus Partner (volunteer)", org: "Perplexity", bullets: ["Volunteer campus partner, science and technology."] },
 ];
@@ -117,6 +117,47 @@ export const ancoda = {
   ],
   partners: ["Strategic compute partner to Tarka (an AI inference platform for Nepal)"],
   palette: ["emerald", "obsidian", "white"], motif: "hexagonal prism",
+};
+
+/** Press and stats pages on Damaru Gaming at VALORANT Conquerors Championship 2021 (Nepal & Bhutan). URLs only; no invented match stats. */
+export const damaru = {
+  team: "Damaru Gaming",
+  year: "2021",
+  coverage: [
+    { outlet: "Sportskeeda", year: "2021",
+      title: "Damaru Gaming qualified for Valorant Conquerors Championship after beating Team Legion in the Nepal & Bhutan qualifier",
+      url: "https://www.sportskeeda.com/valorant/news-damaru-gaming-qualified-valorant-conquerors-championship-beating-team-legion-nepal-bhutan-qualifier" },
+    { outlet: "VALO2ASIA", year: "2021",
+      title: "VALORANT Conquerors Championship — overview, dates, qualifiers, broadcast, and more",
+      url: "https://valo2asia.com/news/valorant-conquerors-championship" },
+    { outlet: "NODWIN Gaming", year: "2021",
+      title: "Facebook post on Damaru Gaming preparing for the VCC grand final playoffs",
+      url: "https://www.facebook.com/NODWINGaming/posts/damarugaming-are-now-preparing-for-the-vcc-grand-final-playoffs-heres-what-gadaf/4343546322372630/" },
+    { outlet: "Routine of Nepal Banda", year: "2021",
+      title: "Facebook post on Damaru Gaming and the Nepali Valorant community at the VCC",
+      url: "https://www.facebook.com/officialroutineofnepalbanda/posts/back-to-back-achievement-for-nepali-esports-community-nepali-valorant-team-damar/5159491357416949/" },
+    { outlet: "Khumbu Esports",
+      title: "Facebook page",
+      url: "https://www.facebook.com/khumbuesports/" },
+    { outlet: "Liquipedia", year: "2021",
+      title: "VALORANT Conquerors Championship — Nepal and Bhutan",
+      url: "https://liquipedia.net/valorant/VALORANT_Conquerors_Championship/Nepal_and_Bhutan" },
+    { outlet: "Liquipedia", year: "2021",
+      title: "VALORANT Conquerors Championship",
+      url: "https://liquipedia.net/valorant/VALORANT_Conquerors_Championship" },
+    { outlet: "VLR.gg", year: "2021",
+      title: "Damaru Gaming",
+      url: "https://www.vlr.gg/team/5900/damaru-gaming" },
+    { outlet: "VLR.gg", year: "2021",
+      title: "Damaru Gaming vs Global Esports — Valorant Conquerors Championship group stage",
+      url: "https://www.vlr.gg/33039/damaru-gaming-vs-global-esports-valorant-conquerors-championship-group-stage-opening-b" },
+    { outlet: "THESPIKE.GG", year: "2021",
+      title: "PN Crew vs Damaru Gaming",
+      url: "https://www.thespike.gg/match/pn-crew-damaru-gaming/40788" },
+    { outlet: "Esports Charts",
+      title: "Damaru (Valorant)",
+      url: "https://escharts.com/teams/valorant/damaru" },
+  ],
 };
 
 export const products = [

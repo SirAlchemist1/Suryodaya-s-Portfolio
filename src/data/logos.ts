@@ -12,7 +12,9 @@ export interface OrgMark {
 }
 
 export const orgMarks: OrgMark[] = [
-  { match: 'Ancoda Labs', src: '/logos/ancoda-icon.png', frame: 'round' },
+  { match: 'Ancoda Labs', src: '/logos/ancoda-logo.jpg', frame: 'round' },
+  { match: 'Kaushala', src: '/logos/kaushala-logo.jpg', frame: 'round' },
+  { match: 'Damaru Gaming', src: '/logos/damaru-logo.jpg', frame: 'round' },
   { match: 'Danta Med', src: '/logos/danta.svg', frame: 'round' },
   { match: 'Parichaya AI', src: '/logos/parichaya.svg', frame: 'round' },
   { match: 'Ancoda Atlas', src: '/logos/atlas-black.png', frame: 'wide' },

@@ -8,9 +8,9 @@
   "theme_color": "#0B0F0E",
   "icons": [
     {
-      "src": "/favicon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/logos/ancoda-logo.jpg",
+      "sizes": "930x930",
+      "type": "image/jpeg",
       "purpose": "any"
     }
   ]
