@@ -246,7 +246,7 @@ const policyPaper: CatalogItem = {
   facts: [],
   authors: policyPub.authors,
   links: [{ label: 'Talks and policy', href: '/talks' }],
-  frames: [{ id: 'policy-cover' }],
+  frames: [{ id: 'policy-teaser' }, { id: 'policy-cover' }],
   bibtex: toBibtex(policyPub),
 };
 

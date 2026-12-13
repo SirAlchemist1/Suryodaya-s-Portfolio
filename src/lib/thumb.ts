@@ -20,6 +20,7 @@ const previewVideoSlots: Record<string, string> = {
   'ancoda-atlas': 'atlas-teaser',
   'trajectory-survey': 'trajectory-teaser',
   'edge-tail-latency': 'edge-teaser',
+  'ai-public-service-nepal': 'policy-teaser',
   'devanagari-tokenizer': 'tokenizer-teaser',
   'danta-med': 'danta-teaser',
   'parichaya-ai': 'parichaya-teaser',
