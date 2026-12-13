@@ -28,7 +28,7 @@ LOGO = '/home/claude/siralchemist1/suryodaya-s-portfolio/public/logos/atlas.png'
 LAT_SCALE = math.cos(math.radians(28.2))
 
 geo = json.load(open('/tmp/films/assets/nepal.json'))
-ring = np.array(geo['Nepal'][0][0])  # lon, lat
+ring = np.array(geo['NepalOfficial'][0][0])  # lon, lat: traced from the Survey Department's official political map
 poly = MPath(ring)
 
 # the dot lattice inside Nepal, with a north-south position (a stand-in for altitude)

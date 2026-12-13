@@ -9,7 +9,7 @@ Each film uses a different wellmade template, and each opens on words that are w
 
 - `danta2.py`: editorial manifesto. A proof page; a doctor's note writes on in handwriting behind a pen nib; captions type with a caret; a blue pen strikes "writing" and rings "listening". Quiet bed, pen and marker sounds.
 - `parichaya2.py`: kinetic type. "Introducing" types on with a scrambled head; highlight bars grow with the words; UI chips sit inside the sentence; pixel-block wipes between scenes. Beat-driven score.
-- `atlas2.py`: a drawn map film, no screenshots. Nepal from Natural Earth (public domain, `nepal.json`) as a dot field; the river drawn downstream from Rasuwa; a flood corridor that warms as the river reaches it; the desk's own headline; the same headline in six languages. Ambient score with water.
+- `atlas2.py`: a drawn map film, no screenshots. Nepal as a dot field, with the border traced from the Survey Department's official political map of Nepal (including Lipulekh, Kalapani and Limpiyadhura) and georeferenced against Natural Earth (`nepal.json`, key `NepalOfficial`); the river drawn downstream from Rasuwa; a flood corridor that warms as the river reaches it; the desk's own headline; the same headline in six languages. Ambient score with water.
 
 Shared: `engine.py` (stepped clock, stickers, cursor, images), `kit.py` (write-on, typing, pen marks, proof page, kinetic lines, pixel wipes), `audio2.py` (the three scores, mastered near -14 LUFS at encode).
 
