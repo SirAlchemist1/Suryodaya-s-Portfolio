@@ -19,7 +19,11 @@ const { item, prev, next, showNarrative = false } = Astro.props;
 const dev = import.meta.env.DEV;
 /** Product pages use this slot for the case, sourced from the live product site. */
 const productStory = item.group === 'products' && showNarrative;
-const frames = item.frames.filter((frame) => dev || mediaById(frame.id).src);
+const frames = item.frames.filter((frame) => {
+  const slot = mediaById(frame.id);
+  if (dev || slot.src) return true;
+  return item.slug === 'ai-public-service-nepal' && frame.id === 'policy-cover';
+});
 const slugGlyphs: Record<string, string> = {
   vista: 'VISTA EGOCENTRIC MULTISENSORY ACCESSIBILITY WEARABLES',
   'devanagari-tokenizer': 'DEVANAGARI TOKENIZER NEPALI AKSHARA LOW RESOURCE NLP',

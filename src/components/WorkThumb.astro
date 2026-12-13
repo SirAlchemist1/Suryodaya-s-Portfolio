@@ -12,9 +12,11 @@ const thumb = thumbForItem(item);
 
 {
   thumb && (
-    <span class:list={['thumb', `kind-${thumb.kind}`, { video: thumb.videoSrc, motion: thumb.gifSrc, compact }]}>
+    <span class:list={['thumb', `kind-${thumb.kind}`, { video: thumb.videoSrc, motion: thumb.gifSrc, empty: thumb.empty, compact }]}>
       {
-        thumb.videoSrc ? (
+        thumb.empty ? (
+          <span class="thumb-empty dot-grid" role="img" aria-label={`Placeholder: ${thumb.empty.alt}`} />
+        ) : thumb.videoSrc ? (
           <>
             <video class="thumb-motion" muted loop playsinline autoplay preload="metadata" poster={thumb.src} aria-hidden="true">
               <source src={thumb.videoSrc} type="video/mp4" />
@@ -52,4 +54,6 @@ const thumb = thumbForItem(item);
   }
   .thumb.kind-figure { background: var(--mat); border: 1px solid var(--line); }
   .thumb.kind-figure img { object-fit: contain; padding: 4px; }
+  .thumb.empty { border: 1px dashed var(--fg-muted); }
+  .thumb-empty { display: block; width: 100%; height: 100%; }
 </style>
