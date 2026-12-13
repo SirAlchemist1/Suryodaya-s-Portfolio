@@ -1,4 +1,4 @@
-"""Preview loop for "Mean FPS Is Not Enough" (Bom and Shahi). Drawn; illustrative samples only."""
+"""Preview loop for "Why Mean FPS Hides Deployment Bottlenecks: Latency, Clocks, and Post-Processing in Edge Vision" (Bom and Shahi). Drawn; illustrative samples only."""
 import math
 import random
 import sys
