@@ -14,12 +14,10 @@ const { items } = Astro.props;
     items.map((item) => {
       const hasMark = Boolean(primaryMark(item.org));
       return (
-        <li class:list={['entry', { 'has-mark': hasMark }]}>
-          {hasMark && (
-            <div class="mark" aria-hidden="true">
-              <OrgMarks name={item.org} size="panel" single />
-            </div>
-          )}
+        <li class="entry">
+          <div class="mark" aria-hidden="true">
+            {hasMark && <OrgMarks name={item.org} size="panel" single />}
+          </div>
           <article class="body">
             <header class="head">
               <div class="lead">
@@ -54,13 +52,11 @@ const { items } = Astro.props;
   }
   .entry {
     display: grid;
+    grid-template-columns: 4.75rem minmax(0, 1fr);
     gap: var(--space-5);
     align-items: start;
     padding: var(--space-8) 0;
     border-bottom: 1px solid var(--line);
-  }
-  .entry.has-mark {
-    grid-template-columns: minmax(4.75rem, 6.5rem) minmax(0, 1fr);
   }
   .entry:first-child {
     padding-top: 0;
@@ -73,6 +69,7 @@ const { items } = Astro.props;
     display: flex;
     align-items: flex-start;
     justify-content: center;
+    width: 4.75rem;
     padding-top: 2px;
   }
   .body {
@@ -134,10 +131,11 @@ const { items } = Astro.props;
   }
 
   @media (max-width: 640px) {
-    .entry.has-mark {
+    .entry {
       grid-template-columns: 1fr;
     }
     .mark {
+      width: auto;
       justify-content: flex-start;
     }
     .head {
