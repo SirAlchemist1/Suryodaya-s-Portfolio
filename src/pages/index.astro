@@ -89,7 +89,7 @@ const portrait = mediaById('headshot');
         {proof.map((stat) => (
           <li>
             <a href={stat.href}>
-              <span class="proof-value">{stat.value}</span>
+              <span class="proof-value" data-roll>{stat.value}</span>
               <span class="proof-label">{stat.label}</span>
             </a>
           </li>

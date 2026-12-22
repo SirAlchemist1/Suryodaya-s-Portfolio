@@ -6,6 +6,7 @@ import '@fontsource/noto-serif-devanagari/devanagari-600.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource-variable/inter-tight/wght.css';
 import '../styles/global.css';
+import '../styles/glyphs.css';
 import Dock from '../components/Dock.astro';
 import SearchPalette from '../components/SearchPalette.astro';
 import Passport from '../components/Passport.astro';
@@ -125,6 +126,9 @@ const headLinks = [
         </button>
       </header>
       <main id="main">
+        <p class="prompt" aria-hidden="true">
+          <span class="host">suryodaya@kathmandu</span>:<span class="path">~{path === '/' ? '' : path}</span>$<span class="caret"></span>
+        </p>
         <slot />
       </main>
       <canvas class="dot-band" aria-hidden="true" data-wordmark={person.name.split(' ')[0]}></canvas>
@@ -143,6 +147,7 @@ const headLinks = [
     <script>
       import '../scripts/ascii.ts';
       import '../scripts/motion.ts';
+      import '../scripts/glyphs.ts';
     </script>
   </body>
 </html>
