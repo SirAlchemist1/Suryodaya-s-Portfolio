@@ -10,7 +10,7 @@ import Dock from '../components/Dock.astro';
 import SearchPalette from '../components/SearchPalette.astro';
 import Passport from '../components/Passport.astro';
 import Stamps from '../components/Stamps.astro';
-import { stripBase } from '../data/nav';
+import { isActive, stripBase } from '../data/nav';
 import { site } from '../data/site';
 import { person } from '../content/profile';
 import { hasNotes } from '../lib/notes';
@@ -56,6 +56,14 @@ const elsewhere = [
   { label: 'GitHub', href: person.links.github },
   { label: 'LinkedIn', href: person.links.linkedin },
   { label: 'ORCID', href: person.links.orcid },
+];
+/** The five places most visitors want; the dock and search reach the rest. */
+const headLinks = [
+  { label: 'Work', href: '/research' },
+  { label: 'Ancoda Labs', href: '/ancoda' },
+  { label: 'Papers', href: '/publications' },
+  { label: 'About', href: '/about' },
+  { label: 'CV', href: '/cv' },
 ];
 ---
 
@@ -107,6 +115,11 @@ const elsewhere = [
     <div class:list={['page', { wide }]}>
       <header class="site-head">
         {path === '/' || path.startsWith('/cv') ? <span></span> : <a class="home" href="/">{person.name}</a>}
+        <nav class="head-nav" aria-label="Main">
+          {headLinks.map((link) => (
+            <a href={link.href} aria-current={isActive(link.href, Astro.url.pathname) ? 'page' : undefined}>{link.label}</a>
+          ))}
+        </nav>
         <button type="button" class="search-hint" data-open-search>
           Search <kbd>⌘K</kbd>
         </button>
@@ -142,10 +155,16 @@ const elsewhere = [
     display: flex; gap: var(--space-4); justify-content: space-between; align-items: baseline;
     padding: var(--space-8) 0 var(--space-6);
   }
-  .home { color: var(--fg); text-decoration: none; font-size: var(--fs-lg); font-weight: 500; letter-spacing: -0.01em; }
+  .head-nav { display: none; gap: var(--space-5); margin-left: auto; font-size: var(--fs-small); white-space: nowrap; }
+  .head-nav a { color: var(--fg-muted); text-decoration: none; padding: 2px 0; border-bottom: 1px solid transparent; transition: color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease); }
+  .head-nav a:hover { color: var(--fg); }
+  .head-nav a[aria-current='page'] { color: var(--fg); border-bottom-color: var(--fg); }
+  @media (min-width: 760px) { .page.wide .head-nav { display: flex; } }
+  @media (min-width: 860px) { .head-nav { display: flex; } }
+  .home { white-space: nowrap; color: var(--fg); text-decoration: none; font-size: var(--fs-lg); font-weight: 500; letter-spacing: -0.01em; }
   .search-hint {
     border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--fg-muted);
-    font: inherit; font-size: var(--fs-small); padding: 4px 12px; cursor: pointer;
+    font: inherit; font-size: var(--fs-small); padding: 4px 12px; cursor: pointer; white-space: nowrap;
     transition: color var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease);
   }
   .search-hint:hover { color: var(--fg); border-color: var(--fg-muted); }

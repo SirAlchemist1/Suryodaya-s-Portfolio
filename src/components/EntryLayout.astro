@@ -35,6 +35,7 @@ const glyphs = slugGlyphs[item.slug];
 
 <article>
   <header class="entry-head">
+    <p class="crumb"><a href={item.group === 'products' ? '/ancoda' : '/research'}>{item.group === 'products' ? 'Ancoda Labs' : 'Work'}</a></p>
     <div class="entry-title">
       <OrgMarks name={item.title} />
       <h1>
@@ -167,6 +168,10 @@ const glyphs = slugGlyphs[item.slug];
 </article>
 
 <style>
+  .crumb { margin: 0 0 var(--space-4); font-size: var(--fs-small); }
+  .crumb a { color: var(--fg-muted); text-decoration: none; }
+  .crumb a::before { content: '← '; }
+  .crumb a:hover { color: var(--fg); }
   h1 { font-size: clamp(var(--fs-2xl), 5vw, var(--fs-3xl)); margin: 0; }
   .entry-title {
     display: flex;

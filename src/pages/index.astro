@@ -2,8 +2,9 @@
 import JourneyMap from '../components/JourneyMap.astro';
 import StatusChip from '../components/StatusChip.astro';
 import { mediaById } from '../content/media';
+import { statGroups } from '../content/stats';
 import { person } from '../content/profile';
-import { findPage, papers, productPages, researchPages } from '../lib/catalog';
+import { findPage, productPages, researchPages } from '../lib/catalog';
 import { withBase } from '../data/nav';
 import WorkThumb from '../components/WorkThumb.astro';
 import { thumbForItem } from '../lib/thumb';
@@ -11,18 +12,45 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
 const all = [...researchPages, ...productPages];
 const page = (slug: string) => findPage(slug, all);
-/** The work list, newest first. Short names here; full titles live on each page. */
-const work = [
-  { year: '2026', name: 'VISTA', item: page('vista') },
-  { year: '2026', name: 'A Devanagari tokenizer', item: page('devanagari-tokenizer') },
-  { year: '2026', name: 'Tail latency on edge detectors', item: page('edge-tail-latency') },
-  { year: '2026', name: 'AI in public service delivery (Nepal)', item: page('ai-public-service-nepal') },
-  { year: '2026', name: 'Danta Med', item: page('danta-med') },
-  { year: '2026', name: 'Ancoda Atlas', item: page('ancoda-atlas') },
-  { year: '2026', name: 'Parichaya AI', item: page('parichaya-ai') },
-  { year: '2025', name: 'Multisensory sync tools for VioPose', item: page('viopose-tools') },
-  { year: '2023', name: 'Vehicle trajectory prediction survey', item: page('trajectory-survey') },
+/** Two shelves, newest first. Short names here; full titles live on each page. The first of each is featured. */
+const shelves = [
+  {
+    id: 'research',
+    title: 'Research',
+    note: 'Papers and the tools behind them.',
+    items: [
+      { year: '2026', name: 'VISTA', item: page('vista') },
+      { year: '2026', name: 'A Devanagari tokenizer', item: page('devanagari-tokenizer') },
+      { year: '2026', name: 'Tail latency on edge detectors', item: page('edge-tail-latency') },
+      { year: '2026', name: 'AI in public service delivery (Nepal)', item: page('ai-public-service-nepal') },
+      { year: '2025', name: 'Multisensory sync tools for VioPose', item: page('viopose-tools') },
+      { year: '2023', name: 'Vehicle trajectory prediction survey', item: page('trajectory-survey') },
+    ],
+  },
+  {
+    id: 'products',
+    title: 'Products',
+    note: 'Built at Ancoda Labs and in use in Nepal.',
+    items: [
+      { year: '2026', name: 'Ancoda Atlas', item: page('ancoda-atlas') },
+      { year: '2026', name: 'Danta Med', item: page('danta-med') },
+      { year: '2026', name: 'Parichaya AI', item: page('parichaya-ai') },
+    ],
+  },
 ];
+
+/** Four numbers, one per thread of the work; each is checked against profile.ts in stats.ts. */
+const proofLabels: { [value: string]: string } = {
+  '997': 'egocentric sessions in the VISTA benchmark',
+  '17,000+': 'people used Ancoda Atlas in the Bhotekoshi flood',
+  '20': 'doctors use Danta Med, across two hospitals',
+  '2': 'payment providers verify identity with Parichaya AI',
+};
+const proof = statGroups
+  .flatMap((group) => group.stats)
+  .filter((stat) => stat.value in proofLabels && stat.href)
+  .filter((stat, index, list) => list.findIndex((other) => other.value === stat.value) === index)
+  .map((stat) => ({ ...stat, label: proofLabels[stat.value] }));
 
 const portrait = mediaById('headshot');
 ---
@@ -56,6 +84,20 @@ const portrait = mediaById('headshot');
       </figure>
     </section>
 
+    <section class="proof" aria-label="The work in numbers">
+      <ul>
+        {proof.map((stat) => (
+          <li>
+            <a href={stat.href}>
+              <span class="proof-value">{stat.value}</span>
+              <span class="proof-label">{stat.label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="more"><a href="/stats">More numbers</a></p>
+    </section>
+
     <section class="story narrow" aria-labelledby="before-title">
       <h2 id="before-title">Before</h2>
       <p>
@@ -78,26 +120,40 @@ const portrait = mediaById('headshot');
 
     <section id="work" aria-labelledby="work-title">
       <h2 id="work-title" class="section-title">Work</h2>
-      <ol class="work">
-        {work.map(({ year, name, item }) => {
-          const thumb = thumbForItem(item);
-          return (
-            <li>
-              {
-                thumb && (
-                  <a class:list={['work-thumb', `kind-${thumb.kind}`, { video: thumb.videoSrc, motion: thumb.gifSrc }]} href={item.href} tabindex="-1" aria-hidden="true">
-                    <WorkThumb item={item} />
-                  </a>
-                )
-              }
-              <p class="year">{year}</p>
-              <a class="work-name" href={item.href}>{name}</a>
-              {item.oneLine && <p class="work-line">{item.oneLine}</p>}
-              {item.status && <StatusChip status={item.status} label={item.statusLabel} spot={item.slug === 'vista'} />}
-            </li>
-          );
-        })}
-      </ol>
+      {shelves.map((shelf) => (
+        <div class="shelf" aria-labelledby={`${shelf.id}-title`}>
+          <div class="shelf-head">
+            <h3 id={`${shelf.id}-title`}>{shelf.title} <span class="count">{shelf.items.length}</span></h3>
+            <p>{shelf.note}</p>
+          </div>
+          <ol class="work">
+            {shelf.items.map(({ year, name, item }, index) => {
+              const thumb = thumbForItem(item);
+              return (
+                <li class:list={{ featured: index === 0 || (index === shelf.items.length - 1 && shelf.items.length % 2 === 0) }}>
+                  {
+                    thumb && (
+                      <a class:list={['work-thumb', `kind-${thumb.kind}`, { video: thumb.videoSrc, motion: thumb.gifSrc }]} href={item.href} tabindex="-1" aria-hidden="true">
+                        <WorkThumb item={item} />
+                      </a>
+                    )
+                  }
+                  <div class="work-text">
+                    <p class="year">{year}</p>
+                    <a class="work-name" href={item.href}>{name}</a>
+                    {item.oneLine && <p class="work-line">{item.oneLine}</p>}
+                    {item.status && <StatusChip status={item.status} label={item.statusLabel} spot={item.slug === 'vista'} />}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </div>
+      ))}
+      <p class="more">
+        <a href="/research">Everything, filterable by topic</a>
+        <a href="/publications">All publications, with BibTeX</a>
+      </p>
     </section>
 
     <section class="narrow" aria-labelledby="try-title">
@@ -123,21 +179,13 @@ const portrait = mediaById('headshot');
       <p class="more"><a href="/artifacts">All demos, photos and figures</a></p>
     </section>
 
-    <section class="narrow" aria-labelledby="papers-title">
-      <h2 id="papers-title" class="section-title">Papers</h2>
-      <ol class="papers">
-        {papers.map((paper) => (
-          <li>
-            <a href={paper.href}>{paper.title}</a>
-            {paper.summary && <p class="paper-line">{paper.summary}</p>}
-            <p class="paper-meta">
-              {paper.status && <StatusChip status={paper.status} label={paper.statusLabel} />}
-              {paper.role?.includes('author') && <span>{paper.role}</span>}
-            </p>
-          </li>
-        ))}
-      </ol>
-      <p class="more"><a href="/publications">All publications, with BibTeX</a></p>
+    <section class="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Working on wearables, edge AI or AI for Nepal? Write to me.</h2>
+      <p class="actions">
+        <a class="button primary" href={`mailto:${person.links.email}`}>{person.links.email}</a>
+        <a class="button" href="/cv">Read my CV</a>
+        <a class="button" href={person.links.linkedin} rel="me">LinkedIn</a>
+      </p>
     </section>
   </div>
 </BaseLayout>
@@ -231,13 +279,29 @@ const portrait = mediaById('headshot');
   .work-line { margin: var(--space-2) 0 var(--space-3); color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.5; max-width: 52ch; }
 
   .narrow { max-width: var(--content-max); }
-  .papers { list-style: none; margin: 0; padding: 0; }
-  .papers li { padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
-  .papers a { color: var(--fg); font-size: var(--fs-lg); font-weight: 500; text-decoration: none; }
-  .papers a:hover { color: var(--accent); }
-  .paper-line { margin: var(--space-1) 0 0; color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.5; }
-  .paper-meta { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); margin: var(--space-2) 0 0; font-size: var(--fs-small); color: var(--fg-muted); }
-  .more { margin-top: var(--space-6); font-size: var(--fs-small); }
+  .more { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); margin: var(--space-6) 0 0; font-size: var(--fs-small); }
+
+  /* Proof strip: four numbers straight under the claim, each a link to the work behind it. */
+  .proof ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--fg); }
+  .proof li { margin: 0; max-width: none; border-bottom: 1px solid var(--line); }
+  .proof li:nth-child(odd) { border-right: 1px solid var(--line); }
+  .proof a { display: grid; gap: var(--space-2); height: 100%; padding: var(--space-6) var(--space-4) var(--space-6) 0; color: var(--fg); text-decoration: none; }
+  .proof li:nth-child(even) a { padding-left: var(--space-4); }
+  .proof-value { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: 500; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+  .proof-label { color: var(--fg-muted); font-size: var(--fs-small); line-height: 1.45; max-width: 24ch; }
+  .proof a:hover .proof-value { color: var(--accent); }
+
+  /* Work shelves */
+  .shelf + .shelf { margin-top: var(--space-16); }
+  .shelf-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2) var(--space-6); margin-bottom: var(--space-6); }
+  .shelf-head h3 { margin: 0; font-size: var(--fs-lg); font-weight: 500; letter-spacing: -0.01em; }
+  .shelf-head .count { margin-left: var(--space-1); color: var(--fg-muted); font-size: var(--fs-micro); font-variant-numeric: tabular-nums; vertical-align: super; }
+  .shelf-head p { margin: 0; color: var(--fg-muted); font-size: var(--fs-small); }
+  .work-text { display: grid; justify-items: start; }
+
+  /* Closing call */
+  .contact { padding: var(--space-16) 0 0; border-top: 1px solid var(--fg); }
+  .contact h2 { margin: 0; max-width: 20ch; font-size: clamp(1.75rem, 4.5vw, 3rem); font-weight: 500; line-height: 1.1; letter-spacing: -0.035em; }
 
   .try { display: grid; gap: var(--space-4); list-style: none; margin: 0; padding: 0; }
   .try li { margin: 0; max-width: none; }
@@ -255,6 +319,18 @@ const portrait = mediaById('headshot');
   @media (min-width: 640px) {
     .try { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .work { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .proof ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .proof li { border-right: 1px solid var(--line); }
+    .proof li:last-child { border-right: 0; }
+    .proof li a, .proof li:nth-child(even) a { padding: var(--space-6) var(--space-4); }
+    .proof li:first-child a { padding-left: 0; }
+  }
+  /* The first piece on each shelf, and a last piece left alone in its row, get the full row: picture left, words right. */
+  @media (min-width: 960px) {
+    .work li.featured { grid-column: 1 / -1; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-8); align-items: center; }
+    .work li.featured .work-thumb { margin-bottom: 0; }
+    .work li.featured .work-name { font-size: var(--fs-2xl); letter-spacing: -0.03em; }
+    .work li.featured .work-line { font-size: var(--fs-body); }
   }
   @media (min-width: 960px) {
     .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-16); }
