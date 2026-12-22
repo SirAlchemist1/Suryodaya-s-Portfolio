@@ -35,7 +35,7 @@ export function thumbForItem(item: Pick<CatalogItem, 'slug' | 'frames'>): WorkTh
       return {
         src: asset(clip.poster ?? clip.src),
         kind: 'video',
-        videoSrc: asset(clip.src),
+        videoSrc: asset(clip.loop ?? clip.src),
       };
     }
   }

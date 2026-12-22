@@ -1,4 +1,4 @@
-"""Preview loop for "Why Mean FPS Hides Deployment Bottlenecks: Latency, Clocks, and Post-Processing in Edge Vision" (Bom and Shahi). Drawn; illustrative samples only."""
+"""Preview loop for "Mean FPS Is Not Enough" (Bom and Shahi). Drawn; illustrative samples only."""
 import math
 import random
 import sys
@@ -116,6 +116,6 @@ for f in range(N):
             text(c, f'p99 {p} ms', 1700, y + 52, 32, RED if p > 60 else INK, family=MONO, weight=NORMAL, align='right')
         if ts >= 7.9:
             sticker(c, 'budget: p99 under 60 ms', 1150, 330, t, 7.9, 34, INK, PAPER, COBALT)
-    text(c, 'Illustration, not the paper\'s data', W - 80, H - 50, 22, MUTED, family=MONO, weight=NORMAL, align='right')
+    text(c, 'Illustration, not the paper\'s data', X1, H - 60, 24, MUTED, family=MONO, weight=NORMAL, align='right')
     fr.save(f'{OUT}/f{f:04d}.png')
 print('frames', N)

@@ -14,9 +14,9 @@ RED = rgb('#C2361F')
 RULE = rgb('#D8D8D2')
 
 STEPS = [
-    ('Desk review', 'AI Policy 2082, Digital Nepal Framework 2.0, budget speech, laws'),
-    ('Key informant interviews', 'ministries, regulators, AI firms, universities'),
-    ('Focus groups', 'officials and practitioners who deliver services'),
+    ('Desk review', 'AI Policy 2082, Digital Nepal 2.0, laws'),
+    ('Key informant interviews', 'ministries, AI firms, universities'),
+    ('Focus groups', 'officials who deliver services'),
     ('Case studies', 'Bangladesh, India, Singapore'),
     ('Use cases', 'tied to the Nagarik App and national ID'),
 ]
@@ -57,11 +57,11 @@ for f in range(N):
             c.set_source_rgb(*RULE)
             c.set_line_width(2)
             c.move_to(120, y)
-            c.line_to(1800, y)
+            c.line_to(1760, y)
             c.stroke()
             text(c, f'{i + 1}', 120, y + 80, 48, COBALT, family=MONO, weight=NORMAL)
             text(c, head, 220, y + 80, 48, INK)
-            text(c, sub, 1000, y + 78, 30, MUTED, weight=NORMAL)
+            text(c, sub, 1000, y + 78, 30, MUTED, weight=NORMAL)  # keep under x=1800
     else:
         text(c, 'What it looks at', 120, 230, 72, INK)
         for i, p in enumerate(PILLARS):

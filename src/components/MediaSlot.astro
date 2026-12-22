@@ -95,4 +95,6 @@ const dev = import.meta.env.DEV;
   .is-brand { max-width: 360px; }
   .is-brand .media-box { background: var(--mat); border: 1px solid var(--line); }
   .is-brand .media-box img { object-fit: contain; padding: var(--space-6); }
+  /* An opaque square brand image fills its frame instead of floating inside a second border. */
+  .is-brand.kind-image .media-box img { object-fit: cover; padding: 0; }
 </style>

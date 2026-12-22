@@ -63,7 +63,7 @@ const cardGlyphs: Record<string, string> = {
           {card.picture?.src && card.picture.kind === 'video' && (
             <a class="clip stage" href={card.href} tabindex="-1" aria-hidden="true">
               <video muted loop playsinline autoplay preload="metadata" poster={card.picture.poster} aria-hidden="true">
-                <source src={card.picture.src} type="video/mp4" />
+                <source src={card.picture.loop ?? card.picture.src} type="video/mp4" />
               </video>
               <img class="clip-still" src={card.picture.poster ?? card.picture.src} alt="" aria-hidden="true" />
             </a>

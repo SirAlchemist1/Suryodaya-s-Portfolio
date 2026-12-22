@@ -19,14 +19,15 @@ const meta = statusMeta[status];
 <style>
   .status-chip {
     display: inline-flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.45em;
     justify-self: start;
     width: fit-content;
+    max-width: 100%;
+    overflow-wrap: anywhere;
     font-style: italic;
     font-size: var(--fs-small);
     line-height: 1.4;
-    white-space: nowrap;
     color: var(--tone, var(--fg-muted));
   }
   .status-chip::before {
@@ -36,6 +37,7 @@ const meta = statusMeta[status];
     border-radius: 50%;
     background: currentColor;
     flex: none;
+    margin-top: 0.45em;
   }
   .tone-deployed { --tone: var(--status-deployed); }
   .tone-under-review { --tone: var(--status-under-review); }
